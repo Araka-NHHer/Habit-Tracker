@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow — Theo Dõi Thói Quen & Tài Khoản Đám Mây</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Cấu hình Tailwind CSS (Font Inter & Dark Mode theo class) -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- ==================== HEADER / THANH ĐIỀU HƯỚNG ==================== -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Logo & Tên ứng dụng -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight truncate">HabitFlow</h1>
+                    <p id="header-date" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium truncate"></p>
+                </div>
+            </div>
+
+            <!-- Các nút hành động bên phải -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Nút Tài khoản / Đăng nhập -->
+                <button id="open-account-modal-btn" type="button" title="Tài khoản & Đồng bộ"
+                    class="inline-flex items-center gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-all active:scale-95">
+                    <!-- Avatar chữ cái khi đã đăng nhập -->
+                    <span id="header-avatar" class="hidden w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold items-center justify-center shrink-0"></span>
+                    <!-- Icon người dùng khi chưa đăng nhập -->
+                    <svg id="header-guest-icon" class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span id="header-account-label" class="max-w-[110px] sm:max-w-[140px] truncate">Đăng nhập</span>
+                    <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" title="Trạng thái lưu"></span>
+                </button>
+
+                <!-- Nút chuyển đổi Sáng / Tối -->
+                <button id="theme-toggle-btn" type="button" aria-label="Đổi giao diện sáng tối"
+                    class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all active:scale-95">
+                    <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                    <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                </button>
+
+                <!-- Nút thêm thói quen mới -->
+                <button id="open-add-modal-btn" type="button"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/25 transition-all active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <span class="hidden sm:inline">Thêm thói quen</span>
+                    <span class="sm:hidden">Thêm</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BANNER NHẮC ĐĂNG NHẬP (KHI ĐANG DÙNG CHẾ ĐỘ KHÁCH) ==================== -->
+    <div id="guest-banner" class="hidden bg-indigo-50 dark:bg-indigo-950/50 border-b border-indigo-100 dark:border-indigo-900/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200">
+            <div class="flex items-center gap-2">
+                <span>☁️</span>
+                <span>Bạn đang dùng chế độ Khách. Đăng nhập hoặc tạo tài khoản để tự động lưu và mở lại trên mọi thiết bị.</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="banner-login-btn" type="button"
+                    class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                    Đăng nhập / Đăng ký
+                </button>
+                <button id="dismiss-guest-banner-btn" type="button" aria-label="Ẩn thông báo"
+                    class="p-1 rounded-lg text-indigo-500 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- KHU VỰC THỐNG KÊ TỔNG QUAN (4 thẻ) -->
+        <section aria-label="Thống kê tổng quan" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- Thẻ 1: Tiến độ hôm nay -->
+            <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hôm nay</span>
+                    <span id="stat-today-percent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">0%</span>
+                </div>
+                <div class="flex items-baseline gap-1.5 mb-3">
+                    <span id="stat-today-count" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0/0</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">hoàn thành</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div id="stat-today-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Thẻ 2: Chuỗi dài nhất -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chuỗi kỷ lục</span>
+                    <span class="text-base">🔥</span>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span id="stat-best-streak" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">ngày</span>
+                    </div>
+                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">Liên tiếp tốt nhất</p>
+                </div>
+            </div>
+
+            <!-- Thẻ 3: Tỷ lệ tuần này -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tuần đang xem</span>
+                    <span class="text-base">📊</span>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span id="stat-week-rate" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                    </div>
+                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">Tỷ lệ hoàn thành</p>
+                </div>
+            </div>
+
+            <!-- Thẻ 4: Tổng lượt check-in -->
+            <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tổng tích lũy</span>
+                    <span class="text-base">✨</span>
+                </div>
+                <div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span id="stat-total-checkins" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">lần</span>
+                    </div>
+                    <p class="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">Tất cả thói quen</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THANH ĐIỀU KHIỂN: BỘ LỌC DANH MỤC & CHUYỂN TUẦN -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <!-- Danh sách bộ lọc danh mục -->
+            <div id="category-filters" class="flex flex-wrap items-center gap-1.5"></div>
+
+            <!-- Điều hướng tuần -->
+            <div class="flex items-center justify-between md:justify-end gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
+                <button id="prev-week-btn" type="button" aria-label="Tuần trước"
+                    class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                    </svg>
+                </button>
+
+                <button id="today-week-btn" type="button" title="Quay về tuần hiện tại"
+                    class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors min-w-[150px] text-center">
+                    Tuần này
+                </button>
+
+                <button id="next-week-btn" type="button" aria-label="Tuần sau"
+                    class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- KHU VỰC DANH SÁCH THÓI QUEN -->
+        <section aria-label="Danh sách thói quen" class="space-y-3">
+            <!-- Thanh tiêu đề các ngày trong tuần (Desktop lg+) -->
+            <div id="desktop-week-header" class="hidden lg:grid lg:grid-cols-12 items-center px-5 py-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div class="col-span-5 uppercase tracking-wider">Thói quen</div>
+                <div id="desktop-days-columns" class="col-span-6 grid grid-cols-7 gap-2 text-center"></div>
+                <div class="col-span-1 text-right uppercase tracking-wider">Sửa</div>
+            </div>
+
+            <!-- Hiệu ứng đang tải dữ liệu -->
+            <div id="loading-state" class="space-y-3">
+                <div class="h-24 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 animate-pulse p-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+                        <div class="space-y-2">
+                            <div class="w-36 h-4 rounded bg-slate-200 dark:bg-slate-800"></div>
+                            <div class="w-24 h-3 rounded bg-slate-100 dark:bg-slate-800/70"></div>
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                    </div>
+                </div>
+                <div class="h-24 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 animate-pulse p-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-800"></div>
+                        <div class="space-y-2">
+                            <div class="w-44 h-4 rounded bg-slate-200 dark:bg-slate-800"></div>
+                            <div class="w-28 h-3 rounded bg-slate-100 dark:bg-slate-800/70"></div>
+                        </div>
+                    </div>
+                    <div class="hidden sm:flex gap-2">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách các thẻ thói quen -->
+            <div id="habit-list" class="space-y-3 hidden"></div>
+
+            <!-- Trạng thái trống -->
+            <div id="empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-3xl">🌱</div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Chưa có thói quen nào ở đây</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-5">Bắt đầu từ những bước nhỏ mỗi ngày để tạo nên sự thay đổi lớn!</p>
+                <button id="empty-add-btn" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+                    <span>+ Tạo thói quen đầu tiên</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- GHI CHÚ CHÂN TRANG -->
+        <footer class="pt-4 pb-8 text-center text-xs text-slate-400 dark:text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
+            <p id="footer-sync-note">Tự động lưu theo thời gian thực.</p>
+            <div class="flex items-center gap-4">
+                <button id="footer-account-btn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline underline-offset-2 font-medium transition-colors">
+                    Tài khoản & Đồng bộ
+                </button>
+                <button id="reset-demo-btn" type="button" class="text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 transition-colors">
+                    Khôi phục dữ liệu mẫu
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==================== MODAL THÊM / SỬA THÓI QUEN ==================== -->
+    <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Thêm thói quen mới</h2>
+                <button id="close-modal-btn" type="button" aria-label="Đóng"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="habit-form" class="p-5 space-y-4">
+                <input type="hidden" id="habit-id">
+
+                <div>
+                    <label for="habit-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        Tên thói quen <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="habit-name" maxlength="60" placeholder="Ví dụ: Đọc sách 20 phút, Chạy bộ..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    <p id="habit-name-error" class="hidden text-xs text-rose-500 font-medium mt-1">Vui lòng nhập tên thói quen.</p>
+                </div>
+
+                <div>
+                    <label for="habit-note" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        Mục tiêu / Ghi chú nhỏ <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                    </label>
+                    <input type="text" id="habit-note" maxlength="80" placeholder="Ví dụ: Trước khi đi ngủ, Ít nhất 2 lít..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                </div>
+
+                <div>
+                    <label for="habit-category" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Danh mục</label>
+                    <select id="habit-category"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                        <option value="Sức khỏe">Sức khỏe</option>
+                        <option value="Học tập">Học tập</option>
+                        <option value="Công việc">Công việc</option>
+                        <option value="Tinh thần">Tinh thần</option>
+                        <option value="Cá nhân">Cá nhân</option>
+                    </select>
+                </div>
+
+                <div>
+                    <span class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Biểu tượng</span>
+                    <div id="emoji-picker" class="grid grid-cols-8 gap-1.5"></div>
+                </div>
+
+                <div>
+                    <span class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Màu chủ đạo</span>
+                    <div id="color-picker" class="flex items-center gap-2.5"></div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" id="cancel-modal-btn"
+                        class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all active:scale-95">
+                        Lưu thói quen
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ / QUẢN LÝ) ==================== -->
+    <div id="account-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+            <!-- Header Modal -->
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="account-modal-title" class="text-base font-bold text-slate-900 dark:text-white leading-tight">Tài khoản HabitFlow</h2>
+                        <p id="account-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Tự động lưu & đồng bộ trên mọi thiết bị</p>
+                    </div>
+                </div>
+                <button id="close-account-modal-btn" type="button" aria-label="Đóng"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- KHU VỰC 1: KHI CHƯA ĐĂNG NHẬP (FORM ĐĂNG NHẬP / ĐĂNG KÝ) -->
+            <div id="auth-forms-view" class="p-5 space-y-4">
+                <!-- Thanh chuyển Tab Đăng nhập / Đăng ký -->
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+                    <button id="tab-login-btn" type="button"
+                        class="py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">
+                        Đăng nhập
+                    </button>
+                    <button id="tab-register-btn" type="button"
+                        class="py-2 rounded-lg text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all">
+                        Đăng ký mới
+                    </button>
+                </div>
+
+                <!-- Thông báo lỗi / cảnh báo form -->
+                <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 text-xs font-medium text-rose-600 dark:text-rose-300"></div>
+
+                <!-- Form Đăng nhập -->
+                <form id="login-form" class="space-y-3.5">
+                    <div>
+                        <label for="login-identifier" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            Email hoặc Tên đăng nhập
+                        </label>
+                        <input id="login-identifier" type="text" autocomplete="username" placeholder="vd: minhnguyen hoặc minh@gmail.com"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label for="login-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            Mật khẩu
+                        </label>
+                        <div class="relative">
+                            <input id="login-password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn"
+                                class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" data-toggle-pw="login-password" aria-label="Hiện hoặc ẩn mật khẩu"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="login-submit-btn" type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all active:scale-95">
+                        Đăng nhập & Đồng bộ
+                    </button>
+                </form>
+
+                <!-- Form Đăng ký -->
+                <form id="register-form" class="hidden space-y-3.5">
+                    <div>
+                        <label for="register-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            Tên hiển thị
+                        </label>
+                        <input id="register-name" type="text" maxlength="40" placeholder="Ví dụ: Minh, Lan..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label for="register-identifier" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            Email hoặc Tên đăng nhập <span class="text-rose-500">*</span>
+                        </label>
+                        <input id="register-identifier" type="text" autocomplete="username" maxlength="80" placeholder="Dùng để đăng nhập lại sau này"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <div>
+                        <label for="register-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            Mật khẩu <span class="text-slate-400 font-normal">(tối thiểu 6 ký tự)</span>
+                        </label>
+                        <div class="relative">
+                            <input id="register-password" type="password" autocomplete="new-password" placeholder="Tạo mật khẩu"
+                                class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button type="button" data-toggle-pw="register-password" aria-label="Hiện hoặc ẩn mật khẩu"
+                                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                👁️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="register-password-confirm" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                            Nhập lại mật khẩu
+                        </label>
+                        <input id="register-password-confirm" type="password" autocomplete="new-password" placeholder="Xác nhận mật khẩu"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <!-- Giữ lại dữ liệu hiện đang có trên màn hình -->
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 cursor-pointer">
+                        <input id="register-import-current" type="checkbox" checked class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-500">
+                        <span class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Lưu luôn các thói quen hiện tại trên màn hình vào tài khoản mới này.
+                        </span>
+                    </label>
+
+                    <button id="register-submit-btn" type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition-all active:scale-95">
+                        Tạo tài khoản & Tự động lưu
+                    </button>
+                </form>
+            </div>
+
+            <!-- KHU VỰC 2: KHI ĐÃ ĐĂNG NHẬP (THÔNG TIN TÀI KHOẢN & ĐĂNG XUẤT) -->
+            <div id="account-profile-view" class="hidden p-5 space-y-5">
+                <!-- Thẻ hồ sơ -->
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3.5">
+                    <div id="profile-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-lg font-extrabold flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+                        U
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h3 id="profile-display-name" class="text-base font-bold text-slate-900 dark:text-white truncate">Người dùng</h3>
+                        <p id="profile-identifier" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                        <div class="inline-flex items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span>Tự động lưu vào tài khoản</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tóm tắt dữ liệu đồng bộ -->
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
+                        <p id="profile-habit-count" class="text-xl font-extrabold text-slate-900 dark:text-white">0</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Thói quen đã lưu</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
+                        <p id="profile-checkin-count" class="text-xl font-extrabold text-slate-900 dark:text-white">0</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Lượt check-in</p>
+                    </div>
+                </div>
+
+                <!-- Khu vực Đổi mật khẩu (gọn gàng, bấm để mở) -->
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+                    <button id="toggle-change-pw-btn" type="button"
+                        class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                        <span>Đổi mật khẩu tài khoản</span>
+                        <span id="change-pw-chevron">▾</span>
+                    </button>
+
+                    <form id="change-pw-form" class="hidden space-y-2.5 pt-1">
+                        <p id="change-pw-error" class="hidden text-xs text-rose-500 font-medium"></p>
+                        <input id="old-password" type="password" placeholder="Mật khẩu hiện tại"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <input id="new-password" type="password" placeholder="Mật khẩu mới (tối thiểu 6 ký tự)"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button type="submit"
+                            class="w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity">
+                            Cập nhật mật khẩu
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Nút Đăng xuất -->
+                <div class="pt-1">
+                    <button id="logout-btn" type="button"
+                        class="w-full py-2.5 px-4 rounded-xl border border-rose-200 dark:border-rose-900/70 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-600 dark:text-rose-400 text-sm font-semibold transition-all active:scale-95">
+                        Đăng xuất khỏi tài khoản
+                    </button>
+                    <p class="text-[11px] text-center text-slate-400 dark:text-slate-500 mt-2">
+                        Khi đăng xuất, toàn bộ dữ liệu vẫn được giữ an toàn trong tài khoản để bạn đăng nhập lại bất cứ lúc nào.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL XÁC NHẬN ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+            </div>
+            <h3 id="confirm-title" class="text-base font-bold text-slate-900 dark:text-white mb-1">Xác nhận?</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 dark:text-slate-400 mb-5"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="confirm-cancel-btn" type="button"
+                    class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    Hủy
+                </button>
+                <button id="confirm-ok-btn" type="button"
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== THÔNG BÁO TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+    <!-- ==================== JAVASCRIPT XỬ LÝ LOGIC, TÀI KHOẢN & ĐỒNG BỘ ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            deleteField,
+            onSnapshot,
+            collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 1. CẤU HÌNH FIREBASE CỦA BẠN (ĐÃ GẮN SẴN)
+        // =========================================================================
+        const CUSTOM_CLOUD_CONFIG = {
+            apiKey: "AIzaSyDdb0OXGLBbi2MWc_VFcdD--TAEyEWHrg4",
+            authDomain: "habit-tracker-by-nhher.firebaseapp.com",
+            projectId: "habit-tracker-by-nhher",
+            storageBucket: "habit-tracker-by-nhher.firebasestorage.app",
+            messagingSenderId: "531311703500",
+            appId: "1:531311703500:web:82edafa5748cc85df81969",
+            measurementId: "G-N55FQ4SVW5"
+        };
+
+        // =========================================================================
+        // 2. HẰNG SỐ & BẢNG MÀU GIAO DIỆN
+        // =========================================================================
+        const CATEGORIES = ['Tất cả', 'Sức khỏe', 'Học tập', 'Công việc', 'Tinh thần', 'Cá nhân'];
+        const DAY_SHORT_NAMES = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+
+        const EMOJI_OPTIONS = [
+            '💧', '📖', '🏃', '🧘', '💪', '🥗', '💻', '🇬🇧',
+            '✍️', '🎯', '🛌', '🎨', '🎵', '🧹', '💰', '☀️'
+        ];
+
+        const COLOR_THEMES = {
+            indigo: {
+                name: 'Chàm',
+                swatch: 'bg-indigo-500',
+                iconBg: 'bg-indigo-50 dark:bg-indigo-950/60',
+                checkedBtn: 'bg-indigo-600 border-indigo-600 text-white shadow-sm shadow-indigo-500/30',
+                ring: 'ring-indigo-500'
+            },
+            emerald: {
+                name: 'Ngọc lục bảo',
+                swatch: 'bg-emerald-500',
+                iconBg: 'bg-emerald-50 dark:bg-emerald-950/60',
+                checkedBtn: 'bg-emerald-500 border-emerald-500 text-white shadow-sm shadow-emerald-500/30',
+                ring: 'ring-emerald-500'
+            },
+            sky: {
+                name: 'Xanh dương',
+                swatch: 'bg-sky-500',
+                iconBg: 'bg-sky-50 dark:bg-sky-950/60',
+                checkedBtn: 'bg-sky-500 border-sky-500 text-white shadow-sm shadow-sky-500/30',
+                ring: 'ring-sky-500'
+            },
+            violet: {
+                name: 'Tím',
+                swatch: 'bg-violet-500',
+                iconBg: 'bg-violet-50 dark:bg-violet-950/60',
+                checkedBtn: 'bg-violet-600 border-violet-600 text-white shadow-sm shadow-violet-500/30',
+                ring: 'ring-violet-500'
+            },
+            rose: {
+                name: 'Hồng đỏ',
+                swatch: 'bg-rose-500',
+                iconBg: 'bg-rose-50 dark:bg-rose-950/60',
+                checkedBtn: 'bg-rose-500 border-rose-500 text-white shadow-sm shadow-rose-500/30',
+                ring: 'ring-rose-500'
+            },
+            amber: {
+                name: 'Vàng cam',
+                swatch: 'bg-amber-500',
+                iconBg: 'bg-amber-50 dark:bg-amber-950/60',
+                checkedBtn: 'bg-amber-500 border-amber-500 text-white shadow-sm shadow-amber-500/30',
+                ring: 'ring-amber-500'
+            }
+        };
+
+        // =========================================================================
+        // 3. TRẠNG THÁI ỨNG DỤNG & TÀI KHOẢN
+        // =========================================================================
+        const appId = CUSTOM_CLOUD_CONFIG
+            ? 'habitflow-nhher'
+            : (typeof __app_id !== 'undefined' ? __app_id : 'default-app-id');
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let currentUser = null; // Phiên kết nối nền của trình duyệt
+        let isCloudReady = false;
+
+        // Thông tin tài khoản người dùng đã đăng nhập (null = chế độ Khách)
+        let activeAccount = null; // { accountKey, identifier, displayName }
+        let guestBannerDismissed = false;
+
+        // Dữ liệu thói quen & giao diện
+        let habits = [];
+        let activeCategory = 'Tất cả';
+        let weekOffset = 0;
+        let isLoadingData = true;
+        let selectedEmoji = EMOJI_OPTIONS[0];
+        let selectedColor = 'indigo';
+        let confirmCallback = null;
+
+        // Hủy lắng nghe thời gian thực khi đổi tài khoản / đăng xuất
+        let unsubscribeData = null;
+
+        // =========================================================================
+        // 4. TIỆN ÍCH BẢO MẬT (BĂM MẬT KHẨU), NGÀY THÁNG & CHUNG
+        // =========================================================================
+
+        async function sha256Hex(message) {
+            if (window.crypto && window.crypto.subtle) {
+                const msgBuffer = new TextEncoder().encode(message);
+                const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h1 = 0xdeadbeef ^ message.length;
+            let h2 = 0x41c6ce57 ^ message.length;
+            for (let i = 0; i < message.length; i++) {
+                const ch = message.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function generateSalt() {
+            const arr = new Uint8Array(12);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(arr);
+            } else {
+                for (let i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+            }
+            return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function normalizeIdentifier(raw) {
+            return String(raw || '').trim().toLowerCase();
+        }
+
+        async function deriveAccountKey(identifier) {
+            const norm = normalizeIdentifier(identifier);
+            const hash = await sha256Hex('habitflow_acc_v1:' + norm);
+            return 'acc_' + hash.slice(0, 32);
+        }
+
+        function formatDateKey(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getTodayKey() {
+            return formatDateKey(new Date());
+        }
+
+        function addDays(date, days) {
+            const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            result.setDate(result.getDate() + days);
+            return result;
+        }
+
+        function getWeekDates(offset = 0) {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const dayOfWeek = today.getDay();
+            const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+            const monday = addDays(today, diffToMonday + offset * 7);
+
+            const days = [];
+            for (let i = 0; i < 7; i++) {
+                const d = addDays(monday, i);
+                days.push({
+                    date: d,
+                    key: formatDateKey(d),
+                    shortName: DAY_SHORT_NAMES[i],
+                    dayNum: d.getDate(),
+                    monthNum: d.getMonth() + 1
+                });
+            }
+            return days;
+        }
+
+        function formatHeaderDate() {
+            const now = new Date();
+            const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+            return `${weekdays[now.getDay()]}, ${now.getDate()} tháng ${now.getMonth() + 1}, ${now.getFullYear()}`;
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function createDemoHabits() {
+            const today = new Date();
+            const d0 = formatDateKey(today);
+            const d1 = formatDateKey(addDays(today, -1));
+            const d2 = formatDateKey(addDays(today, -2));
+            const d3 = formatDateKey(addDays(today, -3));
+            const d4 = formatDateKey(addDays(today, -4));
+            const baseTime = Date.now();
+
+            return [
+                {
+                    id: 'habit_demo_1',
+                    name: 'Uống đủ 2 lít nước',
+                    note: 'Chia đều sáng, trưa, chiều',
+                    category: 'Sức khỏe',
+                    emoji: '💧',
+                    color: 'sky',
+                    completedDates: [d3, d2, d1, d0],
+                    createdAt: baseTime - 4000
+                },
+                {
+                    id: 'habit_demo_2',
+                    name: 'Đọc sách 20 phút',
+                    note: 'Ít nhất 15 trang trước khi ngủ',
+                    category: 'Học tập',
+                    emoji: '📖',
+                    color: 'indigo',
+                    completedDates: [d4, d3, d2, d1],
+                    createdAt: baseTime - 3000
+                },
+                {
+                    id: 'habit_demo_3',
+                    name: 'Tập thể dục 30 phút',
+                    note: 'Chạy bộ hoặc tập tại nhà',
+                    category: 'Sức khỏe',
+                    emoji: '🏃',
+                    color: 'emerald',
+                    completedDates: [d2, d0],
+                    createdAt: baseTime - 2000
+                },
+                {
+                    id: 'habit_demo_4',
+                    name: 'Thiền & viết nhật ký',
+                    note: 'Thư giãn 10 phút cuối ngày',
+                    category: 'Tinh thần',
+                    emoji: '🧘',
+                    color: 'violet',
+                    completedDates: [d1],
+                    createdAt: baseTime - 1000
+                }
+            ];
+        }
+
+        function normalizeHabit(h) {
+            return {
+                id: h.id || ('habit_' + Date.now()),
+                name: h.name || 'Thói quen chưa đặt tên',
+                note: h.note || '',
+                category: h.category || 'Cá nhân',
+                emoji: h.emoji || EMOJI_OPTIONS[0],
+                color: COLOR_THEMES[h.color] ? h.color : 'indigo',
+                completedDates: Array.isArray(h.completedDates) ? h.completedDates : [],
+                createdAt: typeof h.createdAt === 'number' ? h.createdAt : Date.now()
+            };
+        }
+
+        // =========================================================================
+        // 5. ĐƯỜNG DẪN LƯU TRỮ & KẾT NỐI ĐÁM MÂY
+        // =========================================================================
+
+        function getDevicePrefsRef() {
+            return doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'preferences');
+        }
+
+        function getGuestHabitsColRef() {
+            return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'habits');
+        }
+
+        function getAccountDocRef(accountKey) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'accounts', accountKey);
+        }
+
+        function setSyncStatus(status) {
+            const dot = document.getElementById('sync-status-dot');
+            const footerNote = document.getElementById('footer-sync-note');
+
+            const map = {
+                connecting: { cls: 'bg-amber-400 animate-pulse', tip: 'Đang kết nối...' },
+                saving: { cls: 'bg-indigo-500 animate-pulse', tip: 'Đang tự động lưu...' },
+                synced: { cls: 'bg-emerald-500', tip: 'Đã lưu & đồng bộ' },
+                offline: { cls: 'bg-slate-400', tip: 'Chế độ tạm (không có kết nối đám mây)' },
+                error: { cls: 'bg-rose-500', tip: 'Lỗi lưu dữ liệu' }
+            };
+
+            const cfg = map[status] || map.synced;
+            dot.className = `w-2 h-2 rounded-full shrink-0 ${cfg.cls}`;
+            dot.title = cfg.tip;
+
+            if (activeAccount) {
+                footerNote.textContent = status === 'saving'
+                    ? `Đang lưu vào tài khoản ${activeAccount.displayName}...`
+                    : `Đang tự động lưu vào tài khoản ${activeAccount.displayName} (${activeAccount.identifier}).`;
+            } else if (isCloudReady) {
+                footerNote.textContent = 'Đang dùng chế độ Khách. Hãy đăng nhập để đồng bộ trên nhiều thiết bị.';
+            } else {
+                footerNote.textContent = 'Đang ở chế độ tạm thời (chưa có kết nối máy chủ lưu trữ).';
+            }
+        }
+
+        function updateAccountUI() {
+            const headerAvatar = document.getElementById('header-avatar');
+            const headerGuestIcon = document.getElementById('header-guest-icon');
+            const headerLabel = document.getElementById('header-account-label');
+            const guestBanner = document.getElementById('guest-banner');
+
+            const authFormsView = document.getElementById('auth-forms-view');
+            const profileView = document.getElementById('account-profile-view');
+            const modalTitle = document.getElementById('account-modal-title');
+            const modalSub = document.getElementById('account-modal-subtitle');
+
+            if (activeAccount) {
+                const initial = (activeAccount.displayName || activeAccount.identifier || 'U').trim().charAt(0).toUpperCase();
+
+                headerAvatar.textContent = initial;
+                headerAvatar.classList.remove('hidden');
+                headerAvatar.classList.add('inline-flex');
+                headerGuestIcon.classList.add('hidden');
+                headerLabel.textContent = activeAccount.displayName;
+
+                guestBanner.classList.add('hidden');
+
+                authFormsView.classList.add('hidden');
+                profileView.classList.remove('hidden');
+                modalTitle.textContent = 'Tài khoản của bạn';
+                modalSub.textContent = 'Mọi thay đổi đều tự động lưu vào tài khoản này';
+
+                document.getElementById('profile-avatar').textContent = initial;
+                document.getElementById('profile-display-name').textContent = activeAccount.displayName;
+                document.getElementById('profile-identifier').textContent = activeAccount.identifier;
+                document.getElementById('profile-habit-count').textContent = habits.length;
+
+                let totalCheckins = 0;
+                habits.forEach(h => { totalCheckins += h.completedDates.length; });
+                document.getElementById('profile-checkin-count').textContent = totalCheckins;
+            } else {
+                headerAvatar.classList.add('hidden');
+                headerAvatar.classList.remove('inline-flex');
+                headerGuestIcon.classList.remove('hidden');
+                headerLabel.textContent = 'Đăng nhập';
+
+                if (!guestBannerDismissed && isCloudReady) {
+                    guestBanner.classList.remove('hidden');
+                } else {
+                    guestBanner.classList.add('hidden');
+                }
+
+                authFormsView.classList.remove('hidden');
+                profileView.classList.add('hidden');
+                modalTitle.textContent = 'Tài khoản HabitFlow';
+                modalSub.textContent = 'Đăng nhập để mở lại thói quen của bạn ở bất kỳ đâu';
+            }
+
+            if (isCloudReady) {
+                setSyncStatus('synced');
+            }
+        }
+
+        async function initCloudConnection() {
+            setSyncStatus('connecting');
+
+            let firebaseConfig = CUSTOM_CLOUD_CONFIG;
+            if (!firebaseConfig) {
+                try {
+                    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                        firebaseConfig = typeof __firebase_config === 'string'
+                            ? JSON.parse(__firebase_config)
+                            : __firebase_config;
+                    }
+                } catch (err) {
+                    console.error('Lỗi đọc cấu hình lưu trữ:', err);
+                }
+            }
+
+            if (!firebaseConfig) {
+                isCloudReady = false;
+                isLoadingData = false;
+                habits = createDemoHabits();
+                setSyncStatus('offline');
+                updateAccountUI();
+                renderAll();
+                return;
+            }
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Luôn hoàn tất xác thực nền trước mọi truy vấn
+                let userCredential = null;
+                if (!CUSTOM_CLOUD_CONFIG && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    try {
+                        userCredential = await signInWithCustomToken(auth, __initial_auth_token);
+                    } catch (tokenErr) {
+                        userCredential = await signInAnonymously(auth);
+                    }
+                } else {
+                    userCredential = await signInAnonymously(auth);
+                }
+
+                currentUser = userCredential.user;
+                isCloudReady = true;
+
+                await restorePreviousSession();
+            } catch (err) {
+                console.error('Lỗi khởi tạo kết nối đám mây:', err);
+                isCloudReady = false;
+                isLoadingData = false;
+                habits = createDemoHabits();
+                setSyncStatus('error');
+                updateAccountUI();
+                renderAll();
+                showToast('Không thể kết nối máy chủ lưu trữ. Hãy kiểm tra Authentication & Rules trên Firebase.', 'error');
+            }
+        }
+
+        async function restorePreviousSession() {
+            if (!db || !currentUser) return;
+
+            const prefsRef = getDevicePrefsRef();
+            let prefs = null;
+
+            try {
+                const snap = await getDoc(prefsRef);
+                if (snap.exists()) {
+                    prefs = snap.data();
+                } else {
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    prefs = {
+                        theme: prefersDark ? 'dark' : 'light',
+                        activeAccountKey: null,
+                        initialized: true
+                    };
+                    await setDoc(prefsRef, prefs);
+                    await seedDemoHabitsToGuest();
+                }
+            } catch (err) {
+                console.error('Lỗi đọc phiên làm việc:', err);
+                prefs = { activeAccountKey: null };
+            }
+
+            if (prefs.theme === 'dark' || prefs.theme === 'light') {
+                applyTheme(prefs.theme === 'dark', false);
+            }
+
+            if (prefs.activeAccountKey) {
+                try {
+                    const accSnap = await getDoc(getAccountDocRef(prefs.activeAccountKey));
+                    if (accSnap.exists()) {
+                        const accData = accSnap.data();
+                        activeAccount = {
+                            accountKey: prefs.activeAccountKey,
+                            identifier: accData.identifier || '',
+                            displayName: accData.displayName || 'Người dùng'
+                        };
+                    } else {
+                        activeAccount = null;
+                        await setDoc(prefsRef, { activeAccountKey: null }, { merge: true });
+                    }
+                } catch (err) {
+                    console.error('Lỗi khôi phục tài khoản:', err);
+                    activeAccount = null;
+                }
+            }
+
+            updateAccountUI();
+            subscribeToCurrentDataSource();
+        }
+
+        async function seedDemoHabitsToGuest() {
+            if (!db || !currentUser) return;
+            const demos = createDemoHabits();
+            await Promise.all(
+                demos.map(h =>
+                    setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'habits', h.id), h)
+                )
+            );
+        }
+
+        function subscribeToCurrentDataSource() {
+            if (!db || !currentUser) return;
+
+            if (unsubscribeData) {
+                unsubscribeData();
+                unsubscribeData = null;
+            }
+
+            isLoadingData = true;
+            setSyncStatus('connecting');
+            renderAll();
+
+            if (activeAccount) {
+                const accRef = getAccountDocRef(activeAccount.accountKey);
+                unsubscribeData = onSnapshot(
+                    accRef,
+                    (snap) => {
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            const map = data && typeof data.habitsMap === 'object' && data.habitsMap !== null
+                                ? data.habitsMap
+                                : {};
+                            habits = Object.values(map).map(normalizeHabit);
+                            habits.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                            if (data.theme === 'dark' || data.theme === 'light') {
+                                applyTheme(data.theme === 'dark', false);
+                            }
+                            if (data.displayName) {
+                                activeAccount.displayName = data.displayName;
+                            }
+                        } else {
+                            habits = [];
+                        }
+                        isLoadingData = false;
+                        updateAccountUI();
+                        setSyncStatus('synced');
+                        renderAll();
+                    },
+                    (err) => {
+                        console.error('Lỗi đồng bộ tài khoản:', err);
+                        isLoadingData = false;
+                        setSyncStatus('error');
+                        renderAll();
+                        showToast('Lỗi đồng bộ dữ liệu tài khoản. Hãy kiểm tra Firestore Rules.', 'error');
+                    }
+                );
+            } else {
+                const colRef = getGuestHabitsColRef();
+                unsubscribeData = onSnapshot(
+                    colRef,
+                    (snapshot) => {
+                        const list = [];
+                        snapshot.forEach(docSnap => {
+                            list.push(normalizeHabit({ id: docSnap.id, ...docSnap.data() }));
+                        });
+                        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        habits = list;
+                        isLoadingData = false;
+                        updateAccountUI();
+                        setSyncStatus('synced');
+                        renderAll();
+                    },
+                    (err) => {
+                        console.error('Lỗi tải dữ liệu chế độ Khách:', err);
+                        isLoadingData = false;
+                        setSyncStatus('error');
+                        renderAll();
+                        showToast('Lỗi tải dữ liệu. Hãy kiểm tra Bước 4 (Firestore Rules) đã Publish chưa.', 'error');
+                    }
+                );
+            }
+        }
+
+        // =========================================================================
+        // 6. NGHIỆP VỤ TÀI KHOẢN (ĐĂNG KÝ, ĐĂNG NHẬP, ĐỔI MẬT KHẨU, ĐĂNG XUẤT)
+        // =========================================================================
+
+        async function registerAccount({ displayName, identifier, password, importCurrentHabits }) {
+            if (!isCloudReady || !db || !currentUser) {
+                throw new Error('Hiện không có kết nối máy chủ lưu trữ nên chưa thể tạo tài khoản.');
+            }
+
+            const normId = normalizeIdentifier(identifier);
+            const accountKey = await deriveAccountKey(normId);
+            const accRef = getAccountDocRef(accountKey);
+
+            const existing = await getDoc(accRef);
+            if (existing.exists()) {
+                throw new Error('Email hoặc Tên đăng nhập này đã có người sử dụng. Hãy thử đăng nhập hoặc chọn tên khác.');
+            }
+
+            const salt = generateSalt();
+            const passwordHash = await sha256Hex(salt + ':' + password);
+
+            const initialList = importCurrentHabits && habits.length > 0 ? habits : createDemoHabits();
+            const habitsMap = {};
+            initialList.forEach(h => {
+                const clean = normalizeHabit(h);
+                habitsMap[clean.id] = clean;
+            });
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const finalName = displayName.trim() || normId.split('@')[0];
+
+            await setDoc(accRef, {
+                identifier: normId,
+                displayName: finalName,
+                salt,
+                passwordHash,
+                theme: isDark ? 'dark' : 'light',
+                habitsMap,
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            });
+
+            await setDoc(
+                getDevicePrefsRef(),
+                { activeAccountKey: accountKey },
+                { merge: true }
+            );
+
+            activeAccount = {
+                accountKey,
+                identifier: normId,
+                displayName: finalName
+            };
+
+            updateAccountUI();
+            subscribeToCurrentDataSource();
+        }
+
+        async function loginAccount({ identifier, password }) {
+            if (!isCloudReady || !db || !currentUser) {
+                throw new Error('Hiện không có kết nối máy chủ lưu trữ nên chưa thể đăng nhập.');
+            }
+
+            const normId = normalizeIdentifier(identifier);
+            const accountKey = await deriveAccountKey(normId);
+            const accRef = getAccountDocRef(accountKey);
+
+            const snap = await getDoc(accRef);
+            if (!snap.exists()) {
+                throw new Error('Không tìm thấy tài khoản này. Bạn hãy kiểm tra lại hoặc chuyển sang tab Đăng ký mới.');
+            }
+
+            const accData = snap.data();
+            const expectedHash = await sha256Hex((accData.salt || '') + ':' + password);
+            if (expectedHash !== accData.passwordHash) {
+                throw new Error('Mật khẩu chưa đúng. Vui lòng thử lại.');
+            }
+
+            await setDoc(
+                getDevicePrefsRef(),
+                { activeAccountKey: accountKey },
+                { merge: true }
+            );
+
+            activeAccount = {
+                accountKey,
+                identifier: accData.identifier || normId,
+                displayName: accData.displayName || normId
+            };
+
+            updateAccountUI();
+            subscribeToCurrentDataSource();
+        }
+
+        async function changeAccountPassword(oldPassword, newPassword) {
+            if (!isCloudReady || !db || !currentUser || !activeAccount) {
+                throw new Error('Bạn chưa đăng nhập tài khoản.');
+            }
+
+            const accRef = getAccountDocRef(activeAccount.accountKey);
+            const snap = await getDoc(accRef);
+            if (!snap.exists()) {
+                throw new Error('Không tìm thấy thông tin tài khoản.');
+            }
+
+            const accData = snap.data();
+            const checkOldHash = await sha256Hex((accData.salt || '') + ':' + oldPassword);
+            if (checkOldHash !== accData.passwordHash) {
+                throw new Error('Mật khẩu hiện tại không đúng.');
+            }
+
+            const newSalt = generateSalt();
+            const newHash = await sha256Hex(newSalt + ':' + newPassword);
+
+            await updateDoc(accRef, {
+                salt: newSalt,
+                passwordHash: newHash,
+                updatedAt: Date.now()
+            });
+        }
+
+        async function logoutAccount() {
+            if (!activeAccount) return;
+
+            activeAccount = null;
+            guestBannerDismissed = false;
+
+            if (isCloudReady && db && currentUser) {
+                try {
+                    await setDoc(
+                        getDevicePrefsRef(),
+                        { activeAccountKey: null },
+                        { merge: true }
+                    );
+                } catch (err) {
+                    console.error('Lỗi cập nhật trạng thái đăng xuất:', err);
+                }
+            }
+
+            updateAccountUI();
+            subscribeToCurrentDataSource();
+            closeAccountModal();
+            showToast('Đã đăng xuất. Dữ liệu tài khoản đã được lưu an toàn!', 'info');
+        }
+
+        // =========================================================================
+        // 7. LƯU / XÓA THÓI QUEN (TỰ ĐỘNG LƯU VÀO TÀI KHOẢN HOẶC CHẾ ĐỘ KHÁCH)
+        // =========================================================================
+
+        async function persistHabit(habit) {
+            if (!isCloudReady || !db || !currentUser) {
+                const idx = habits.findIndex(h => h.id === habit.id);
+                if (idx >= 0) habits[idx] = habit;
+                else habits.unshift(habit);
+                renderAll();
+                return;
+            }
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    await setDoc(
+                        getAccountDocRef(activeAccount.accountKey),
+                        {
+                            habitsMap: { [habit.id]: habit },
+                            updatedAt: Date.now()
+                        },
+                        { merge: true }
+                    );
+                } else {
+                    const habitRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'habits', habit.id);
+                    await setDoc(habitRef, habit);
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi lưu thói quen:', err);
+                setSyncStatus('error');
+                showToast('Không thể lưu thay đổi lên máy chủ.', 'error');
+            }
+        }
+
+        async function removeHabitFromCloud(habitId) {
+            if (!isCloudReady || !db || !currentUser) {
+                habits = habits.filter(h => h.id !== habitId);
+                renderAll();
+                return;
+            }
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    await updateDoc(getAccountDocRef(activeAccount.accountKey), {
+                        [`habitsMap.${habitId}`]: deleteField(),
+                        updatedAt: Date.now()
+                    });
+                } else {
+                    const habitRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'habits', habitId);
+                    await deleteDoc(habitRef);
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi xóa thói quen:', err);
+                setSyncStatus('error');
+                showToast('Không thể xóa thói quen trên máy chủ.', 'error');
+            }
+        }
+
+        async function resetDemoHabitsOnCloud() {
+            const demos = createDemoHabits();
+
+            if (!isCloudReady || !db || !currentUser) {
+                habits = demos;
+                renderAll();
+                return;
+            }
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    const newMap = {};
+                    demos.forEach(h => { newMap[h.id] = h; });
+                    await updateDoc(getAccountDocRef(activeAccount.accountKey), {
+                        habitsMap: newMap,
+                        updatedAt: Date.now()
+                    });
+                } else {
+                    const deletions = habits.map(h =>
+                        deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'habits', h.id))
+                    );
+                    await Promise.all(deletions);
+                    await seedDemoHabitsToGuest();
+                }
+                setSyncStatus('synced');
+                showToast('Đã khôi phục dữ liệu mẫu!', 'info');
+            } catch (err) {
+                console.error('Lỗi khôi phục dữ liệu mẫu:', err);
+                setSyncStatus('error');
+                showToast('Lỗi khi khôi phục dữ liệu mẫu.', 'error');
+            }
+        }
+
+        // =========================================================================
+        // 8. TÍNH TOÁN CHUỖI (STREAK) & RENDER GIAO DIỆN
+        // =========================================================================
+
+        function calculateCurrentStreak(completedDates) {
+            if (!Array.isArray(completedDates) || completedDates.length === 0) return 0;
+            const dateSet = new Set(completedDates);
+            const today = new Date();
+            let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+            if (!dateSet.has(formatDateKey(cursor))) {
+                cursor = addDays(cursor, -1);
+            }
+
+            let streak = 0;
+            while (dateSet.has(formatDateKey(cursor))) {
+                streak++;
+                cursor = addDays(cursor, -1);
+            }
+            return streak;
+        }
+
+        function calculateBestStreak(completedDates) {
+            if (!Array.isArray(completedDates) || completedDates.length === 0) return 0;
+            const sorted = Array.from(new Set(completedDates)).sort();
+            let maxStreak = 1;
+            let current = 1;
+
+            for (let i = 1; i < sorted.length; i++) {
+                const prevParts = sorted[i - 1].split('-').map(Number);
+                const currParts = sorted[i].split('-').map(Number);
+                const prevDate = new Date(prevParts[0], prevParts[1] - 1, prevParts[2]);
+                const currDate = new Date(currParts[0], currParts[1] - 1, currParts[2]);
+                const diffDays = Math.round((currDate - prevDate) / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 1) {
+                    current++;
+                    if (current > maxStreak) maxStreak = current;
+                } else {
+                    current = 1;
+                }
+            }
+            return maxStreak;
+        }
+
+        function renderAll() {
+            renderStats();
+            renderCategoryFilters();
+            renderWeekNavigator();
+            renderHabitList();
+        }
+
+        function renderStats() {
+            const todayKey = getTodayKey();
+            const totalHabits = habits.length;
+            const completedToday = habits.filter(h => h.completedDates.includes(todayKey)).length;
+            const todayPercent = totalHabits > 0 ? Math.round((completedToday / totalHabits) * 100) : 0;
+
+            document.getElementById('stat-today-count').textContent = `${completedToday}/${totalHabits}`;
+            document.getElementById('stat-today-percent').textContent = `${todayPercent}%`;
+            document.getElementById('stat-today-bar').style.width = `${todayPercent}%`;
+
+            let bestStreak = 0;
+            let totalCheckins = 0;
+            habits.forEach(h => {
+                const best = calculateBestStreak(h.completedDates);
+                if (best > bestStreak) bestStreak = best;
+                totalCheckins += h.completedDates.length;
+            });
+
+            document.getElementById('stat-best-streak').textContent = bestStreak;
+            document.getElementById('stat-total-checkins').textContent = totalCheckins;
+
+            const weekDays = getWeekDates(weekOffset);
+            const validDaysInWeek = weekDays.filter(d => d.key <= todayKey);
+            const weekPossible = validDaysInWeek.length * totalHabits;
+            let weekCompleted = 0;
+
+            if (weekPossible > 0) {
+                habits.forEach(h => {
+                    validDaysInWeek.forEach(d => {
+                        if (h.completedDates.includes(d.key)) weekCompleted++;
+                    });
+                });
+            }
+            const weekRate = weekPossible > 0 ? Math.round((weekCompleted / weekPossible) * 100) : 0;
+            document.getElementById('stat-week-rate').textContent = `${weekRate}%`;
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            container.innerHTML = '';
+
+            CATEGORIES.forEach(cat => {
+                const isActive = cat === activeCategory;
+                const count = cat === 'Tất cả'
+                    ? habits.length
+                    : habits.filter(h => h.category === cat).length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isActive
+                    ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all'
+                    : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+                btn.innerHTML = `${cat} <span class="ml-1 text-[11px] opacity-75">${count}</span>`;
+
+                btn.addEventListener('click', () => {
+                    activeCategory = cat;
+                    renderCategoryFilters();
+                    renderHabitList();
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function renderWeekNavigator() {
+            const weekDays = getWeekDates(weekOffset);
+            const todayKey = getTodayKey();
+            const first = weekDays[0];
+            const last = weekDays[6];
+
+            const weekLabelBtn = document.getElementById('today-week-btn');
+            if (weekOffset === 0) {
+                weekLabelBtn.textContent = `Tuần này (${first.dayNum}/${first.monthNum} - ${last.dayNum}/${last.monthNum})`;
+            } else {
+                weekLabelBtn.textContent = `${first.dayNum}/${first.monthNum} - ${last.dayNum}/${last.monthNum}`;
+            }
+
+            const desktopCols = document.getElementById('desktop-days-columns');
+            desktopCols.innerHTML = '';
+            weekDays.forEach(d => {
+                const isToday = d.key === todayKey;
+                const el = document.createElement('div');
+                el.className = isToday
+                    ? 'flex flex-col items-center py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-bold'
+                    : 'flex flex-col items-center py-1 text-slate-500 dark:text-slate-400';
+                el.innerHTML = `
+                    <span class="text-[11px] uppercase">${d.shortName}</span>
+                    <span class="text-xs mt-0.5">${d.dayNum}</span>
+                `;
+                desktopCols.appendChild(el);
+            });
+        }
+
+        function renderHabitList() {
+            const loadingEl = document.getElementById('loading-state');
+            const listEl = document.getElementById('habit-list');
+            const emptyEl = document.getElementById('empty-state');
+            const desktopHeader = document.getElementById('desktop-week-header');
+
+            if (isLoadingData) {
+                loadingEl.classList.remove('hidden');
+                listEl.classList.add('hidden');
+                emptyEl.classList.add('hidden');
+                desktopHeader.classList.add('lg:hidden');
+                return;
+            }
+
+            loadingEl.classList.add('hidden');
+
+            const filtered = activeCategory === 'Tất cả'
+                ? habits
+                : habits.filter(h => h.category === activeCategory);
+
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                desktopHeader.classList.add('lg:hidden');
+                return;
+            }
+
+            listEl.classList.remove('hidden');
+            emptyEl.classList.add('hidden');
+            desktopHeader.classList.remove('lg:hidden');
+
+            const weekDays = getWeekDates(weekOffset);
+            const todayKey = getTodayKey();
+
+            filtered.forEach(habit => {
+                const theme = COLOR_THEMES[habit.color] || COLOR_THEMES.indigo;
+                const streak = calculateCurrentStreak(habit.completedDates);
+
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all grid grid-cols-1 lg:grid-cols-12 gap-4 items-center';
+
+                const infoCol = document.createElement('div');
+                infoCol.className = 'lg:col-span-5 flex items-start justify-between gap-3';
+
+                const leftInfo = document.createElement('div');
+                leftInfo.className = 'flex items-center gap-3.5 min-w-0';
+                leftInfo.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl ${theme.iconBg} flex items-center justify-center text-2xl shrink-0">
+                        ${escapeHTML(habit.emoji)}
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">${escapeHTML(habit.name)}</h3>
+                        </div>
+                        <div class="flex items-center flex-wrap gap-2 mt-1">
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHTML(habit.category)}</span>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold ${streak > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'}">
+                                🔥 ${streak} ngày
+                            </span>
+                            ${habit.note ? `<span class="text-xs text-slate-400 dark:text-slate-500 truncate max-w-[180px]">• ${escapeHTML(habit.note)}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                const mobileActions = createActionButtons(habit, 'flex lg:hidden items-center gap-1 shrink-0');
+                infoCol.appendChild(leftInfo);
+                infoCol.appendChild(mobileActions);
+
+                const daysCol = document.createElement('div');
+                daysCol.className = 'lg:col-span-6 grid grid-cols-7 gap-1.5 sm:gap-2';
+
+                weekDays.forEach(d => {
+                    const isChecked = habit.completedDates.includes(d.key);
+                    const isToday = d.key === todayKey;
+                    const isFuture = d.key > todayKey;
+
+                    const dayWrapper = document.createElement('div');
+                    dayWrapper.className = 'flex flex-col items-center gap-1';
+
+                    const mobileLabel = document.createElement('span');
+                    mobileLabel.className = isToday
+                        ? 'lg:hidden text-[11px] font-bold text-indigo-600 dark:text-indigo-400'
+                        : 'lg:hidden text-[11px] font-medium text-slate-400 dark:text-slate-500';
+                    mobileLabel.textContent = `${d.shortName} ${d.dayNum}`;
+
+                    const checkBtn = document.createElement('button');
+                    checkBtn.type = 'button';
+                    checkBtn.setAttribute('aria-label', `${habit.name} ngày ${d.dayNum}/${d.monthNum}`);
+
+                    let btnClass = 'w-10 h-10 sm:w-11 sm:h-11 rounded-xl border-2 flex items-center justify-center transition-all duration-200 ';
+                    if (isChecked) {
+                        btnClass += `${theme.checkedBtn} scale-100 active:scale-90`;
+                    } else if (isFuture) {
+                        btnClass += 'border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-300 dark:text-slate-700 cursor-not-allowed';
+                    } else if (isToday) {
+                        btnClass += 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/40 dark:bg-indigo-950/30 text-transparent hover:border-indigo-500 active:scale-90';
+                    } else {
+                        btnClass += 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-transparent hover:border-slate-400 dark:hover:border-slate-500 active:scale-90';
+                    }
+
+                    checkBtn.className = btnClass;
+                    checkBtn.innerHTML = isChecked
+                        ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>`
+                        : `<span class="w-2 h-2 rounded-full ${isToday ? 'bg-indigo-300 dark:bg-indigo-700' : 'bg-slate-200 dark:bg-slate-700'}"></span>`;
+
+                    checkBtn.addEventListener('click', () => {
+                        if (isFuture) {
+                            showToast('Chưa đến ngày này, hãy tập trung cho hôm nay nhé!', 'info');
+                            return;
+                        }
+                        toggleHabitDate(habit.id, d.key);
+                    });
+
+                    dayWrapper.appendChild(mobileLabel);
+                    dayWrapper.appendChild(checkBtn);
+                    daysCol.appendChild(dayWrapper);
+                });
+
+                const desktopActions = createActionButtons(habit, 'hidden lg:flex lg:col-span-1 items-center justify-end gap-1');
+
+                card.appendChild(infoCol);
+                card.appendChild(daysCol);
+                card.appendChild(desktopActions);
+                listEl.appendChild(card);
+            });
+        }
+
+        function createActionButtons(habit, wrapperClass) {
+            const container = document.createElement('div');
+            container.className = wrapperClass;
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.title = 'Chỉnh sửa';
+            editBtn.setAttribute('aria-label', 'Chỉnh sửa thói quen');
+            editBtn.className = 'p-2 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors';
+            editBtn.innerHTML = `
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+                </svg>
+            `;
+            editBtn.addEventListener('click', () => openHabitModal(habit));
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.title = 'Xóa';
+            deleteBtn.setAttribute('aria-label', 'Xóa thói quen');
+            deleteBtn.className = 'p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors';
+            deleteBtn.innerHTML = `
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+            `;
+            deleteBtn.addEventListener('click', () => {
+                openConfirmModal(
+                    'Xóa thói quen?',
+                    `Bạn có chắc muốn xóa "${habit.name}" và toàn bộ lịch sử check-in của thói quen này không?`,
+                    () => deleteHabit(habit.id)
+                );
+            });
+
+            container.appendChild(editBtn);
+            container.appendChild(deleteBtn);
+            return container;
+        }
+
+        // =========================================================================
+        // 9. HÀNH ĐỘNG CRUD, MODALS & GIAO DIỆN SÁNG/TỐI
+        // =========================================================================
+
+        async function toggleHabitDate(habitId, dateKey) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+
+            const updatedDates = [...habit.completedDates];
+            const idx = updatedDates.indexOf(dateKey);
+            let isNowCompleted = false;
+
+            if (idx >= 0) {
+                updatedDates.splice(idx, 1);
+            } else {
+                updatedDates.push(dateKey);
+                isNowCompleted = true;
+            }
+
+            const updatedHabit = { ...habit, completedDates: updatedDates };
+            habit.completedDates = updatedDates;
+            renderAll();
+
+            const todayKey = getTodayKey();
+            if (isNowCompleted && dateKey === todayKey && habits.length > 0) {
+                if (habits.every(h => h.completedDates.includes(todayKey))) {
+                    showToast('Xuất sắc! Bạn đã hoàn thành 100% thói quen hôm nay! 🎉', 'success');
+                }
+            }
+
+            await persistHabit(updatedHabit);
+        }
+
+        async function deleteHabit(habitId) {
+            await removeHabitFromCloud(habitId);
+            showToast('Đã xóa thói quen.', 'info');
+        }
+
+        function openHabitModal(habitToEdit = null) {
+            const modal = document.getElementById('habit-modal');
+            const titleEl = document.getElementById('modal-title');
+            const idInput = document.getElementById('habit-id');
+            const nameInput = document.getElementById('habit-name');
+            const noteInput = document.getElementById('habit-note');
+            const catSelect = document.getElementById('habit-category');
+            document.getElementById('habit-name-error').classList.add('hidden');
+
+            if (habitToEdit) {
+                titleEl.textContent = 'Chỉnh sửa thói quen';
+                idInput.value = habitToEdit.id;
+                nameInput.value = habitToEdit.name;
+                noteInput.value = habitToEdit.note || '';
+                catSelect.value = habitToEdit.category;
+                selectedEmoji = habitToEdit.emoji || EMOJI_OPTIONS[0];
+                selectedColor = habitToEdit.color || 'indigo';
+            } else {
+                titleEl.textContent = 'Thêm thói quen mới';
+                idInput.value = '';
+                nameInput.value = '';
+                noteInput.value = '';
+                catSelect.value = activeCategory !== 'Tất cả' ? activeCategory : 'Sức khỏe';
+                selectedEmoji = EMOJI_OPTIONS[0];
+                selectedColor = 'indigo';
+            }
+
+            renderEmojiPicker();
+            renderColorPicker();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function closeHabitModal() {
+            const modal = document.getElementById('habit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showAuthError(msg) {
+            const box = document.getElementById('auth-error-box');
+            if (!msg) {
+                box.classList.add('hidden');
+                box.textContent = '';
+            } else {
+                box.textContent = msg;
+                box.classList.remove('hidden');
+            }
+        }
+
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('tab-login-btn');
+            const regTab = document.getElementById('tab-register-btn');
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+
+            showAuthError('');
+
+            if (tab === 'register') {
+                regTab.className = 'py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+                loginTab.className = 'py-2 rounded-lg text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+            } else {
+                loginTab.className = 'py-2 rounded-lg text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+                regTab.className = 'py-2 rounded-lg text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+                regForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+            }
+        }
+
+        function openAccountModal(defaultTab = 'login') {
+            showAuthError('');
+            document.getElementById('change-pw-error').classList.add('hidden');
+            document.getElementById('change-pw-form').classList.add('hidden');
+            document.getElementById('change-pw-chevron').textContent = '▾';
+
+            if (!activeAccount) {
+                switchAuthTab(defaultTab);
+            }
+            updateAccountUI();
+
+            const modal = document.getElementById('account-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAccountModal() {
+            const modal = document.getElementById('account-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderEmojiPicker() {
+            const container = document.getElementById('emoji-picker');
+            container.innerHTML = '';
+            EMOJI_OPTIONS.forEach(emoji => {
+                const isSelected = emoji === selectedEmoji;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isSelected
+                    ? 'h-9 rounded-xl text-lg flex items-center justify-center bg-indigo-100 dark:bg-indigo-900/70 ring-2 ring-indigo-500 transition-all'
+                    : 'h-9 rounded-xl text-lg flex items-center justify-center bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
+                btn.textContent = emoji;
+                btn.addEventListener('click', () => {
+                    selectedEmoji = emoji;
+                    renderEmojiPicker();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderColorPicker() {
+            const container = document.getElementById('color-picker');
+            container.innerHTML = '';
+            Object.keys(COLOR_THEMES).forEach(colorKey => {
+                const theme = COLOR_THEMES[colorKey];
+                const isSelected = colorKey === selectedColor;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.title = theme.name;
+                btn.className = `w-8 h-8 rounded-full ${theme.swatch} transition-transform ${isSelected ? `ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ${theme.ring} scale-110` : 'opacity-80 hover:opacity-100 hover:scale-105'}`;
+                btn.addEventListener('click', () => {
+                    selectedColor = colorKey;
+                    renderColorPicker();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+            };
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function initThemeFromSystem() {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyTheme(prefersDark, false);
+        }
+
+        function applyTheme(isDark, syncToCloud = true) {
+            const html = document.documentElement;
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+
+            if (isDark) {
+                html.classList.add('dark');
+                iconSun.classList.remove('hidden');
+                iconMoon.classList.add('hidden');
+            } else {
+                html.classList.remove('dark');
+                iconSun.classList.add('hidden');
+                iconMoon.classList.remove('hidden');
+            }
+
+            if (syncToCloud && isCloudReady && db && currentUser) {
+                const themeVal = isDark ? 'dark' : 'light';
+                if (activeAccount) {
+                    updateDoc(getAccountDocRef(activeAccount.accountKey), {
+                        theme: themeVal,
+                        updatedAt: Date.now()
+                    }).catch(err => console.error('Lỗi đồng bộ giao diện tài khoản:', err));
+                }
+                setDoc(getDevicePrefsRef(), { theme: themeVal }, { merge: true })
+                    .catch(err => console.error('Lỗi lưu giao diện:', err));
+            }
+        }
+
+        // =========================================================================
+        // 10. GẮN SỰ KIỆN & KHỞI CHẠY
+        // =========================================================================
+
+        function bindEvents() {
+            document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+                applyTheme(!document.documentElement.classList.contains('dark'), true);
+            });
+
+            document.getElementById('open-account-modal-btn').addEventListener('click', () => openAccountModal('login'));
+            document.getElementById('footer-account-btn').addEventListener('click', () => openAccountModal('login'));
+            document.getElementById('banner-login-btn').addEventListener('click', () => openAccountModal('login'));
+            document.getElementById('dismiss-guest-banner-btn').addEventListener('click', () => {
+                guestBannerDismissed = true;
+                document.getElementById('guest-banner').classList.add('hidden');
+            });
+            document.getElementById('close-account-modal-btn').addEventListener('click', closeAccountModal);
+            document.getElementById('account-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'account-modal') closeAccountModal();
+            });
+
+            document.getElementById('tab-login-btn').addEventListener('click', () => switchAuthTab('login'));
+            document.getElementById('tab-register-btn').addEventListener('click', () => switchAuthTab('register'));
+
+            document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.getAttribute('data-toggle-pw'));
+                    if (!target) return;
+                    target.type = target.type === 'password' ? 'text' : 'password';
+                });
+            });
+
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showAuthError('');
+
+                const identifier = document.getElementById('login-identifier').value.trim();
+                const password = document.getElementById('login-password').value;
+                const btn = document.getElementById('login-submit-btn');
+
+                if (!identifier || !password) {
+                    showAuthError('Vui lòng nhập đầy đủ Email/Tên đăng nhập và Mật khẩu.');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'Đang đăng nhập...';
+                try {
+                    await loginAccount({ identifier, password });
+                    document.getElementById('login-password').value = '';
+                    closeAccountModal();
+                    showToast(`Chào mừng ${activeAccount.displayName} quay trở lại!`, 'success');
+                } catch (err) {
+                    showAuthError(err.message || 'Đăng nhập thất bại. Vui lòng thử lại.');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Đăng nhập & Đồng bộ';
+                }
+            });
+
+            document.getElementById('register-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                showAuthError('');
+
+                const displayName = document.getElementById('register-name').value.trim();
+                const identifier = document.getElementById('register-identifier').value.trim();
+                const password = document.getElementById('register-password').value;
+                const passwordConfirm = document.getElementById('register-password-confirm').value;
+                const importCurrentHabits = document.getElementById('register-import-current').checked;
+                const btn = document.getElementById('register-submit-btn');
+
+                if (identifier.length < 3) {
+                    showAuthError('Email hoặc Tên đăng nhập cần ít nhất 3 ký tự.');
+                    return;
+                }
+                if (password.length < 6) {
+                    showAuthError('Mật khẩu cần ít nhất 6 ký tự để đảm bảo an toàn.');
+                    return;
+                }
+                if (password !== passwordConfirm) {
+                    showAuthError('Mật khẩu nhập lại không khớp.');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'Đang tạo tài khoản...';
+                try {
+                    await registerAccount({ displayName, identifier, password, importCurrentHabits });
+                    document.getElementById('register-password').value = '';
+                    document.getElementById('register-password-confirm').value = '';
+                    closeAccountModal();
+                    showToast(`Đã tạo tài khoản ${activeAccount.displayName}! Dữ liệu của bạn sẽ tự động lưu.`, 'success');
+                } catch (err) {
+                    showAuthError(err.message || 'Không thể tạo tài khoản. Vui lòng thử lại.');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Tạo tài khoản & Tự động lưu';
+                }
+            });
+
+            document.getElementById('toggle-change-pw-btn').addEventListener('click', () => {
+                const form = document.getElementById('change-pw-form');
+                const chevron = document.getElementById('change-pw-chevron');
+                const isHidden = form.classList.toggle('hidden');
+                chevron.textContent = isHidden ? '▾' : '▴';
+            });
+
+            document.getElementById('change-pw-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const errEl = document.getElementById('change-pw-error');
+                const oldPw = document.getElementById('old-password').value;
+                const newPw = document.getElementById('new-password').value;
+
+                errEl.classList.add('hidden');
+                if (!oldPw || newPw.length < 6) {
+                    errEl.textContent = 'Vui lòng nhập mật khẩu cũ và mật khẩu mới (tối thiểu 6 ký tự).';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    await changeAccountPassword(oldPw, newPw);
+                    document.getElementById('old-password').value = '';
+                    document.getElementById('new-password').value = '';
+                    document.getElementById('change-pw-form').classList.add('hidden');
+                    document.getElementById('change-pw-chevron').textContent = '▾';
+                    showToast('Đã cập nhật mật khẩu mới!', 'success');
+                } catch (err) {
+                    errEl.textContent = err.message || 'Không thể đổi mật khẩu.';
+                    errEl.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                logoutAccount();
+            });
+
+            document.getElementById('open-add-modal-btn').addEventListener('click', () => openHabitModal(null));
+            document.getElementById('empty-add-btn').addEventListener('click', () => openHabitModal(null));
+            document.getElementById('close-modal-btn').addEventListener('click', closeHabitModal);
+            document.getElementById('cancel-modal-btn').addEventListener('click', closeHabitModal);
+            document.getElementById('habit-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'habit-modal') closeHabitModal();
+            });
+
+            document.getElementById('habit-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = document.getElementById('habit-id').value;
+                const name = document.getElementById('habit-name').value.trim();
+                const note = document.getElementById('habit-note').value.trim();
+                const category = document.getElementById('habit-category').value;
+
+                if (!name) {
+                    document.getElementById('habit-name-error').classList.remove('hidden');
+                    document.getElementById('habit-name').focus();
+                    return;
+                }
+
+                let habitToSave = null;
+                if (id) {
+                    const existing = habits.find(h => h.id === id);
+                    habitToSave = {
+                        id,
+                        name,
+                        note,
+                        category,
+                        emoji: selectedEmoji,
+                        color: selectedColor,
+                        completedDates: existing ? existing.completedDates : [],
+                        createdAt: existing ? existing.createdAt : Date.now()
+                    };
+                    showToast('Đã cập nhật & tự động lưu thói quen!', 'success');
+                } else {
+                    habitToSave = {
+                        id: 'habit_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                        name,
+                        note,
+                        category,
+                        emoji: selectedEmoji,
+                        color: selectedColor,
+                        completedDates: [],
+                        createdAt: Date.now()
+                    };
+                    showToast('Đã thêm & tự động lưu thói quen mới!', 'success');
+                }
+
+                closeHabitModal();
+                await persistHabit(habitToSave);
+            });
+
+            document.getElementById('prev-week-btn').addEventListener('click', () => {
+                weekOffset--;
+                renderAll();
+            });
+            document.getElementById('next-week-btn').addEventListener('click', () => {
+                weekOffset++;
+                renderAll();
+            });
+            document.getElementById('today-week-btn').addEventListener('click', () => {
+                if (weekOffset !== 0) {
+                    weekOffset = 0;
+                    renderAll();
+                }
+            });
+
+            document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+            document.getElementById('confirm-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'confirm-modal') closeConfirmModal();
+            });
+            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+                if (typeof confirmCallback === 'function') confirmCallback();
+                closeConfirmModal();
+            });
+
+            document.getElementById('reset-demo-btn').addEventListener('click', () => {
+                openConfirmModal(
+                    'Khôi phục dữ liệu mẫu?',
+                    'Toàn bộ thói quen hiện tại sẽ được thay thế bằng 4 thói quen mẫu ban đầu.',
+                    () => {
+                        activeCategory = 'Tất cả';
+                        weekOffset = 0;
+                        resetDemoHabitsOnCloud();
+                    }
+                );
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeHabitModal();
+                    closeAccountModal();
+                    closeConfirmModal();
+                }
+            });
+        }
+
+        function init() {
+            document.getElementById('header-date').textContent = formatHeaderDate();
+            initThemeFromSystem();
+            bindEvents();
+            renderAll();
+            initCloudConnection();
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
