@@ -255,6 +255,140 @@
             </div>
         </section>
 
+        <!-- ==================== KHU VỰC BIỂU ĐỒ THỐNG KÊ THEO THÁNG & NĂM ==================== -->
+        <section id="analytics-section" aria-label="Biểu đồ thống kê theo tháng và năm"
+            class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
+
+            <!-- Tiêu đề & Bộ chuyển đổi chế độ Tháng / Năm -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">Biểu đồ & Thống kê</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Theo dõi tiến độ duy trì thói quen theo tháng và cả năm</p>
+                    </div>
+                </div>
+
+                <!-- Nút chuyển tab Theo tháng / Theo năm -->
+                <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 self-start sm:self-auto">
+                    <button id="chart-mode-month-btn" type="button"
+                        class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">
+                        Theo tháng
+                    </button>
+                    <button id="chart-mode-year-btn" type="button"
+                        class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all">
+                        Theo năm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh điều khiển: Chuyển Tháng/Năm & Lọc theo Thói quen -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <!-- Điều hướng thời gian -->
+                <div class="flex items-center gap-2">
+                    <button id="chart-prev-period-btn" type="button" aria-label="Kỳ trước"
+                        class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                        </svg>
+                    </button>
+
+                    <button id="chart-current-period-btn" type="button" title="Quay về hiện tại"
+                        class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 transition-colors min-w-[140px] text-center">
+                        Tháng hiện tại
+                    </button>
+
+                    <button id="chart-next-period-btn" type="button" aria-label="Kỳ sau"
+                        class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Lọc theo từng thói quen cụ thể -->
+                <div class="flex items-center gap-2">
+                    <label for="chart-habit-select" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">Xem:</label>
+                    <select id="chart-habit-select"
+                        class="w-full sm:w-auto max-w-[230px] px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                        <option value="all">Tất cả thói quen</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 4 chỉ số tóm tắt của Tháng / Năm đang xem -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tỷ lệ hoàn thành</p>
+                    <p id="analytics-avg-rate" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0%</p>
+                </div>
+                <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tổng check-in</p>
+                    <p id="analytics-total-checkins" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0</p>
+                </div>
+                <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Ngày đạt 100%</p>
+                    <p id="analytics-perfect-days" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</p>
+                </div>
+                <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800">
+                    <p id="analytics-best-title" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Đỉnh cao nhất</p>
+                    <p id="analytics-best-value" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1.5 truncate">—</p>
+                </div>
+            </div>
+
+            <!-- Thanh hiển thị chi tiết khi di chuột hoặc chạm vào biểu đồ -->
+            <div id="analytics-hover-info"
+                class="px-3.5 py-2.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200 flex items-center justify-between gap-2 min-h-[42px]">
+                <span>💡 Di chuột hoặc chạm vào từng cột/ô ngày bên dưới để xem chi tiết.</span>
+            </div>
+
+            <!-- Khung Biểu đồ chính (Biểu đồ cột từng ngày trong tháng HOẶC 12 tháng trong năm) -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 id="analytics-main-chart-title" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+                        Tiến độ từng ngày trong tháng
+                    </h3>
+                    <span id="analytics-main-chart-hint" class="text-[11px] text-slate-400 dark:text-slate-500"></span>
+                </div>
+                <div id="analytics-main-chart" class="w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 sm:p-4 overflow-x-auto"></div>
+            </div>
+
+            <!-- Khung Lịch nhiệt (Lịch tháng HOẶC Bản đồ nhiệt 365 ngày cả năm) -->
+            <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 id="analytics-heatmap-title" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+                        Lịch hoàn thành trong tháng
+                    </h3>
+                    <!-- Chú thích mức độ màu -->
+                    <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span>Ít</span>
+                        <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></span>
+                        <span class="w-3 h-3 rounded bg-indigo-100 dark:bg-indigo-950/90"></span>
+                        <span class="w-3 h-3 rounded bg-indigo-300 dark:bg-indigo-800"></span>
+                        <span class="w-3 h-3 rounded bg-indigo-500 dark:bg-indigo-600"></span>
+                        <span class="w-3 h-3 rounded bg-emerald-500"></span>
+                        <span>100%</span>
+                    </div>
+                </div>
+                <div id="analytics-heatmap-wrapper" class="w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 sm:p-4 overflow-x-auto"></div>
+            </div>
+
+            <!-- Xếp hạng mức độ duy trì theo từng thói quen -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 id="analytics-breakdown-title" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+                        Tỷ lệ duy trì từng thói quen
+                    </h3>
+                    <span class="text-[11px] text-slate-400 dark:text-slate-500">Bấm vào thói quen để lọc biểu đồ</span>
+                </div>
+                <div id="analytics-habit-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </div>
+        </section>
+
         <!-- GHI CHÚ CHÂN TRANG -->
         <footer class="pt-4 pb-8 text-center text-xs text-slate-400 dark:text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
             <p id="footer-sync-note">Tự động lưu theo thời gian thực.</p>
@@ -639,6 +773,16 @@
             }
         };
 
+        // Mã màu HEX tương ứng cho biểu đồ SVG
+        const CHART_HEX_COLORS = {
+            indigo: { main: '#6366f1', light: '#818cf8' },
+            emerald: { main: '#10b981', light: '#34d399' },
+            sky: { main: '#0ea5e9', light: '#38bdf8' },
+            violet: { main: '#8b5cf6', light: '#a78bfa' },
+            rose: { main: '#f43f5e', light: '#fb7185' },
+            amber: { main: '#f59e0b', light: '#fbbf24' }
+        };
+
         // =========================================================================
         // 3. TRẠNG THÁI ỨNG DỤNG & TÀI KHOẢN
         // =========================================================================
@@ -664,6 +808,13 @@
         let selectedEmoji = EMOJI_OPTIONS[0];
         let selectedColor = 'indigo';
         let confirmCallback = null;
+
+        // Trạng thái biểu đồ thống kê Tháng / Năm
+        const initialNow = new Date();
+        let chartMode = 'month'; // 'month' | 'year'
+        let chartYear = initialNow.getFullYear();
+        let chartMonth = initialNow.getMonth(); // 0..11
+        let chartHabitFilter = 'all'; // 'all' hoặc habit.id
 
         // Hủy lắng nghe thời gian thực khi đổi tài khoản / đăng xuất
         let unsubscribeData = null;
@@ -1418,6 +1569,7 @@
             renderCategoryFilters();
             renderWeekNavigator();
             renderHabitList();
+            renderAnalytics();
         }
 
         function renderStats() {
@@ -1679,6 +1831,662 @@
             container.appendChild(editBtn);
             container.appendChild(deleteBtn);
             return container;
+        }
+
+        // =========================================================================
+        // 8B. BIỂU ĐỒ & THỐNG KÊ THEO THÁNG / NĂM
+        // =========================================================================
+
+        // Lấy danh sách thói quen đang được áp dụng cho biểu đồ
+        function getTargetHabitsForChart() {
+            if (chartHabitFilter === 'all') return habits;
+            const found = habits.find(h => h.id === chartHabitFilter);
+            return found ? [found] : habits;
+        }
+
+        // Đồng bộ danh sách chọn thói quen trong thẻ <select>
+        function syncChartHabitSelect() {
+            const select = document.getElementById('chart-habit-select');
+            if (!select) return;
+
+            if (chartHabitFilter !== 'all' && !habits.some(h => h.id === chartHabitFilter)) {
+                chartHabitFilter = 'all';
+            }
+
+            select.innerHTML = '<option value="all">Tất cả thói quen</option>';
+            habits.forEach(h => {
+                const opt = document.createElement('option');
+                opt.value = h.id;
+                opt.textContent = `${h.emoji} ${h.name}`;
+                select.appendChild(opt);
+            });
+            select.value = chartHabitFilter;
+        }
+
+        // Tính mức độ hoàn thành cho một ngày cụ thể (YYYY-MM-DD)
+        function getDayStats(dateKey, targetHabits) {
+            const total = targetHabits.length;
+            let completed = 0;
+            const doneNames = [];
+
+            targetHabits.forEach(h => {
+                if (h.completedDates.includes(dateKey)) {
+                    completed++;
+                    doneNames.push(`${h.emoji} ${h.name}`);
+                }
+            });
+
+            const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+            return { completed, total, rate, doneNames };
+        }
+
+        // Trả về class màu nhiệt theo tỷ lệ hoàn thành
+        function getHeatmapLevelClass(rate, isFuture, isEmpty) {
+            if (isFuture) {
+                return 'bg-slate-100/50 dark:bg-slate-800/30 border border-dashed border-slate-200 dark:border-slate-800 text-slate-300 dark:text-slate-600';
+            }
+            if (isEmpty || rate <= 0) {
+                return 'bg-slate-100 dark:bg-slate-800/90 text-slate-400 dark:text-slate-500';
+            }
+            if (rate < 34) {
+                return 'bg-indigo-100 dark:bg-indigo-950/90 text-indigo-700 dark:text-indigo-300';
+            }
+            if (rate < 67) {
+                return 'bg-indigo-300 dark:bg-indigo-800 text-indigo-950 dark:text-indigo-100';
+            }
+            if (rate < 100) {
+                return 'bg-indigo-500 dark:bg-indigo-600 text-white';
+            }
+            return 'bg-emerald-500 dark:bg-emerald-500 text-white';
+        }
+
+        // Cập nhật thanh thông tin chi tiết khi người dùng di chuột hoặc chạm vào cột/ô
+        function setAnalyticsHoverInfo(htmlContent) {
+            const box = document.getElementById('analytics-hover-info');
+            if (box) box.innerHTML = htmlContent;
+        }
+
+        // Hàm điều phối render toàn bộ khu vực Biểu đồ Tháng & Năm
+        function renderAnalytics() {
+            syncChartHabitSelect();
+
+            const monthTabBtn = document.getElementById('chart-mode-month-btn');
+            const yearTabBtn = document.getElementById('chart-mode-year-btn');
+            const periodBtn = document.getElementById('chart-current-period-btn');
+            const mainTitle = document.getElementById('analytics-main-chart-title');
+            const mainHint = document.getElementById('analytics-main-chart-hint');
+            const heatmapTitle = document.getElementById('analytics-heatmap-title');
+            const breakdownTitle = document.getElementById('analytics-breakdown-title');
+
+            // Cập nhật trạng thái nút Tab
+            if (chartMode === 'month') {
+                monthTabBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+                yearTabBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+                periodBtn.textContent = `Tháng ${chartMonth + 1}, ${chartYear}`;
+                mainTitle.textContent = `Tiến độ từng ngày — Tháng ${chartMonth + 1}/${chartYear}`;
+                mainHint.textContent = 'Đơn vị: % hoàn thành mỗi ngày';
+                heatmapTitle.textContent = `Lịch nhiệt Tháng ${chartMonth + 1}/${chartYear}`;
+                breakdownTitle.textContent = `Xếp hạng thói quen trong Tháng ${chartMonth + 1}/${chartYear}`;
+            } else {
+                yearTabBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+                monthTabBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+                periodBtn.textContent = `Năm ${chartYear}`;
+                mainTitle.textContent = `Tiến độ 12 tháng — Năm ${chartYear}`;
+                mainHint.textContent = 'Bấm vào cột tháng để xem chi tiết từng ngày';
+                heatmapTitle.textContent = `Bản đồ nhiệt 365 ngày — Năm ${chartYear}`;
+                breakdownTitle.textContent = `Xếp hạng thói quen trong Năm ${chartYear}`;
+            }
+
+            const mainChartEl = document.getElementById('analytics-main-chart');
+            const heatmapEl = document.getElementById('analytics-heatmap-wrapper');
+            const breakdownEl = document.getElementById('analytics-habit-breakdown');
+            const targetHabits = getTargetHabitsForChart();
+
+            // Xác định màu chủ đạo cho biểu đồ
+            let accentColor = CHART_HEX_COLORS.indigo;
+            if (chartHabitFilter !== 'all' && targetHabits.length === 1) {
+                accentColor = CHART_HEX_COLORS[targetHabits[0].color] || CHART_HEX_COLORS.indigo;
+            }
+
+            // Trạng thái khi chưa có thói quen nào
+            if (habits.length === 0) {
+                document.getElementById('analytics-avg-rate').textContent = '0%';
+                document.getElementById('analytics-total-checkins').textContent = '0';
+                document.getElementById('analytics-perfect-days').textContent = '0';
+                document.getElementById('analytics-best-value').textContent = '—';
+                setAnalyticsHoverInfo('<span>🌱 Hãy thêm ít nhất 1 thói quen để bắt đầu xem biểu đồ theo tháng và năm.</span>');
+                const emptyMarkup = '<p class="text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500 py-8">Chưa có dữ liệu để hiển thị biểu đồ.</p>';
+                mainChartEl.innerHTML = emptyMarkup;
+                heatmapEl.innerHTML = emptyMarkup;
+                breakdownEl.innerHTML = '';
+                return;
+            }
+
+            if (chartMode === 'month') {
+                renderMonthAnalytics(targetHabits, accentColor, mainChartEl, heatmapEl, breakdownEl);
+            } else {
+                renderYearAnalytics(targetHabits, accentColor, mainChartEl, heatmapEl, breakdownEl);
+            }
+        }
+
+        // Render dữ liệu & biểu đồ chế độ THEO THÁNG
+        function renderMonthAnalytics(targetHabits, accentColor, mainChartEl, heatmapEl, breakdownEl) {
+            const todayKey = getTodayKey();
+            const daysInMonth = new Date(chartYear, chartMonth + 1, 0).getDate();
+            const daysData = [];
+
+            let totalCheckins = 0;
+            let totalPossible = 0;
+            let perfectDays = 0;
+            let bestDay = null;
+            const validDateKeys = [];
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateObj = new Date(chartYear, chartMonth, day);
+                const key = formatDateKey(dateObj);
+                const isFuture = key > todayKey;
+                const isToday = key === todayKey;
+                const stats = getDayStats(key, targetHabits);
+
+                if (!isFuture) {
+                    validDateKeys.push(key);
+                    totalCheckins += stats.completed;
+                    totalPossible += stats.total;
+                    if (stats.total > 0 && stats.completed === stats.total) {
+                        perfectDays++;
+                    }
+                    if (!bestDay || stats.rate > bestDay.rate || (stats.rate === bestDay.rate && stats.completed > bestDay.completed)) {
+                        if (stats.completed > 0) bestDay = { day, key, ...stats };
+                    }
+                }
+
+                daysData.push({
+                    day,
+                    dateObj,
+                    key,
+                    isFuture,
+                    isToday,
+                    ...stats
+                });
+            }
+
+            const avgRate = totalPossible > 0 ? Math.round((totalCheckins / totalPossible) * 100) : 0;
+
+            document.getElementById('analytics-avg-rate').textContent = `${avgRate}%`;
+            document.getElementById('analytics-total-checkins').textContent = totalCheckins;
+            document.getElementById('analytics-perfect-days').textContent = perfectDays;
+            document.getElementById('analytics-best-title').textContent = 'Ngày tốt nhất';
+            document.getElementById('analytics-best-value').textContent = bestDay
+                ? `${bestDay.day}/${chartMonth + 1} (${bestDay.rate}%)`
+                : 'Chưa có';
+
+            setAnalyticsHoverInfo(
+                `<span>📅 Tháng ${chartMonth + 1}/${chartYear}: <strong>${totalCheckins}</strong> lượt check-in trong ${validDateKeys.length} ngày đã qua. Chạm vào từng cột hoặc ô lịch để xem chi tiết.</span>`
+            );
+
+            renderMonthlyBarSVG(mainChartEl, daysData, accentColor);
+            renderMonthlyCalendarGrid(heatmapEl, daysData);
+            renderHabitBreakdown(breakdownEl, validDateKeys);
+        }
+
+        // Vẽ biểu đồ cột SVG cho từng ngày trong tháng
+        function renderMonthlyBarSVG(container, daysData, accentColor) {
+            const svgW = 720;
+            const svgH = 215;
+            const padL = 36;
+            const padR = 12;
+            const padT = 18;
+            const padB = 30;
+            const plotW = svgW - padL - padR;
+            const plotH = svgH - padT - padB;
+            const count = daysData.length;
+            const step = plotW / count;
+            const barW = Math.max(8, Math.min(16, step * 0.64));
+
+            let gridSvg = '';
+            [0, 50, 100].forEach(pct => {
+                const y = padT + plotH - (pct / 100) * plotH;
+                gridSvg += `
+                    <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}"
+                        class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="1" ${pct > 0 ? 'stroke-dasharray="4 4"' : ''} />
+                    <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10"
+                        class="text-slate-400 dark:text-slate-500 fill-current font-medium">${pct}%</text>
+                `;
+            });
+
+            let barsSvg = '';
+            daysData.forEach((d, idx) => {
+                const cx = padL + idx * step + step / 2;
+                const x = cx - barW / 2;
+                const h = d.isFuture ? 0 : Math.max(d.rate > 0 ? 4 : 0, (d.rate / 100) * plotH);
+                const y = padT + plotH - h;
+
+                const fillColor = d.rate === 100 && chartHabitFilter === 'all'
+                    ? '#10b981'
+                    : accentColor.main;
+
+                const showLabel = d.day === 1 || d.day % 5 === 0 || d.day === count || d.isToday;
+
+                barsSvg += `
+                    <g class="chart-day-bar cursor-pointer group" data-idx="${idx}">
+                        <!-- Vùng bắt sự kiện chạm/di chuột rộng hơn thanh cột -->
+                        <rect x="${padL + idx * step}" y="${padT}" width="${step}" height="${plotH + 20}" fill="transparent" />
+                        <!-- Nền cột mờ -->
+                        <rect x="${x}" y="${padT}" width="${barW}" height="${plotH}" rx="4"
+                            class="${d.isFuture ? 'text-slate-200/40 dark:text-slate-800/30' : 'text-slate-200/70 dark:text-slate-800/70'} fill-current transition-opacity group-hover:opacity-100" opacity="0.55" />
+                        <!-- Cột dữ liệu thực tế -->
+                        ${h > 0 ? `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fillColor}" class="transition-all duration-200 group-hover:brightness-110" />` : ''}
+                        <!-- Dấu chấm nhấn ngày hôm nay -->
+                        ${d.isToday ? `<circle cx="${cx}" cy="${padT + plotH + 7}" r="2.5" fill="#6366f1" />` : ''}
+                        <!-- Nhãn ngày trục X -->
+                        ${showLabel ? `<text x="${cx}" y="${svgH - 6}" text-anchor="middle" font-size="10"
+                            class="${d.isToday ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-400 dark:text-slate-500 font-medium'} fill-current">${d.day}</text>` : ''}
+                    </g>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="min-w-[540px]">
+                    <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto select-none" role="img" aria-label="Biểu đồ tiến độ hàng ngày trong tháng">
+                        ${gridSvg}
+                        ${barsSvg}
+                    </svg>
+                </div>
+            `;
+
+            const updateDetail = (idx) => {
+                const d = daysData[idx];
+                if (!d) return;
+                const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+                const wd = weekdays[d.dateObj.getDay()];
+                if (d.isFuture) {
+                    setAnalyticsHoverInfo(`<span>🗓️ <strong>${wd}, ${d.day}/${chartMonth + 1}/${chartYear}</strong> — Ngày sắp tới (chưa thống kê).</span>`);
+                } else {
+                    const listStr = d.doneNames.length > 0
+                        ? ` <span class="text-indigo-700/80 dark:text-indigo-300/80">• ${d.doneNames.map(escapeHTML).join(', ')}</span>`
+                        : ' <span class="opacity-70">• Chưa check-in thói quen nào</span>';
+                    setAnalyticsHoverInfo(
+                        `<span class="truncate">🗓️ <strong>${wd}, ${d.day}/${chartMonth + 1}/${chartYear}</strong>: <strong>${d.completed}/${d.total}</strong> (${d.rate}%)${listStr}</span>`
+                    );
+                }
+            };
+
+            container.querySelectorAll('.chart-day-bar').forEach(el => {
+                const idx = Number(el.getAttribute('data-idx'));
+                el.addEventListener('mouseenter', () => updateDetail(idx));
+                el.addEventListener('click', () => updateDetail(idx));
+            });
+        }
+
+        // Vẽ lịch nhiệt (Calendar Heatmap) cho tháng đang chọn
+        function renderMonthlyCalendarGrid(container, daysData) {
+            const firstWeekday = (new Date(chartYear, chartMonth, 1).getDay() + 6) % 7; // T2=0 .. CN=6
+            let html = '<div class="grid grid-cols-7 gap-1.5 sm:gap-2">';
+
+            DAY_SHORT_NAMES.forEach(name => {
+                html += `<div class="text-center text-[11px] font-bold text-slate-400 dark:text-slate-500 pb-1">${name}</div>`;
+            });
+
+            for (let i = 0; i < firstWeekday; i++) {
+                html += '<div></div>';
+            }
+
+            daysData.forEach((d, idx) => {
+                const levelCls = getHeatmapLevelClass(d.rate, d.isFuture, d.total === 0);
+                const todayRing = d.isToday ? 'ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950' : '';
+
+                html += `
+                    <button type="button" data-cal-idx="${idx}"
+                        class="cal-day-cell ${levelCls} ${todayRing} rounded-xl p-1.5 sm:p-2.5 flex flex-col items-center justify-center min-h-[46px] sm:min-h-[54px] transition-transform hover:scale-105 active:scale-95">
+                        <span class="text-xs sm:text-sm font-bold leading-none">${d.day}</span>
+                        <span class="text-[10px] mt-1 font-semibold opacity-85">
+                            ${d.isFuture ? '·' : `${d.rate}%`}
+                        </span>
+                    </button>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+
+            const showCalInfo = (idx) => {
+                const d = daysData[idx];
+                if (!d) return;
+                if (d.isFuture) {
+                    setAnalyticsHoverInfo(`<span>🗓️ <strong>Ngày ${d.day}/${chartMonth + 1}/${chartYear}</strong> — Chưa đến ngày này.</span>`);
+                } else {
+                    const listStr = d.doneNames.length > 0
+                        ? ` • ${d.doneNames.map(escapeHTML).join(', ')}`
+                        : ' • Chưa hoàn thành thói quen nào';
+                    setAnalyticsHoverInfo(
+                        `<span class="truncate">📌 <strong>${d.day}/${chartMonth + 1}/${chartYear}</strong>: Hoàn thành <strong>${d.completed}/${d.total}</strong> (${d.rate}%)${listStr}</span>`
+                    );
+                }
+            };
+
+            container.querySelectorAll('.cal-day-cell').forEach(btn => {
+                const idx = Number(btn.getAttribute('data-cal-idx'));
+                btn.addEventListener('mouseenter', () => showCalInfo(idx));
+                btn.addEventListener('click', () => showCalInfo(idx));
+            });
+        }
+
+        // Render dữ liệu & biểu đồ chế độ THEO NĂM
+        function renderYearAnalytics(targetHabits, accentColor, mainChartEl, heatmapEl, breakdownEl) {
+            const todayKey = getTodayKey();
+            const monthsData = [];
+            const validDateKeys = [];
+
+            let yearCheckins = 0;
+            let yearPossible = 0;
+            let yearPerfectDays = 0;
+            let bestMonth = null;
+
+            for (let m = 0; m < 12; m++) {
+                const daysInM = new Date(chartYear, m + 1, 0).getDate();
+                let mCheckins = 0;
+                let mPossible = 0;
+                let mValidDays = 0;
+                let mPerfectDays = 0;
+
+                for (let day = 1; day <= daysInM; day++) {
+                    const key = formatDateKey(new Date(chartYear, m, day));
+                    if (key <= todayKey) {
+                        validDateKeys.push(key);
+                        mValidDays++;
+                        const st = getDayStats(key, targetHabits);
+                        mCheckins += st.completed;
+                        mPossible += st.total;
+                        if (st.total > 0 && st.completed === st.total) {
+                            mPerfectDays++;
+                        }
+                    }
+                }
+
+                const mRate = mPossible > 0 ? Math.round((mCheckins / mPossible) * 100) : 0;
+                const isFutureMonth = mValidDays === 0;
+
+                yearCheckins += mCheckins;
+                yearPossible += mPossible;
+                yearPerfectDays += mPerfectDays;
+
+                if (!isFutureMonth && mCheckins > 0) {
+                    if (!bestMonth || mRate > bestMonth.rate || (mRate === bestMonth.rate && mCheckins > bestMonth.checkins)) {
+                        bestMonth = { monthIndex: m, rate: mRate, checkins: mCheckins };
+                    }
+                }
+
+                monthsData.push({
+                    monthIndex: m,
+                    label: `T${m + 1}`,
+                    checkins: mCheckins,
+                    possible: mPossible,
+                    validDays: mValidDays,
+                    perfectDays: mPerfectDays,
+                    rate: mRate,
+                    isFuture: isFutureMonth
+                });
+            }
+
+            const yearAvgRate = yearPossible > 0 ? Math.round((yearCheckins / yearPossible) * 100) : 0;
+
+            document.getElementById('analytics-avg-rate').textContent = `${yearAvgRate}%`;
+            document.getElementById('analytics-total-checkins').textContent = yearCheckins;
+            document.getElementById('analytics-perfect-days').textContent = yearPerfectDays;
+            document.getElementById('analytics-best-title').textContent = 'Tháng tốt nhất';
+            document.getElementById('analytics-best-value').textContent = bestMonth
+                ? `Tháng ${bestMonth.monthIndex + 1} (${bestMonth.rate}%)`
+                : 'Chưa có';
+
+            setAnalyticsHoverInfo(
+                `<span>📆 Năm ${chartYear}: <strong>${yearCheckins}</strong> lượt check-in (${yearAvgRate}% trung bình). Bấm vào bất kỳ cột tháng nào để xem chi tiết từng ngày.</span>`
+            );
+
+            renderYearlyBarSVG(mainChartEl, monthsData, accentColor);
+            renderYearlyHeatmapGrid(heatmapEl, targetHabits);
+            renderHabitBreakdown(breakdownEl, validDateKeys);
+        }
+
+        // Vẽ biểu đồ cột + đường xu hướng 12 tháng trong năm (SVG)
+        function renderYearlyBarSVG(container, monthsData, accentColor) {
+            const svgW = 720;
+            const svgH = 230;
+            const padL = 38;
+            const padR = 14;
+            const padT = 24;
+            const padB = 30;
+            const plotW = svgW - padL - padR;
+            const plotH = svgH - padT - padB;
+            const step = plotW / 12;
+            const barW = Math.min(32, step * 0.54);
+            const now = new Date();
+
+            let gridSvg = '';
+            [0, 25, 50, 75, 100].forEach(pct => {
+                const y = padT + plotH - (pct / 100) * plotH;
+                gridSvg += `
+                    <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}"
+                        class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="1" ${pct > 0 ? 'stroke-dasharray="4 4"' : ''} />
+                    ${pct % 50 === 0 ? `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10"
+                        class="text-slate-400 dark:text-slate-500 fill-current font-medium">${pct}%</text>` : ''}
+                `;
+            });
+
+            const trendPoints = [];
+            let barsSvg = '';
+
+            monthsData.forEach((m, idx) => {
+                const cx = padL + idx * step + step / 2;
+                const x = cx - barW / 2;
+                const h = m.isFuture ? 0 : Math.max(m.rate > 0 ? 5 : 0, (m.rate / 100) * plotH);
+                const y = padT + plotH - h;
+                const isCurrentMonth = chartYear === now.getFullYear() && m.monthIndex === now.getMonth();
+
+                if (!m.isFuture) {
+                    trendPoints.push({ cx, cy: padT + plotH - (m.rate / 100) * plotH });
+                }
+
+                const fillColor = m.rate >= 80 && chartHabitFilter === 'all' ? '#10b981' : accentColor.main;
+
+                barsSvg += `
+                    <g class="chart-month-bar cursor-pointer group" data-month="${m.monthIndex}">
+                        <rect x="${padL + idx * step}" y="${padT}" width="${step}" height="${plotH + 22}" fill="transparent" />
+                        <rect x="${x}" y="${padT}" width="${barW}" height="${plotH}" rx="7"
+                            class="${m.isFuture ? 'text-slate-200/40 dark:text-slate-800/30' : 'text-slate-200/70 dark:text-slate-800/70'} fill-current" opacity="0.55" />
+                        ${h > 0 ? `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="${fillColor}" opacity="0.88" class="transition-all duration-200 group-hover:opacity-100" />` : ''}
+                        ${!m.isFuture ? `<text x="${cx}" y="${Math.max(padT - 6, y - 6)}" text-anchor="middle" font-size="10"
+                            class="text-slate-600 dark:text-slate-300 fill-current font-bold">${m.rate}%</text>` : ''}
+                        <text x="${cx}" y="${svgH - 7}" text-anchor="middle" font-size="11"
+                            class="${isCurrentMonth ? 'text-indigo-600 dark:text-indigo-400 font-extrabold' : 'text-slate-500 dark:text-slate-400 font-semibold'} fill-current">${m.label}</text>
+                    </g>
+                `;
+            });
+
+            let trendSvg = '';
+            if (trendPoints.length >= 2) {
+                const pointsStr = trendPoints.map(p => `${p.cx},${p.cy}`).join(' ');
+                trendSvg += `<polyline fill="none" stroke="${accentColor.light}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pointsStr}" class="pointer-events-none" opacity="0.85" />`;
+                trendPoints.forEach(p => {
+                    trendSvg += `<circle cx="${p.cx}" cy="${p.cy}" r="3.5" fill="${accentColor.main}" stroke="white" stroke-width="1.5" class="pointer-events-none" />`;
+                });
+            }
+
+            container.innerHTML = `
+                <div class="min-w-[520px]">
+                    <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto select-none" role="img" aria-label="Biểu đồ tỷ lệ hoàn thành 12 tháng trong năm">
+                        ${gridSvg}
+                        ${barsSvg}
+                        ${trendSvg}
+                    </svg>
+                </div>
+            `;
+
+            container.querySelectorAll('.chart-month-bar').forEach(el => {
+                const mIdx = Number(el.getAttribute('data-month'));
+                const m = monthsData[mIdx];
+
+                el.addEventListener('mouseenter', () => {
+                    if (m.isFuture) {
+                        setAnalyticsHoverInfo(`<span>📆 <strong>Tháng ${mIdx + 1}/${chartYear}</strong> — Chưa đến tháng này.</span>`);
+                    } else {
+                        setAnalyticsHoverInfo(
+                            `<span>📊 <strong>Tháng ${mIdx + 1}/${chartYear}</strong>: Tỷ lệ <strong>${m.rate}%</strong> • <strong>${m.checkins}</strong> lượt check-in • <strong>${m.perfectDays}</strong> ngày đạt 100% <em>(Bấm vào cột để xem chi tiết từng ngày)</em></span>`
+                        );
+                    }
+                });
+
+                // Bấm vào cột tháng để nhảy thẳng sang xem chi tiết từng ngày của tháng đó
+                el.addEventListener('click', () => {
+                    chartMonth = mIdx;
+                    chartMode = 'month';
+                    renderAnalytics();
+                });
+            });
+        }
+
+        // Vẽ bản đồ nhiệt cả năm (365 ngày theo tuần giống GitHub)
+        function renderYearlyHeatmapGrid(container, targetHabits) {
+            const todayKey = getTodayKey();
+            const jan1 = new Date(chartYear, 0, 1);
+            const dec31 = new Date(chartYear, 11, 31);
+            const startPad = (jan1.getDay() + 6) % 7; // T2=0 .. CN=6
+
+            const cells = [];
+            for (let i = 0; i < startPad; i++) {
+                cells.push(null);
+            }
+
+            let cursor = new Date(jan1.getFullYear(), jan1.getMonth(), jan1.getDate());
+            while (cursor <= dec31) {
+                const key = formatDateKey(cursor);
+                const isFuture = key > todayKey;
+                const isToday = key === todayKey;
+                const stats = getDayStats(key, targetHabits);
+                cells.push({
+                    key,
+                    day: cursor.getDate(),
+                    month: cursor.getMonth(),
+                    isFuture,
+                    isToday,
+                    ...stats
+                });
+                cursor = addDays(cursor, 1);
+            }
+
+            const totalWeeks = Math.ceil(cells.length / 7);
+            const monthColLabels = new Array(totalWeeks).fill('');
+            const seenMonths = new Set();
+
+            cells.forEach((cell, idx) => {
+                if (cell && !seenMonths.has(cell.month)) {
+                    seenMonths.add(cell.month);
+                    const col = Math.floor(idx / 7);
+                    monthColLabels[col] = `T${cell.month + 1}`;
+                }
+            });
+
+            let monthHeaderHtml = '<div class="grid gap-1 mb-1.5 pl-7" style="grid-template-columns: repeat(' + totalWeeks + ', 13px);">';
+            monthColLabels.forEach(lbl => {
+                monthHeaderHtml += `<span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 leading-none overflow-visible whitespace-nowrap">${lbl}</span>`;
+            });
+            monthHeaderHtml += '</div>';
+
+            let gridHtml = '<div class="flex items-start gap-1.5">';
+            // Nhãn thứ bên trái
+            gridHtml += `
+                <div class="grid grid-rows-7 gap-1 text-[9px] font-semibold text-slate-400 dark:text-slate-500 w-5 shrink-0 text-right pr-0.5 leading-[13px]">
+                    <span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span><span>CN</span>
+                </div>
+            `;
+
+            // Lưới ô ngày theo cột tuần
+            gridHtml += '<div class="grid grid-flow-col grid-rows-7 gap-1">';
+            cells.forEach((cell, idx) => {
+                if (!cell) {
+                    gridHtml += '<span class="w-[13px] h-[13px]"></span>';
+                    return;
+                }
+                const cls = getHeatmapLevelClass(cell.rate, cell.isFuture, cell.total === 0);
+                const todayCls = cell.isToday ? 'ring-1 ring-indigo-600 dark:ring-indigo-400' : '';
+                gridHtml += `<button type="button" data-ycell="${idx}" aria-label="${cell.day}/${cell.month + 1}/${chartYear}"
+                    class="year-heat-cell w-[13px] h-[13px] rounded-[3px] ${cls} ${todayCls} transition-transform hover:scale-125 focus:outline-none"></button>`;
+            });
+            gridHtml += '</div></div>';
+
+            container.innerHTML = `<div class="inline-block min-w-max">${monthHeaderHtml}${gridHtml}</div>`;
+
+            const showCellInfo = (idx) => {
+                const c = cells[idx];
+                if (!c) return;
+                if (c.isFuture) {
+                    setAnalyticsHoverInfo(`<span>🗓️ <strong>${c.day}/${c.month + 1}/${chartYear}</strong> — Ngày sắp tới.</span>`);
+                } else {
+                    const listStr = c.doneNames.length > 0
+                        ? ` • ${c.doneNames.map(escapeHTML).join(', ')}`
+                        : ' • Chưa check-in';
+                    setAnalyticsHoverInfo(
+                        `<span class="truncate">🟩 <strong>${c.day}/${c.month + 1}/${chartYear}</strong>: <strong>${c.completed}/${c.total}</strong> (${c.rate}%)${listStr}</span>`
+                    );
+                }
+            };
+
+            container.querySelectorAll('.year-heat-cell').forEach(btn => {
+                const idx = Number(btn.getAttribute('data-ycell'));
+                btn.addEventListener('mouseenter', () => showCellInfo(idx));
+                btn.addEventListener('click', () => showCellInfo(idx));
+            });
+        }
+
+        // Render danh sách xếp hạng mức độ duy trì từng thói quen trong kỳ đang xem
+        function renderHabitBreakdown(container, validDateKeys) {
+            const totalDays = validDateKeys.length;
+            const dateSet = new Set(validDateKeys);
+
+            const items = habits.map(h => {
+                let doneCount = 0;
+                h.completedDates.forEach(d => {
+                    if (dateSet.has(d)) doneCount++;
+                });
+                const rate = totalDays > 0 ? Math.round((doneCount / totalDays) * 100) : 0;
+                return { habit: h, doneCount, rate };
+            }).sort((a, b) => b.rate - a.rate || b.doneCount - a.doneCount);
+
+            container.innerHTML = '';
+            items.forEach(({ habit, doneCount, rate }) => {
+                const theme = COLOR_THEMES[habit.color] || COLOR_THEMES.indigo;
+                const isSelected = chartHabitFilter === habit.id;
+
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = `w-full text-left p-3 rounded-xl border transition-all ${
+                    isSelected
+                        ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/40 ring-1 ring-indigo-500'
+                        : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:border-slate-300 dark:hover:border-slate-700'
+                }`;
+
+                row.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-base shrink-0">${escapeHTML(habit.emoji)}</span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHTML(habit.name)}</span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 text-xs">
+                            <span class="text-slate-400 dark:text-slate-500">${doneCount}/${totalDays} ngày</span>
+                            <span class="font-bold text-slate-900 dark:text-white w-9 text-right">${rate}%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-700/70 overflow-hidden">
+                        <div class="h-full rounded-full ${theme.swatch} transition-all duration-500" style="width: ${rate}%"></div>
+                    </div>
+                `;
+
+                row.addEventListener('click', () => {
+                    chartHabitFilter = isSelected ? 'all' : habit.id;
+                    renderAnalytics();
+                });
+
+                container.appendChild(row);
+            });
         }
 
         // =========================================================================
@@ -2123,6 +2931,59 @@
                     weekOffset = 0;
                     renderAll();
                 }
+            });
+
+            // Sự kiện điều khiển Biểu đồ Tháng & Năm
+            document.getElementById('chart-mode-month-btn').addEventListener('click', () => {
+                if (chartMode !== 'month') {
+                    chartMode = 'month';
+                    renderAnalytics();
+                }
+            });
+
+            document.getElementById('chart-mode-year-btn').addEventListener('click', () => {
+                if (chartMode !== 'year') {
+                    chartMode = 'year';
+                    renderAnalytics();
+                }
+            });
+
+            document.getElementById('chart-prev-period-btn').addEventListener('click', () => {
+                if (chartMode === 'month') {
+                    chartMonth--;
+                    if (chartMonth < 0) {
+                        chartMonth = 11;
+                        chartYear--;
+                    }
+                } else {
+                    chartYear--;
+                }
+                renderAnalytics();
+            });
+
+            document.getElementById('chart-next-period-btn').addEventListener('click', () => {
+                if (chartMode === 'month') {
+                    chartMonth++;
+                    if (chartMonth > 11) {
+                        chartMonth = 0;
+                        chartYear++;
+                    }
+                } else {
+                    chartYear++;
+                }
+                renderAnalytics();
+            });
+
+            document.getElementById('chart-current-period-btn').addEventListener('click', () => {
+                const now = new Date();
+                chartYear = now.getFullYear();
+                chartMonth = now.getMonth();
+                renderAnalytics();
+            });
+
+            document.getElementById('chart-habit-select').addEventListener('change', (e) => {
+                chartHabitFilter = e.target.value;
+                renderAnalytics();
             });
 
             document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
