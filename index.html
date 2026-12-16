@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HabitFlow & AnkiTrack AI — Thói Quen & Số Thẻ Anki</title>
+    <title>HabitFlow — Thói Quen, Anki AI & Flocus</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,19 +109,25 @@
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-        <!-- THANH CHUYỂN ĐỔI GIỮA THÓI QUEN & ANKITRACK AI -->
+        <!-- THANH CHUYỂN ĐỔI GIỮA THÓI QUEN, ANKITRACK AI & TẬP TRUNG (FLOCUS) -->
         <nav aria-label="Chuyển đổi không gian theo dõi" class="flex items-center justify-center">
-            <div class="w-full sm:w-auto inline-grid grid-cols-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm gap-1">
+            <div class="w-full sm:w-auto inline-grid grid-cols-3 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm gap-1">
                 <button id="nav-tab-habits" type="button"
-                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition-all">
+                    class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition-all">
                     <span>✅</span>
                     <span>Thói quen</span>
                 </button>
                 <button id="nav-tab-anki" type="button"
-                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                    class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
                     <span>⭐</span>
                     <span>Anki AI</span>
-                    <span id="nav-anki-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">0 thẻ</span>
+                    <span id="nav-anki-badge" class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">0 thẻ</span>
+                </button>
+                <button id="nav-tab-focus" type="button"
+                    class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                    <span>🎧</span>
+                    <span>Tập trung</span>
+                    <span id="nav-focus-badge" class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 tabular-nums">0p</span>
                 </button>
             </div>
         </nav>
@@ -786,6 +792,375 @@
         </div>
         <!-- HẾT KHÔNG GIAN 2: ANKITRACK AI -->
 
+        <!-- ==================== KHÔNG GIAN 3: FLOCUS — KHÔNG GIAN TẬP TRUNG POMODORO ==================== -->
+        <div id="focus-view" class="hidden space-y-6">
+
+            <!-- SÂN KHẤU FLOCUS CHÍNH (CÓ THỂ PHÓNG TO TOÀN MÀN HÌNH) -->
+            <section id="focus-stage" aria-label="Không gian tập trung Flocus"
+                class="relative overflow-hidden rounded-3xl min-h-[560px] sm:min-h-[600px] text-white shadow-xl border border-white/10 flex flex-col justify-between p-5 sm:p-8 transition-all duration-500 select-none"
+                style="background: radial-gradient(circle at 18% 20%, #4338ca 0%, transparent 50%), radial-gradient(circle at 82% 78%, #7e22ce 0%, transparent 52%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #090d1f 100%);">
+
+                <!-- Hiệu ứng ánh sáng nền chuyển động êm dịu -->
+                <div id="focus-orb-1" class="pointer-events-none absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-indigo-500/25 blur-3xl animate-pulse"></div>
+                <div id="focus-orb-2" class="pointer-events-none absolute -bottom-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-fuchsia-500/20 blur-3xl animate-pulse"></div>
+
+                <!-- THANH ĐIỀU KHIỂN PHÍA TRÊN TRONG SÂN KHẤU -->
+                <div class="relative z-20 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Lời chào, Chuỗi ngày Streak & Thống kê tập trung hôm nay -->
+                    <div class="flex flex-col">
+                        <span id="focus-greeting" class="text-xs sm:text-sm font-semibold text-white/80 tracking-wide">Chào buổi tối!</span>
+                        <div class="flex items-center flex-wrap gap-2 mt-1 text-[11px] sm:text-xs text-white/75">
+                            <span id="focus-stage-streak-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-300/30 text-amber-200 font-bold">🔥 0 ngày streak</span>
+                            <span id="focus-stage-today-stats">🍅 0 phiên • 0 phút hôm nay</span>
+                        </div>
+                    </div>
+
+                    <!-- Chuyển chế độ Pomodoro / Đồng hồ tối giản -->
+                    <div class="inline-grid grid-cols-2 p-1 rounded-2xl bg-black/25 backdrop-blur-md border border-white/15">
+                        <button id="focus-mode-pomo-btn" type="button"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition-all">
+                            Pomodoro
+                        </button>
+                        <button id="focus-mode-clock-btn" type="button"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/80 hover:text-white transition-all">
+                            Đồng hồ
+                        </button>
+                    </div>
+
+                    <!-- Nút công cụ nổi: Âm thanh, Giao diện, Cài đặt, Toàn màn hình -->
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <button id="focus-sound-toggle-btn" type="button" title="Trộn âm thanh nền (Mưa, Lo-Fi, Brown Noise)"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-semibold transition-all active:scale-95">
+                            <span>🎧</span>
+                            <span class="hidden sm:inline">Âm thanh</span>
+                            <span id="focus-sound-active-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        </button>
+
+                        <button id="focus-theme-toggle-btn" type="button" title="Đổi không gian nền"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-semibold transition-all active:scale-95">
+                            <span>🎨</span>
+                            <span class="hidden sm:inline">Nền</span>
+                        </button>
+
+                        <button id="focus-config-toggle-btn" type="button" title="Tùy chỉnh thời gian Pomodoro"
+                            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs font-semibold transition-all active:scale-95" aria-label="Cài đặt đồng hồ">
+                            ⚙️
+                        </button>
+
+                        <button id="focus-fullscreen-btn" type="button" title="Toàn màn hình (nhấn Esc để thoát)"
+                            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white transition-all active:scale-95" aria-label="Toàn màn hình">
+                            <svg id="focus-icon-expand" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+                            </svg>
+                            <svg id="focus-icon-compress" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 9h4.5M15 9V4.5M15 9l5.25-5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- POPOVER 1: BỘ TRỘN ÂM THANH NỀN (AMBIENT SOUND MIXER) -->
+                <div id="focus-sound-panel" class="hidden absolute right-4 sm:right-8 top-20 z-30 w-72 sm:w-80 rounded-2xl bg-slate-950/85 backdrop-blur-xl border border-white/15 shadow-2xl p-4 space-y-3.5 text-left">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">🎧 Âm thanh tập trung</h3>
+                            <p class="text-[11px] text-white/60">Trộn nhiều âm thanh nền theo ý thích</p>
+                        </div>
+                        <button id="focus-sound-mute-all-btn" type="button"
+                            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white/85">
+                            Tắt hết
+                        </button>
+                    </div>
+
+                    <div id="focus-sound-channels" class="space-y-3">
+                        <!-- Tiếng mưa -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <button type="button" data-sound-toggle="rain" class="focus-sound-btn inline-flex items-center gap-2 font-semibold text-white/85 hover:text-white">
+                                    <span>🌧️</span><span>Mưa rơi êm dịu</span>
+                                </button>
+                                <span id="sound-val-rain" class="text-[11px] text-white/55 tabular-nums">Tắt</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="0" data-sound-slider="rain"
+                                class="focus-sound-slider w-full h-1.5 rounded-lg accent-sky-400 cursor-pointer bg-white/15">
+                        </div>
+
+                        <!-- Brown Noise -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <button type="button" data-sound-toggle="brown" class="focus-sound-btn inline-flex items-center gap-2 font-semibold text-white/85 hover:text-white">
+                                    <span>🌊</span><span>Sóng trầm (Brown Noise)</span>
+                                </button>
+                                <span id="sound-val-brown" class="text-[11px] text-white/55 tabular-nums">Tắt</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="0" data-sound-slider="brown"
+                                class="focus-sound-slider w-full h-1.5 rounded-lg accent-indigo-400 cursor-pointer bg-white/15">
+                        </div>
+
+                        <!-- Lò sưởi / Quán ấm -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <button type="button" data-sound-toggle="fire" class="focus-sound-btn inline-flex items-center gap-2 font-semibold text-white/85 hover:text-white">
+                                    <span>🔥</span><span>Lò sưởi ấm áp</span>
+                                </button>
+                                <span id="sound-val-fire" class="text-[11px] text-white/55 tabular-nums">Tắt</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="0" data-sound-slider="fire"
+                                class="focus-sound-slider w-full h-1.5 rounded-lg accent-amber-400 cursor-pointer bg-white/15">
+                        </div>
+
+                        <!-- Lo-Fi Synth Pad -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <button type="button" data-sound-toggle="lofi" class="focus-sound-btn inline-flex items-center gap-2 font-semibold text-white/85 hover:text-white">
+                                    <span>🎹</span><span>Hòa âm Lo-Fi Chill</span>
+                                </button>
+                                <span id="sound-val-lofi" class="text-[11px] text-white/55 tabular-nums">Tắt</span>
+                            </div>
+                            <input type="range" min="0" max="100" value="0" data-sound-slider="lofi"
+                                class="focus-sound-slider w-full h-1.5 rounded-lg accent-violet-400 cursor-pointer bg-white/15">
+                        </div>
+                    </div>
+
+                    <label class="flex items-center justify-between pt-2.5 border-t border-white/10 text-xs text-white/80 cursor-pointer">
+                        <span>🔔 Chuông báo khi hết phiên</span>
+                        <input id="focus-chime-checkbox" type="checkbox" checked class="rounded accent-emerald-400 w-4 h-4">
+                    </label>
+                </div>
+
+                <!-- POPOVER 2: CHỌN KHÔNG GIAN NỀN (FLOCUS THEMES) -->
+                <div id="focus-theme-panel" class="hidden absolute right-4 sm:right-8 top-20 z-30 w-72 rounded-2xl bg-slate-950/85 backdrop-blur-xl border border-white/15 shadow-2xl p-4 space-y-3 text-left">
+                    <div class="border-b border-white/10 pb-2">
+                        <h3 class="text-sm font-bold text-white">🎨 Không gian nền</h3>
+                        <p class="text-[11px] text-white/60">Chọn sắc màu giúp bạn tập trung nhất</p>
+                    </div>
+                    <div id="focus-theme-grid" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- POPOVER 3: CÀI ĐẶT THỜI GIAN POMODORO -->
+                <div id="focus-config-panel" class="hidden absolute right-4 sm:right-8 top-20 z-30 w-72 rounded-2xl bg-slate-950/85 backdrop-blur-xl border border-white/15 shadow-2xl p-4 space-y-3.5 text-left">
+                    <div class="border-b border-white/10 pb-2">
+                        <h3 class="text-sm font-bold text-white">⚙️ Cài đặt Pomodoro</h3>
+                        <p class="text-[11px] text-white/60">Tùy chỉnh thời lượng mỗi phiên (phút)</p>
+                    </div>
+                    <form id="focus-config-form" class="space-y-3">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <label for="focus-cfg-work" class="block text-[11px] text-white/70 mb-1">Tập trung</label>
+                                <input id="focus-cfg-work" type="number" min="1" max="180" value="25"
+                                    class="w-full px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-white/40">
+                            </div>
+                            <div>
+                                <label for="focus-cfg-short" class="block text-[11px] text-white/70 mb-1">Nghỉ ngắn</label>
+                                <input id="focus-cfg-short" type="number" min="1" max="60" value="5"
+                                    class="w-full px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-white/40">
+                            </div>
+                            <div>
+                                <label for="focus-cfg-long" class="block text-[11px] text-white/70 mb-1">Nghỉ dài</label>
+                                <input id="focus-cfg-long" type="number" min="1" max="90" value="15"
+                                    class="w-full px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm font-bold text-center focus:outline-none focus:ring-2 focus:ring-white/40">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-pomo-preset="25,5,15" class="focus-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white/90">25 / 5</button>
+                            <button type="button" data-pomo-preset="50,10,20" class="focus-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white/90">50 / 10</button>
+                            <button type="button" data-pomo-preset="45,15,25" class="focus-preset-btn px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white/90">45 / 15</button>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-2 rounded-xl bg-white text-slate-900 text-xs font-extrabold hover:bg-white/90 transition-all active:scale-95">
+                            Áp dụng thời lượng
+                        </button>
+                    </form>
+                </div>
+
+                <!-- KHU VỰC TRUNG TÂM: MỤC TIÊU + ĐỒNG HỒ LỚN + NÚT ĐIỀU KHIỂN -->
+                <div class="relative z-10 flex flex-col items-center justify-center text-center my-auto py-8 sm:py-10 space-y-6">
+                    <!-- Thanh nhập mục tiêu phiên học hiện tại -->
+                    <div class="w-full max-w-md flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 focus-within:bg-white/15 focus-within:border-white/35 transition-all">
+                        <span class="text-base shrink-0">🎯</span>
+                        <input id="focus-current-task-input" type="text" maxlength="70" placeholder="Bạn muốn tập trung làm gì lúc này?"
+                            class="w-full bg-transparent text-sm sm:text-base font-semibold text-white placeholder-white/55 focus:outline-none text-center">
+                    </div>
+
+                    <!-- 3 nút chọn giai đoạn Pomodoro (Ẩn khi ở chế độ Đồng hồ) -->
+                    <div id="focus-pomo-phases" class="flex flex-wrap items-center justify-center gap-2">
+                        <button type="button" data-phase="work"
+                            class="focus-phase-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-md transition-all">
+                            Tập trung
+                        </button>
+                        <button type="button" data-phase="short"
+                            class="focus-phase-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-white/85 hover:bg-white/20 border border-white/15 transition-all">
+                            Nghỉ ngắn
+                        </button>
+                        <button type="button" data-phase="long"
+                            class="focus-phase-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-white/85 hover:bg-white/20 border border-white/15 transition-all">
+                            Nghỉ dài
+                        </button>
+                    </div>
+
+                    <!-- ĐỒNG HỒ KHỔNG LỒ KIỂU FLOCUS -->
+                    <div class="space-y-2">
+                        <div id="focus-timer-display"
+                            class="text-7xl sm:text-8xl md:text-9xl font-extrabold tracking-tight tabular-nums leading-none drop-shadow-lg">
+                            25:00
+                        </div>
+                        <!-- Thanh tiến trình mỏng dưới đồng hồ -->
+                        <div id="focus-progress-wrap" class="w-56 sm:w-72 h-1.5 mx-auto rounded-full bg-white/15 overflow-hidden">
+                            <div id="focus-progress-bar" class="h-full rounded-full bg-white transition-all duration-300" style="width: 100%"></div>
+                        </div>
+                        <p id="focus-clock-date-sub" class="hidden text-xs sm:text-sm font-medium text-white/75 tracking-wide"></p>
+                    </div>
+
+                    <!-- Các nút Start / Pause / Reset / Hoàn thành sớm -->
+                    <div id="focus-pomo-controls" class="flex items-center justify-center gap-3 pt-1">
+                        <button id="focus-reset-btn" type="button" title="Đặt lại đồng hồ"
+                            class="p-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-white transition-all active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
+                        </button>
+
+                        <button id="focus-start-pause-btn" type="button"
+                            class="px-9 sm:px-12 py-3.5 rounded-2xl bg-white hover:bg-white/95 text-slate-900 text-base sm:text-lg font-extrabold shadow-xl shadow-black/25 transition-all active:scale-95 min-w-[165px]">
+                            Bắt đầu
+                        </button>
+
+                        <button id="focus-finish-now-btn" type="button" title="Hoàn thành & Lưu số phút đã tập trung"
+                            class="p-3.5 rounded-2xl bg-white/10 hover:bg-emerald-500/80 backdrop-blur-md border border-white/15 text-white transition-all active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CHÂN SÂN KHẤU: CÂU NÓI ĐỘNG LỰC MỖI NGÀY (LUÂN PHIÊN ANH - VIỆT THEO NGÀY) -->
+                <div class="relative z-10 flex flex-col items-center justify-center gap-2">
+                    <div class="flex items-center flex-wrap justify-center gap-2">
+                        <span id="focus-quote-lang-badge"
+                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-white/80">
+                            ✨ Quote of the Day · EN
+                        </span>
+                        <button id="focus-save-quote-btn" type="button" title="Lưu câu nói này vào bộ sưu tập tâm đắc"
+                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-rose-500/30 border border-white/15 text-[11px] font-semibold text-white/85 hover:text-white transition-all active:scale-95">
+                            <span id="focus-save-quote-icon">🤍</span>
+                            <span id="focus-save-quote-label">Lưu câu hay</span>
+                        </button>
+                        <button id="focus-next-quote-btn" type="button" title="Xem câu động lực khác"
+                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white/80 hover:text-white transition-all active:scale-95">
+                            <span>↻</span>
+                            <span>Câu khác</span>
+                        </button>
+                    </div>
+                    <button id="focus-quote-btn" type="button" title="Mỗi ngày tự động hiện 1 câu mới (luân phiên Anh / Việt)"
+                        class="max-w-xl px-4 py-1.5 rounded-2xl hover:bg-white/10 text-xs sm:text-sm italic text-white/90 hover:text-white transition-colors text-center leading-relaxed">
+                        "Small daily improvements over time lead to stunning results."
+                    </button>
+                </div>
+            </section>
+
+            <!-- KHU VỰC DƯỚI SÂN KHẤU: CHECKLIST PHIÊN HỌC & THỐNG KÊ TẬP TRUNG -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Cột trái: Danh sách việc cần làm phiên này + Chọn nhanh từ Thói quen/Anki -->
+                <section class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">📋 Việc cần hoàn thành phiên này</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm vào việc bất kỳ để ghim lên màn hình Flocus</p>
+                        </div>
+                        <span id="focus-todo-count" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">0 việc</span>
+                    </div>
+
+                    <!-- Gợi ý chọn nhanh từ Thói quen & Anki của bạn -->
+                    <div id="focus-quick-picks" class="flex flex-wrap items-center gap-1.5"></div>
+
+                    <!-- Form thêm việc nhanh -->
+                    <form id="focus-todo-form" class="flex items-center gap-2">
+                        <input id="focus-todo-input" type="text" maxlength="80" placeholder="Thêm việc muốn tập trung (vd: Học 100 thẻ Anki)..."
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        <button type="submit"
+                            class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 shrink-0">
+                            + Thêm
+                        </button>
+                    </form>
+
+                    <!-- Danh sách việc -->
+                    <div id="focus-todo-list" class="space-y-2"></div>
+                </section>
+
+                <!-- Cột phải: Thống kê tập trung 7 ngày & đồng bộ tài khoản -->
+                <section class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">⏱️ Thống kê Tập trung</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Tự động lưu chuỗi ngày & số phút học vào tài khoản</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div class="p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/60">
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">🔥 Chuỗi ngày</p>
+                                <p id="focus-stat-current-streak" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 ngày</p>
+                                <p id="focus-stat-best-streak" class="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5">Kỷ lục: 0 ngày</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-violet-50/80 dark:bg-violet-950/40 border border-violet-100 dark:border-violet-900/60">
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-300">Hôm nay</p>
+                                <p id="focus-stat-today-mins" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 phút</p>
+                                <p id="focus-stat-today-sessions" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 phiên</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">7 ngày qua</p>
+                                <p id="focus-stat-week-mins" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">0 phút</p>
+                                <p id="focus-stat-total-mins" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tổng: 0 giờ</p>
+                            </div>
+                        </div>
+
+                        <!-- Biểu đồ mini 7 ngày tập trung gần nhất -->
+                        <div class="space-y-2">
+                            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">7 ngày gần nhất (phút)</p>
+                            <div id="focus-week-bars" class="grid grid-cols-7 gap-2 items-end h-28 pt-4 px-2 rounded-xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800"></div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-400 dark:text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        💡 Mẹo: Khi đồng hồ đang chạy, bạn vẫn có thể chuyển sang tab <strong>Thói quen</strong> hoặc <strong>Anki AI</strong> — bộ đếm và âm thanh nền sẽ tiếp tục chạy mượt mà!
+                    </p>
+                </section>
+            </div>
+
+            <!-- KHU VỰC LƯU TRỮ CÁC CÂU NÓI ĐỘNG LỰC TÂM ĐẮC -->
+            <section aria-label="Bộ sưu tập câu nói hay đã lưu"
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">💖 Câu nói tâm đắc đã lưu</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Lưu lại câu hay mỗi ngày để đọc lại hoặc ghim lên màn hình Flocus bất cứ lúc nào</p>
+                    </div>
+                    <span id="focus-saved-quotes-count" class="px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-xs font-bold text-rose-600 dark:text-rose-300">0 câu đã lưu</span>
+                </div>
+
+                <!-- Form tự thêm câu nói yêu thích của riêng bạn -->
+                <form id="focus-custom-quote-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input id="focus-custom-quote-input" type="text" maxlength="200" placeholder="Hoặc tự thêm một câu nói hay của riêng bạn..."
+                        class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <select id="focus-custom-quote-lang"
+                            class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+                            <option value="VI">VI</option>
+                            <option value="EN">EN</option>
+                        </select>
+                        <button type="submit"
+                            class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                            + Lưu câu
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Danh sách câu nói đã lưu -->
+                <div id="focus-saved-quotes-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            </section>
+        </div>
+        <!-- HẾT KHÔNG GIAN 3: FLOCUS -->
+
         <!-- GHI CHÚ CHÂN TRANG -->
         <footer class="pt-4 pb-8 text-center text-xs text-slate-400 dark:text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
             <p id="footer-sync-note">Tự động lưu theo thời gian thực.</p>
@@ -1341,9 +1716,142 @@
         let ankiChartYear = initialNow.getFullYear();
         let ankiChartMonth = initialNow.getMonth();
 
+        // Trạng thái không gian Tập trung (Flocus Mode)
+        const BASE_DOC_TITLE = 'HabitFlow — Thói Quen, Anki AI & Flocus';
+        const FOCUS_THEMES = {
+            aura: {
+                name: 'Aura Midnight',
+                preview: 'linear-gradient(135deg, #312e81, #7e22ce)',
+                bg: 'radial-gradient(circle at 18% 20%, #4338ca 0%, transparent 50%), radial-gradient(circle at 82% 78%, #7e22ce 0%, transparent 52%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #090d1f 100%)',
+                orb1: 'bg-indigo-500/25',
+                orb2: 'bg-fuchsia-500/20'
+            },
+            sunset: {
+                name: 'Sunset Lo-Fi',
+                preview: 'linear-gradient(135deg, #be185d, #f59e0b)',
+                bg: 'radial-gradient(circle at 20% 25%, #e11d48 0%, transparent 48%), radial-gradient(circle at 80% 80%, #d97706 0%, transparent 50%), linear-gradient(135deg, #1f1135 0%, #4c1d4b 55%, #271024 100%)',
+                orb1: 'bg-rose-500/25',
+                orb2: 'bg-amber-400/20'
+            },
+            forest: {
+                name: 'Matcha Forest',
+                preview: 'linear-gradient(135deg, #065f46, #10b981)',
+                bg: 'radial-gradient(circle at 18% 22%, #059669 0%, transparent 50%), radial-gradient(circle at 82% 78%, #0f766e 0%, transparent 50%), linear-gradient(135deg, #041d17 0%, #0b3328 55%, #031510 100%)',
+                orb1: 'bg-emerald-400/20',
+                orb2: 'bg-teal-500/20'
+            },
+            ocean: {
+                name: 'Ocean Deep',
+                preview: 'linear-gradient(135deg, #0369a1, #06b6d4)',
+                bg: 'radial-gradient(circle at 20% 20%, #0284c7 0%, transparent 52%), radial-gradient(circle at 80% 80%, #0891b2 0%, transparent 50%), linear-gradient(135deg, #061326 0%, #0c2b4a 55%, #040d1a 100%)',
+                orb1: 'bg-sky-400/25',
+                orb2: 'bg-cyan-400/20'
+            },
+            sakura: {
+                name: 'Sakura Dusk',
+                preview: 'linear-gradient(135deg, #db2777, #8b5cf6)',
+                bg: 'radial-gradient(circle at 22% 24%, #ec4899 0%, transparent 48%), radial-gradient(circle at 78% 76%, #8b5cf6 0%, transparent 52%), linear-gradient(135deg, #1e132c 0%, #3b1d4a 55%, #160e24 100%)',
+                orb1: 'bg-pink-400/25',
+                orb2: 'bg-violet-400/25'
+            },
+            obsidian: {
+                name: 'Minimal Dark',
+                preview: 'linear-gradient(135deg, #0f172a, #334155)',
+                bg: 'radial-gradient(circle at 50% 0%, #1e293b 0%, transparent 60%), linear-gradient(180deg, #09090b 0%, #111827 100%)',
+                orb1: 'bg-slate-500/10',
+                orb2: 'bg-slate-400/10'
+            }
+        };
+
+        // Kho 30 câu động lực Tiếng Anh & 30 câu Tiếng Việt — tự động luân phiên 1 ngày Anh -> 1 ngày Việt (60 ngày không trùng)
+        const FOCUS_QUOTES_EN = [
+            '"Small daily improvements over time lead to stunning results."',
+            '"Focus on being productive instead of busy."',
+            '"Discipline is choosing between what you want now and what you want most."',
+            '"Your future is created by what you do today, not tomorrow."',
+            '"Starve your distractions and feed your focus."',
+            '"Success is the sum of small efforts, repeated day in and day out."',
+            '"It does not matter how slowly you go as long as you do not stop."',
+            '"Deep work is the superpower of the twenty-first century."',
+            '"Action is the foundational key to all success."',
+            '"You do not have to be great to start, but you have to start to be great."',
+            '"The secret of getting ahead is getting started."',
+            '"Consistency is what transforms average into excellence."',
+            '"Where focus goes, energy flows."',
+            '"Do something today that your future self will thank you for."',
+            '"Dream big, start small, act now."',
+            '"A little progress each day adds up to big results."',
+            '"Energy and persistence conquer all things."',
+            '"Stay patient and trust your journey."',
+            '"Fall seven times, stand up eight."',
+            '"What you do every day matters more than what you do once in a while."',
+            '"Simplicity is about subtracting the obvious and adding the meaningful."',
+            '"Focus is a matter of deciding what things you are not going to do."',
+            '"Excellence is not an act, but a habit."',
+            '"Great things are done by a series of small things brought together."',
+            '"Don’t watch the clock; do what it does. Keep going."',
+            '"Hard work beats talent when talent doesn’t work hard."',
+            '"Make each day your masterpiece."',
+            '"Believe you can and you’re halfway there."',
+            '"The best way to predict the future is to create it."',
+            '"One focused hour is worth more than a whole day of distraction."'
+        ];
+
+        const FOCUS_QUOTES_VI = [
+            '"Kỷ luật nhỏ mỗi ngày tạo nên những kết quả phi thường."',
+            '"Chỉ cần bắt đầu 5 phút, đà tập trung sẽ tự dẫn bạn đi tiếp."',
+            '"Đừng tìm sự hoàn hảo, hãy tìm sự đều đặn mỗi ngày."',
+            '"Một giờ tập trung sâu đáng giá hơn cả ngày làm việc xao nhãng."',
+            '"Tương lai của bạn được tạo nên từ những gì bạn làm ngay hôm nay."',
+            '"Bình tĩnh, hít thở sâu và hoàn thành trọn vẹn từng phiên một."',
+            '"Thành công không đến từ việc làm điều lớn lao một lần, mà từ việc làm điều nhỏ bé mỗi ngày."',
+            '"Tập trung vào một việc duy nhất ở hiện tại chính là chìa khóa của hiệu suất."',
+            '"Hôm nay bạn cố gắng thêm một chút, ngày mai bạn sẽ tiến xa hơn rất nhiều."',
+            '"Mọi hành trình vạn dặm đều bắt đầu từ một bước chân kiên định."',
+            '"Đừng để sự trì hoãn đánh cắp ước mơ của chính bạn."',
+            '"Giữ vững chuỗi ngày nỗ lực — phiên bản tốt hơn của bạn đang hình thành."',
+            '"Chậm cũng được, miễn là bạn không dừng lại."',
+            '"Nơi nào có sự chú tâm, nơi đó có sức mạnh."',
+            '"Hãy làm điều gì đó hôm nay để bản thân tương lai phải cảm ơn bạn."',
+            '"Mỗi ngày tiến bộ 1%, sau một năm bạn sẽ mạnh gấp 37 lần."',
+            '"Sự kiên trì biến điều tưởng chừng không thể thành thói quen thường ngày."',
+            '"Ít việc lại, nhưng làm việc nào sâu và chất lượng việc đó."',
+            '"Khi bạn muốn bỏ cuộc, hãy nhớ lý do khiến bạn bắt đầu."',
+            '"Cảm hứng giúp bạn khởi đầu, nhưng thói quen mới là thứ đưa bạn về đích."',
+            '"Đừng so sánh chặng đường của mình với đoạn kết của người khác."',
+            '"Sự tập trung là nghệ thuật biết nói KHÔNG với những thứ gây xao nhãng."',
+            '"Hôm nay vất vả một chút để ngày mai có thêm nhiều lựa chọn tự do."',
+            '"Không có đường tắt đến bất kỳ nơi nào thực sự xứng đáng."',
+            '"Chiến thắng lớn nhất mỗi ngày là chiến thắng sự lười biếng của chính mình."',
+            '"Mỗi phiên Pomodoro hoàn thành là một viên gạch xây nên thành công."',
+            '"Tĩnh lặng trong tâm trí giúp bạn đi nhanh hơn bất kỳ sự vội vã nào."',
+            '"Việc bạn làm đều đặn mỗi ngày quan trọng hơn việc bạn làm bùng nổ một lần."',
+            '"Tắt thông báo, mở đồng hồ lên — thời gian này là dành trọn cho ước mơ của bạn."',
+            '"Bắt đầu ngay lúc này luôn tốt hơn chờ đến lúc hoàn hảo."'
+        ];
+
+        let focusLogs = {}; // { 'YYYY-MM-DD': { date, minutes, sessions } }
+        let focusTodos = []; // [{ id, text, done }]
+        let focusSavedQuotes = []; // [{ id, text, lang, savedDate }]
+        let focusThemeKey = 'aura';
+        let focusViewMode = 'pomodoro'; // 'pomodoro' | 'clock'
+        let focusPhase = 'work'; // 'work' | 'short' | 'long'
+        let focusDurations = { work: 25, short: 5, long: 15 };
+        let focusRemainingSec = 25 * 60;
+        let focusSessionStartedElapsedSec = 0; // Theo dõi số giây đã trôi qua trong phiên tập trung hiện tại
+        let focusIsRunning = false;
+        let focusEndTimestamp = null;
+        let focusTickInterval = null;
+        let focusClockInterval = null;
+        let focusIsFullscreen = false;
+        let focusQuoteOffset = 0;
+        let focusLastQuoteDateKey = '';
+        let focusPinnedQuote = null; // { text, lang } khi người dùng ghim một câu đã lưu lên màn hình
+
         // Hủy lắng nghe thời gian thực khi đổi tài khoản / đăng xuất
         let unsubscribeData = null;
         let unsubscribeAnkiData = null;
+        let unsubscribeFocusData = null;
 
         // =========================================================================
         // 4. TIỆN ÍCH BẢO MẬT (BĂM MẬT KHẨU), NGÀY THÁNG & CHUNG
@@ -1543,6 +2051,10 @@
             return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'anki_logs');
         }
 
+        function getGuestFocusColRef() {
+            return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'focus_logs');
+        }
+
         function getAccountDocRef(accountKey) {
             return doc(db, 'artifacts', appId, 'public', 'data', 'accounts', accountKey);
         }
@@ -1732,6 +2244,9 @@
             if (typeof prefs.ankiGoal === 'number' && prefs.ankiGoal > 0) {
                 ankiDailyGoal = prefs.ankiGoal;
             }
+            if (Array.isArray(prefs.savedQuotes)) {
+                focusSavedQuotes = prefs.savedQuotes;
+            }
 
             if (prefs.activeAccountKey) {
                 try {
@@ -1778,6 +2293,10 @@
                 unsubscribeAnkiData();
                 unsubscribeAnkiData = null;
             }
+            if (unsubscribeFocusData) {
+                unsubscribeFocusData();
+                unsubscribeFocusData = null;
+            }
 
             isLoadingData = true;
             setSyncStatus('connecting');
@@ -1807,6 +2326,26 @@
                             });
                             ankiLogs = nextAnkiLogs;
 
+                            // Đọc lịch sử tập trung Flocus đồng bộ chung trong tài khoản
+                            const rawFocusMap = data && typeof data.focusLogsMap === 'object' && data.focusLogsMap !== null
+                                ? data.focusLogsMap
+                                : {};
+                            const nextFocusLogs = {};
+                            Object.entries(rawFocusMap).forEach(([k, val]) => {
+                                const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(val?.date) ? val.date : k;
+                                if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+                                    nextFocusLogs[dateStr] = {
+                                        date: dateStr,
+                                        minutes: Math.max(0, Math.round(Number(val?.minutes) || 0)),
+                                        sessions: Math.max(0, Math.round(Number(val?.sessions) || 0))
+                                    };
+                                }
+                            });
+                            focusLogs = nextFocusLogs;
+
+                            // Đọc bộ sưu tập câu nói tâm đắc đã lưu trong tài khoản
+                            focusSavedQuotes = Array.isArray(data?.savedQuotes) ? data.savedQuotes : [];
+
                             if (typeof data.ankiGoal === 'number' && data.ankiGoal > 0) {
                                 ankiDailyGoal = data.ankiGoal;
                             }
@@ -1820,6 +2359,8 @@
                         } else {
                             habits = [];
                             ankiLogs = {};
+                            focusLogs = {};
+                            focusSavedQuotes = [];
                         }
                         isLoadingData = false;
                         updateAccountUI();
@@ -1876,6 +2417,42 @@
                         console.error('Lỗi tải nhật ký Anki chế độ Khách:', err);
                     }
                 );
+
+                // Lắng nghe lịch sử tập trung Flocus ở chế độ Khách
+                const focusColRef = getGuestFocusColRef();
+                unsubscribeFocusData = onSnapshot(
+                    focusColRef,
+                    (snapshot) => {
+                        const nextFocus = {};
+                        snapshot.forEach(docSnap => {
+                            const val = docSnap.data();
+                            const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(val?.date) ? val.date : docSnap.id;
+                            if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+                                nextFocus[dateStr] = {
+                                    date: dateStr,
+                                    minutes: Math.max(0, Math.round(Number(val?.minutes) || 0)),
+                                    sessions: Math.max(0, Math.round(Number(val?.sessions) || 0))
+                                };
+                            }
+                        });
+                        focusLogs = nextFocus;
+                        renderFocusStatsUI();
+                    },
+                    (err) => {
+                        console.error('Lỗi tải lịch sử tập trung chế độ Khách:', err);
+                    }
+                );
+
+                // Tải lại danh sách câu nói đã lưu của chế độ Khách
+                getDoc(getDevicePrefsRef())
+                    .then((prefSnap) => {
+                        if (!activeAccount && prefSnap.exists()) {
+                            const pData = prefSnap.data();
+                            focusSavedQuotes = Array.isArray(pData?.savedQuotes) ? pData.savedQuotes : [];
+                            renderFocusSavedQuotes();
+                        }
+                    })
+                    .catch(() => {});
             }
         }
 
@@ -1909,10 +2486,20 @@
 
             // Đồng thời mang theo dữ liệu Anki hiện có nếu người dùng chọn giữ lại
             const ankiLogsMap = {};
+            const focusLogsMap = {};
             if (importCurrentHabits) {
                 Object.entries(ankiLogs).forEach(([k, val]) => {
                     const norm = normalizeAnkiLog(val, k);
                     if (norm.date) ankiLogsMap[norm.date] = norm;
+                });
+                Object.entries(focusLogs).forEach(([k, val]) => {
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+                        focusLogsMap[k] = {
+                            date: k,
+                            minutes: Math.max(0, Math.round(Number(val?.minutes) || 0)),
+                            sessions: Math.max(0, Math.round(Number(val?.sessions) || 0))
+                        };
+                    }
                 });
             }
 
@@ -1927,6 +2514,8 @@
                 theme: isDark ? 'dark' : 'light',
                 habitsMap,
                 ankiLogsMap,
+                focusLogsMap,
+                savedQuotes: importCurrentHabits ? focusSavedQuotes : [],
                 ankiGoal: ankiDailyGoal,
                 createdAt: Date.now(),
                 updatedAt: Date.now()
@@ -2183,6 +2772,10 @@
             renderHabitList();
             renderAnalytics();
             renderAnkiAll();
+            renderFocusQuickPicks();
+            renderFocusStatsUI();
+            renderFocusSavedQuotes();
+            updateFocusGreeting();
         }
 
         function renderStats() {
@@ -3107,33 +3700,52 @@
         // =========================================================================
 
         function switchMainView(viewName) {
-            activeView = viewName === 'anki' ? 'anki' : 'habits';
+            activeView = ['anki', 'focus'].includes(viewName) ? viewName : 'habits';
             const habitsView = document.getElementById('habits-view');
             const ankiView = document.getElementById('anki-view');
+            const focusView = document.getElementById('focus-view');
+
             const tabHabits = document.getElementById('nav-tab-habits');
             const tabAnki = document.getElementById('nav-tab-anki');
+            const tabFocus = document.getElementById('nav-tab-focus');
+
             const addBtn = document.getElementById('open-add-modal-btn');
             const addDeskLbl = document.getElementById('header-add-label-desktop');
             const addMobLbl = document.getElementById('header-add-label-mobile');
 
-            if (activeView === 'anki') {
-                habitsView.classList.add('hidden');
-                ankiView.classList.remove('hidden');
+            const inactiveCls = 'inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
 
-                tabAnki.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm shadow-sky-500/25 transition-all';
-                tabHabits.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+            habitsView.classList.add('hidden');
+            ankiView.classList.add('hidden');
+            focusView.classList.add('hidden');
+            tabHabits.className = inactiveCls;
+            tabAnki.className = inactiveCls;
+            tabFocus.className = inactiveCls;
+
+            if (activeView === 'anki') {
+                ankiView.classList.remove('hidden');
+                tabAnki.className = 'inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm shadow-sky-500/25 transition-all';
 
                 addBtn.className = 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-md shadow-sky-500/25 transition-all active:scale-95';
                 addDeskLbl.textContent = 'Nhập thẻ Anki';
                 addMobLbl.textContent = 'Nhập thẻ';
 
                 renderAnkiAll();
-            } else {
-                ankiView.classList.add('hidden');
-                habitsView.classList.remove('hidden');
+            } else if (activeView === 'focus') {
+                focusView.classList.remove('hidden');
+                tabFocus.className = 'inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-violet-600 text-white shadow-sm shadow-violet-500/25 transition-all';
 
-                tabHabits.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition-all';
-                tabAnki.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+                addBtn.className = 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold shadow-md shadow-violet-500/25 transition-all active:scale-95';
+                addDeskLbl.textContent = 'Toàn màn hình';
+                addMobLbl.textContent = 'Full';
+
+                updateFocusGreeting();
+                renderFocusQuickPicks();
+                renderFocusStatsUI();
+                renderFocusTodos();
+            } else {
+                habitsView.classList.remove('hidden');
+                tabHabits.className = 'inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition-all';
 
                 addBtn.className = 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/25 transition-all active:scale-95';
                 addDeskLbl.textContent = 'Thêm thói quen';
@@ -3973,6 +4585,940 @@
         }
 
         // =========================================================================
+        // 8D. FLOCUS MODE — POMODORO, ĐỒNG HỒ, GIAO DIỆN NỀN & TRỘN ÂM THANH NỀN
+        // =========================================================================
+
+        // Bộ tổng hợp âm thanh nền bằng Web Audio API (hoạt động mượt mà, không phụ thuộc link nhạc ngoài)
+        const FocusSoundEngine = (() => {
+            let ctx = null;
+            const channels = {}; // { rain, brown, fire, lofi }
+            const volumes = { rain: 0, brown: 0, fire: 0, lofi: 0 };
+
+            function ensureCtx() {
+                if (!ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return null;
+                    ctx = new AudioCtx();
+                }
+                if (ctx.state === 'suspended') {
+                    ctx.resume().catch(() => {});
+                }
+                return ctx;
+            }
+
+            // Tạo buffer tiếng ồn chuẩn hóa (pink / brown / crackle)
+            function createNoiseBuffer(audioCtx, type) {
+                const length = audioCtx.sampleRate * 4;
+                const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+                const output = buffer.getChannelData(0);
+
+                if (type === 'brown') {
+                    let lastOut = 0.0;
+                    for (let i = 0; i < length; i++) {
+                        const white = Math.random() * 2 - 1;
+                        output[i] = (lastOut + 0.02 * white) / 1.02;
+                        lastOut = output[i];
+                        output[i] *= 3.2;
+                    }
+                } else if (type === 'rain') {
+                    // Pink noise êm tai cho tiếng mưa rơi
+                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                    for (let i = 0; i < length; i++) {
+                        const white = Math.random() * 2 - 1;
+                        b0 = 0.99886 * b0 + white * 0.0555179;
+                        b1 = 0.99332 * b1 + white * 0.0750759;
+                        b2 = 0.96900 * b2 + white * 0.1538520;
+                        b3 = 0.86650 * b3 + white * 0.3104856;
+                        b4 = 0.55000 * b4 + white * 0.5329522;
+                        b5 = -0.7616 * b5 - white * 0.0168980;
+                        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.09;
+                        b6 = white * 0.115926;
+                    }
+                } else {
+                    // Tiếng lò sưởi: nền trầm ấm + lách tách nhẹ
+                    let last = 0;
+                    for (let i = 0; i < length; i++) {
+                        const white = Math.random() * 2 - 1;
+                        last = (last + 0.03 * white) / 1.03;
+                        let sample = last * 2.5;
+                        if (Math.random() < 0.00055) {
+                            sample += (Math.random() * 2 - 1) * 0.55;
+                        }
+                        output[i] = Math.max(-1, Math.min(1, sample));
+                    }
+                }
+                return buffer;
+            }
+
+            function buildChannel(key) {
+                const audioCtx = ensureCtx();
+                if (!audioCtx) return null;
+
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+                gainNode.connect(audioCtx.destination);
+
+                if (key === 'lofi') {
+                    // Hợp âm ấm áp Fmaj7 (F3, A3, C4, E4) lọc trầm cho cảm giác Lo-Fi Pad thư giãn
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(520, audioCtx.currentTime);
+                    filter.connect(gainNode);
+
+                    const freqs = [174.61, 220.0, 261.63, 329.63];
+                    const oscs = freqs.map((f, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                        osc.frequency.setValueAtTime(f + (idx - 1.5) * 0.35, audioCtx.currentTime);
+                        const subGain = audioCtx.createGain();
+                        subGain.gain.setValueAtTime(0.065, audioCtx.currentTime);
+                        osc.connect(subGain);
+                        subGain.connect(filter);
+                        osc.start();
+                        return osc;
+                    });
+                    return { gainNode, stop: () => oscs.forEach(o => { try { o.stop(); } catch (_) {} }) };
+                }
+
+                const src = audioCtx.createBufferSource();
+                src.buffer = createNoiseBuffer(audioCtx, key);
+                src.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                if (key === 'rain') {
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(950, audioCtx.currentTime);
+                    filter.Q.setValueAtTime(0.45, audioCtx.currentTime);
+                } else if (key === 'brown') {
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(340, audioCtx.currentTime);
+                } else {
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(780, audioCtx.currentTime);
+                }
+
+                src.connect(filter);
+                filter.connect(gainNode);
+                src.start();
+                return { gainNode, stop: () => { try { src.stop(); } catch (_) {} } };
+            }
+
+            function updateSoundUI() {
+                let anyActive = false;
+                Object.keys(volumes).forEach(key => {
+                    const vol = volumes[key];
+                    if (vol > 0) anyActive = true;
+                    const valEl = document.getElementById(`sound-val-${key}`);
+                    if (valEl) valEl.textContent = vol > 0 ? `${vol}%` : 'Tắt';
+                    const slider = document.querySelector(`[data-sound-slider="${key}"]`);
+                    if (slider && Number(slider.value) !== vol) slider.value = vol;
+                });
+
+                const dot = document.getElementById('focus-sound-active-dot');
+                if (dot) {
+                    if (anyActive) dot.classList.remove('hidden');
+                    else dot.classList.add('hidden');
+                }
+            }
+
+            function setVolume(key, percent) {
+                const v = Math.max(0, Math.min(100, Number(percent) || 0));
+                volumes[key] = v;
+
+                if (v > 0 && !channels[key]) {
+                    channels[key] = buildChannel(key);
+                }
+
+                if (channels[key] && ctx) {
+                    const maxGain = key === 'lofi' ? 0.38 : (key === 'brown' ? 0.35 : 0.45);
+                    const targetGain = (v / 100) * maxGain;
+                    channels[key].gainNode.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.08);
+                }
+
+                updateSoundUI();
+            }
+
+            function getVolume(key) {
+                return volumes[key] || 0;
+            }
+
+            function muteAll() {
+                Object.keys(volumes).forEach(k => setVolume(k, 0));
+            }
+
+            // Chuông thiền êm dịu khi kết thúc 1 phiên Pomodoro
+            function playCompletionChime() {
+                const chimeChk = document.getElementById('focus-chime-checkbox');
+                if (chimeChk && !chimeChk.checked) return;
+
+                const audioCtx = ensureCtx();
+                if (!audioCtx) return;
+
+                const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const startAt = audioCtx.currentTime + idx * 0.14;
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, startAt);
+
+                    gain.gain.setValueAtTime(0.001, startAt);
+                    gain.gain.exponentialRampToValueAtTime(0.16, startAt + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.4);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startAt);
+                    osc.stop(startAt + 1.45);
+                });
+            }
+
+            return { setVolume, getVolume, muteAll, playCompletionChime };
+        })();
+
+        function closeAllFocusPopovers() {
+            ['focus-sound-panel', 'focus-theme-panel', 'focus-config-panel'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        function toggleFocusPopover(panelId) {
+            const target = document.getElementById(panelId);
+            if (!target) return;
+            const willOpen = target.classList.contains('hidden');
+            closeAllFocusPopovers();
+            if (willOpen) target.classList.remove('hidden');
+        }
+
+        function renderFocusThemeGrid() {
+            const grid = document.getElementById('focus-theme-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            Object.entries(FOCUS_THEMES).forEach(([key, theme]) => {
+                const isSelected = key === focusThemeKey;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `flex items-center gap-2 p-2 rounded-xl border text-left transition-all ${
+                    isSelected
+                        ? 'bg-white/20 border-white/60 text-white font-bold'
+                        : 'bg-white/5 hover:bg-white/15 border-white/10 text-white/80 font-medium'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-5 h-5 rounded-lg shrink-0 border border-white/25" style="background: ${theme.preview}"></span>
+                    <span class="text-xs truncate">${escapeHTML(theme.name)}</span>
+                `;
+                btn.addEventListener('click', () => applyFocusTheme(key));
+                grid.appendChild(btn);
+            });
+        }
+
+        function applyFocusTheme(themeKey) {
+            const theme = FOCUS_THEMES[themeKey] || FOCUS_THEMES.aura;
+            focusThemeKey = FOCUS_THEMES[themeKey] ? themeKey : 'aura';
+
+            const stage = document.getElementById('focus-stage');
+            const orb1 = document.getElementById('focus-orb-1');
+            const orb2 = document.getElementById('focus-orb-2');
+
+            if (stage) stage.style.background = theme.bg;
+            if (orb1) orb1.className = `pointer-events-none absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full ${theme.orb1} blur-3xl animate-pulse`;
+            if (orb2) orb2.className = `pointer-events-none absolute -bottom-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full ${theme.orb2} blur-3xl animate-pulse`;
+
+            renderFocusThemeGrid();
+        }
+
+        function updateFocusGreeting() {
+            const el = document.getElementById('focus-greeting');
+            if (!el) return;
+            const h = new Date().getHours();
+            const part = h < 12 ? 'Chào buổi sáng' : (h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối');
+            const name = activeAccount?.displayName ? `, ${activeAccount.displayName}` : '';
+            el.textContent = `${part}${name} ✨`;
+        }
+
+        // Tính chuỗi ngày tập trung liên tiếp (Flocus Streak)
+        function calculateFocusStreaks() {
+            const activeDates = Object.keys(focusLogs)
+                .filter(k => (focusLogs[k]?.minutes || 0) > 0 || (focusLogs[k]?.sessions || 0) > 0)
+                .sort();
+
+            if (activeDates.length === 0) return { current: 0, best: 0 };
+
+            const dateSet = new Set(activeDates);
+            const today = new Date();
+            let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+            // Nếu hôm nay chưa có phiên nào, tính nối tiếp từ hôm qua
+            if (!dateSet.has(formatDateKey(cursor))) {
+                cursor = addDays(cursor, -1);
+            }
+
+            let current = 0;
+            while (dateSet.has(formatDateKey(cursor))) {
+                current++;
+                cursor = addDays(cursor, -1);
+            }
+
+            let best = 1;
+            let run = 1;
+            for (let i = 1; i < activeDates.length; i++) {
+                const p = activeDates[i - 1].split('-').map(Number);
+                const c = activeDates[i].split('-').map(Number);
+                const diff = Math.round((new Date(c[0], c[1] - 1, c[2]) - new Date(p[0], p[1] - 1, p[2])) / 86400000);
+                if (diff === 1) {
+                    run++;
+                    if (run > best) best = run;
+                } else {
+                    run = 1;
+                }
+            }
+
+            return { current, best };
+        }
+
+        function formatMMSS(totalSec) {
+            const s = Math.max(0, Math.floor(totalSec));
+            const mins = Math.floor(s / 60);
+            const secs = s % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateFocusDisplayUI() {
+            const displayEl = document.getElementById('focus-timer-display');
+            const progressBar = document.getElementById('focus-progress-bar');
+            const progressWrap = document.getElementById('focus-progress-wrap');
+            const clockSub = document.getElementById('focus-clock-date-sub');
+            const navBadge = document.getElementById('nav-focus-badge');
+
+            if (!displayEl) return;
+
+            if (focusViewMode === 'clock') {
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const ss = String(now.getSeconds()).padStart(2, '0');
+                displayEl.textContent = `${hh}:${mm}:${ss}`;
+                if (progressWrap) progressWrap.classList.add('hidden');
+                if (clockSub) {
+                    clockSub.textContent = formatHeaderDate();
+                    clockSub.classList.remove('hidden');
+                }
+            } else {
+                const timeStr = formatMMSS(focusRemainingSec);
+                displayEl.textContent = timeStr;
+                if (progressWrap) progressWrap.classList.remove('hidden');
+                if (clockSub) clockSub.classList.add('hidden');
+
+                const totalSec = Math.max(1, (focusDurations[focusPhase] || 25) * 60);
+                const pct = Math.max(0, Math.min(100, (focusRemainingSec / totalSec) * 100));
+                if (progressBar) progressBar.style.width = `${pct}%`;
+
+                if (focusIsRunning) {
+                    const phaseLbl = focusPhase === 'work' ? '🎯' : '☕';
+                    document.title = `${timeStr} ${phaseLbl} HabitFlow`;
+                    if (navBadge) navBadge.textContent = timeStr;
+                } else {
+                    document.title = BASE_DOC_TITLE;
+                }
+            }
+        }
+
+        function setFocusViewMode(mode) {
+            focusViewMode = mode === 'clock' ? 'clock' : 'pomodoro';
+            const pomoBtn = document.getElementById('focus-mode-pomo-btn');
+            const clockBtn = document.getElementById('focus-mode-clock-btn');
+            const phasesEl = document.getElementById('focus-pomo-phases');
+            const controlsEl = document.getElementById('focus-pomo-controls');
+
+            if (focusViewMode === 'clock') {
+                clockBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition-all';
+                pomoBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/80 hover:text-white transition-all';
+                if (phasesEl) phasesEl.classList.add('hidden');
+                if (controlsEl) controlsEl.classList.add('hidden');
+            } else {
+                pomoBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition-all';
+                clockBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/80 hover:text-white transition-all';
+                if (phasesEl) phasesEl.classList.remove('hidden');
+                if (controlsEl) controlsEl.classList.remove('hidden');
+            }
+            updateFocusDisplayUI();
+        }
+
+        function setFocusPhase(phase, resetTimer = true) {
+            if (!['work', 'short', 'long'].includes(phase)) return;
+            if (focusIsRunning) pauseFocusTimer();
+            focusPhase = phase;
+
+            document.querySelectorAll('.focus-phase-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-phase') === phase;
+                btn.className = isSelected
+                    ? 'focus-phase-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-md transition-all'
+                    : 'focus-phase-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/10 text-white/85 hover:bg-white/20 border border-white/15 transition-all';
+            });
+
+            if (resetTimer) {
+                focusRemainingSec = (focusDurations[focusPhase] || 25) * 60;
+                focusSessionStartedElapsedSec = 0;
+                const startBtn = document.getElementById('focus-start-pause-btn');
+                if (startBtn) startBtn.textContent = 'Bắt đầu';
+            }
+            updateFocusDisplayUI();
+        }
+
+        function startFocusTimer() {
+            if (focusIsRunning) return;
+            if (focusRemainingSec <= 0) {
+                focusRemainingSec = (focusDurations[focusPhase] || 25) * 60;
+                focusSessionStartedElapsedSec = 0;
+            }
+
+            focusIsRunning = true;
+            focusEndTimestamp = Date.now() + focusRemainingSec * 1000;
+
+            const startBtn = document.getElementById('focus-start-pause-btn');
+            if (startBtn) startBtn.textContent = 'Tạm dừng';
+
+            clearInterval(focusTickInterval);
+            focusTickInterval = setInterval(() => {
+                const remaining = Math.ceil((focusEndTimestamp - Date.now()) / 1000);
+                const prevRem = focusRemainingSec;
+                focusRemainingSec = Math.max(0, remaining);
+                if (focusPhase === 'work' && prevRem > focusRemainingSec) {
+                    focusSessionStartedElapsedSec += (prevRem - focusRemainingSec);
+                }
+                updateFocusDisplayUI();
+
+                if (focusRemainingSec <= 0) {
+                    handleFocusTimerComplete(false);
+                }
+            }, 250);
+
+            updateFocusDisplayUI();
+        }
+
+        function pauseFocusTimer() {
+            focusIsRunning = false;
+            clearInterval(focusTickInterval);
+            focusTickInterval = null;
+            focusEndTimestamp = null;
+
+            const totalSec = (focusDurations[focusPhase] || 25) * 60;
+            const startBtn = document.getElementById('focus-start-pause-btn');
+            if (startBtn) {
+                startBtn.textContent = focusRemainingSec < totalSec && focusRemainingSec > 0 ? 'Tiếp tục' : 'Bắt đầu';
+            }
+            document.title = BASE_DOC_TITLE;
+            renderFocusStatsUI();
+        }
+
+        function resetFocusTimer() {
+            pauseFocusTimer();
+            focusRemainingSec = (focusDurations[focusPhase] || 25) * 60;
+            focusSessionStartedElapsedSec = 0;
+            const startBtn = document.getElementById('focus-start-pause-btn');
+            if (startBtn) startBtn.textContent = 'Bắt đầu';
+            updateFocusDisplayUI();
+            renderFocusStatsUI();
+        }
+
+        async function persistFocusSession(addedMinutes) {
+            const mins = Math.max(1, Math.round(addedMinutes));
+            const todayKey = getTodayKey();
+            const existing = focusLogs[todayKey] || { date: todayKey, minutes: 0, sessions: 0 };
+            const updated = {
+                date: todayKey,
+                minutes: (existing.minutes || 0) + mins,
+                sessions: (existing.sessions || 0) + 1
+            };
+
+            focusLogs[todayKey] = updated;
+            renderFocusStatsUI();
+
+            if (!isCloudReady || !db || !currentUser) return;
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    await setDoc(
+                        getAccountDocRef(activeAccount.accountKey),
+                        {
+                            focusLogsMap: { [todayKey]: updated },
+                            updatedAt: Date.now()
+                        },
+                        { merge: true }
+                    );
+                } else {
+                    const fRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'focus_logs', todayKey);
+                    await setDoc(fRef, updated);
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi lưu phiên tập trung:', err);
+                setSyncStatus('error');
+            }
+        }
+
+        async function handleFocusTimerComplete(manualFinish = false) {
+            const wasWork = focusPhase === 'work';
+            const totalPhaseSec = (focusDurations[focusPhase] || 25) * 60;
+            const elapsedSec = manualFinish
+                ? Math.max(focusSessionStartedElapsedSec, totalPhaseSec - focusRemainingSec)
+                : totalPhaseSec;
+
+            pauseFocusTimer();
+
+            if (wasWork) {
+                const earnedMinutes = manualFinish ? Math.round(elapsedSec / 60) : (focusDurations.work || 25);
+                if (manualFinish && earnedMinutes < 1) {
+                    showToast('Hãy tập trung ít nhất 1 phút để ghi nhận phiên này nhé!', 'info');
+                    return;
+                }
+                FocusSoundEngine.playCompletionChime();
+                await persistFocusSession(earnedMinutes);
+                const { current } = calculateFocusStreaks();
+                showToast(`Tuyệt vời! Đã lưu +${earnedMinutes} phút tập trung (🔥 ${current} ngày streak)!`, 'success');
+                setFocusPhase('short', true);
+            } else {
+                FocusSoundEngine.playCompletionChime();
+                showToast('Hết giờ nghỉ rồi, bắt đầu phiên tập trung tiếp theo nhé! 💪', 'info');
+                setFocusPhase('work', true);
+            }
+        }
+
+        function toggleFocusFullscreen() {
+            const stage = document.getElementById('focus-stage');
+            const expandIcon = document.getElementById('focus-icon-expand');
+            const compressIcon = document.getElementById('focus-icon-compress');
+            if (!stage) return;
+
+            focusIsFullscreen = !focusIsFullscreen;
+
+            if (focusIsFullscreen) {
+                stage.classList.add('fixed', 'inset-0', 'z-50', 'rounded-none', 'min-h-screen');
+                stage.classList.remove('rounded-3xl', 'min-h-[560px]', 'sm:min-h-[600px]');
+                if (expandIcon) expandIcon.classList.add('hidden');
+                if (compressIcon) compressIcon.classList.remove('hidden');
+                if (stage.requestFullscreen && !document.fullscreenElement) {
+                    stage.requestFullscreen().catch(() => {});
+                }
+            } else {
+                stage.classList.remove('fixed', 'inset-0', 'z-50', 'rounded-none', 'min-h-screen');
+                stage.classList.add('rounded-3xl', 'min-h-[560px]', 'sm:min-h-[600px]');
+                if (expandIcon) expandIcon.classList.remove('hidden');
+                if (compressIcon) compressIcon.classList.add('hidden');
+                if (document.fullscreenElement && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        function renderFocusQuickPicks() {
+            const container = document.getElementById('focus-quick-picks');
+            if (!container) return;
+
+            const picks = [
+                { emoji: '⭐', label: `Ôn thẻ Anki (${ankiDailyGoal} thẻ)` }
+            ];
+            habits.slice(0, 4).forEach(h => {
+                picks.push({ emoji: h.emoji, label: h.name });
+            });
+
+            container.innerHTML = '';
+            picks.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-violet-100 dark:hover:bg-violet-950/60 text-slate-700 dark:text-slate-200 hover:text-violet-700 dark:hover:text-violet-300 text-xs font-medium transition-colors';
+                btn.textContent = `${item.emoji} ${item.label}`;
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById('focus-current-task-input');
+                    if (input) input.value = `${item.emoji} ${item.label}`;
+                    showToast(`Đã chọn mục tiêu: ${item.label}`, 'info');
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        // Lấy câu nói động lực của ngày hôm nay: 1 ngày Tiếng Anh -> ngày tiếp theo Tiếng Việt -> lặp lại 60 ngày khác nhau
+        function getDailyFocusQuoteInfo(extraOffset = 0) {
+            const now = new Date();
+            const epochDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+            const dayParity = Math.abs(epochDay + 1) % 2; // 0 = Ngày Tiếng Anh, 1 = Ngày Tiếng Việt
+            const pairIndex = Math.floor(Math.abs(epochDay + 1) / 2);
+
+            if (dayParity === 0) {
+                const idx = (pairIndex + extraOffset) % FOCUS_QUOTES_EN.length;
+                return {
+                    lang: 'EN',
+                    badge: extraOffset === 0 ? '✨ Quote of the Day · EN' : '✨ English Motivation · EN',
+                    text: FOCUS_QUOTES_EN[idx]
+                };
+            } else {
+                const idx = (pairIndex + extraOffset) % FOCUS_QUOTES_VI.length;
+                return {
+                    lang: 'VI',
+                    badge: extraOffset === 0 ? '✨ Câu nói hôm nay · VI' : '✨ Động lực hôm nay · VI',
+                    text: FOCUS_QUOTES_VI[idx]
+                };
+            }
+        }
+
+        function getCurrentDisplayedFocusQuote() {
+            if (focusPinnedQuote) {
+                return {
+                    lang: focusPinnedQuote.lang || 'VI',
+                    badge: `📌 Câu tâm đắc đã ghim · ${focusPinnedQuote.lang || 'VI'}`,
+                    text: focusPinnedQuote.text
+                };
+            }
+            return getDailyFocusQuoteInfo(focusQuoteOffset);
+        }
+
+        function renderDailyFocusQuote() {
+            const todayKey = getTodayKey();
+            if (focusLastQuoteDateKey !== todayKey) {
+                focusLastQuoteDateKey = todayKey;
+                focusQuoteOffset = 0;
+                focusPinnedQuote = null;
+            }
+
+            const info = getCurrentDisplayedFocusQuote();
+            const badgeEl = document.getElementById('focus-quote-lang-badge');
+            const quoteBtn = document.getElementById('focus-quote-btn');
+            if (badgeEl) badgeEl.textContent = info.badge;
+            if (quoteBtn) quoteBtn.textContent = info.text;
+
+            updateSaveQuoteButtonState();
+        }
+
+        function updateSaveQuoteButtonState() {
+            const btn = document.getElementById('focus-save-quote-btn');
+            const icon = document.getElementById('focus-save-quote-icon');
+            const label = document.getElementById('focus-save-quote-label');
+            if (!btn || !icon || !label) return;
+
+            const current = getCurrentDisplayedFocusQuote();
+            const isSaved = focusSavedQuotes.some(q => q.text.trim() === current.text.trim());
+
+            if (isSaved) {
+                icon.textContent = '❤️';
+                label.textContent = 'Đã lưu';
+                btn.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/35 hover:bg-rose-500/45 border border-rose-300/40 text-[11px] font-bold text-white transition-all active:scale-95';
+            } else {
+                icon.textContent = '🤍';
+                label.textContent = 'Lưu câu hay';
+                btn.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-rose-500/30 border border-white/15 text-[11px] font-semibold text-white/85 hover:text-white transition-all active:scale-95';
+            }
+        }
+
+        async function persistFocusSavedQuotes() {
+            renderFocusSavedQuotes();
+
+            if (!isCloudReady || !db || !currentUser) return;
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    await setDoc(
+                        getAccountDocRef(activeAccount.accountKey),
+                        {
+                            savedQuotes: focusSavedQuotes,
+                            updatedAt: Date.now()
+                        },
+                        { merge: true }
+                    );
+                } else {
+                    await setDoc(
+                        getDevicePrefsRef(),
+                        { savedQuotes: focusSavedQuotes },
+                        { merge: true }
+                    );
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi lưu câu nói tâm đắc:', err);
+                setSyncStatus('error');
+            }
+        }
+
+        async function toggleSaveCurrentFocusQuote() {
+            const current = getCurrentDisplayedFocusQuote();
+            const existingIdx = focusSavedQuotes.findIndex(q => q.text.trim() === current.text.trim());
+
+            if (existingIdx >= 0) {
+                focusSavedQuotes.splice(existingIdx, 1);
+                await persistFocusSavedQuotes();
+                showToast('Đã bỏ lưu câu nói khỏi bộ sưu tập.', 'info');
+            } else {
+                focusSavedQuotes.unshift({
+                    id: 'fq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    text: current.text,
+                    lang: current.lang || 'VI',
+                    savedDate: getTodayKey()
+                });
+                await persistFocusSavedQuotes();
+                showToast('Đã lưu vào bộ sưu tập câu nói tâm đắc! 💖', 'success');
+            }
+        }
+
+        function copyQuoteText(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép câu nói!', 'success');
+            } catch (_) {
+                showToast('Không thể sao chép câu nói.', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function renderFocusSavedQuotes() {
+            updateSaveQuoteButtonState();
+
+            const listEl = document.getElementById('focus-saved-quotes-list');
+            const countEl = document.getElementById('focus-saved-quotes-count');
+            if (!listEl) return;
+
+            if (countEl) countEl.textContent = `${focusSavedQuotes.length} câu đã lưu`;
+            listEl.innerHTML = '';
+
+            if (focusSavedQuotes.length === 0) {
+                listEl.innerHTML = `
+                    <div class="md:col-span-2 py-6 px-4 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
+                        Chưa có câu nói nào được lưu. Khi thấy câu nào tâm đắc trên màn hình Flocus, hãy bấm nút <strong>🤍 Lưu câu hay</strong> để giữ lại nhé!
+                    </div>
+                `;
+                return;
+            }
+
+            focusSavedQuotes.forEach(item => {
+                const isPinned = focusPinnedQuote && focusPinnedQuote.text === item.text;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${
+                    isPinned
+                        ? 'border-rose-400 dark:border-rose-500 bg-rose-50/50 dark:bg-rose-950/30'
+                        : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40'
+                }`;
+
+                card.innerHTML = `
+                    <p class="text-xs sm:text-sm italic text-slate-800 dark:text-slate-100 leading-relaxed">${escapeHTML(item.text)}</p>
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+                        <div class="flex items-center gap-1.5 text-[10px]">
+                            <span class="px-1.5 py-0.5 rounded font-bold ${item.lang === 'EN' ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'}">${escapeHTML(item.lang || 'VI')}</span>
+                            ${item.savedDate ? `<span class="text-slate-400 dark:text-slate-500">${formatVietnameseDate(item.savedDate)}</span>` : ''}
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-pin-quote="${escapeHTML(item.id)}" title="Hiển thị lên màn hình Flocus"
+                                class="focus-pin-quote-btn px-2 py-1 rounded-lg text-[11px] font-semibold ${isPinned ? 'bg-rose-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-rose-400'} transition-colors">
+                                ${isPinned ? '📌 Đang ghim' : '📌 Ghim'}
+                            </button>
+                            <button type="button" data-copy-quote="${escapeHTML(item.id)}" title="Sao chép"
+                                class="focus-copy-quote-btn p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 text-xs transition-colors">
+                                📋
+                            </button>
+                            <button type="button" data-del-quote="${escapeHTML(item.id)}" title="Xóa"
+                                class="focus-del-quote-btn p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs transition-colors">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            listEl.querySelectorAll('.focus-pin-quote-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-pin-quote');
+                    const found = focusSavedQuotes.find(q => q.id === id);
+                    if (!found) return;
+                    if (focusPinnedQuote && focusPinnedQuote.text === found.text) {
+                        focusPinnedQuote = null;
+                        showToast('Đã bỏ ghim, quay về câu nói hôm nay.', 'info');
+                    } else {
+                        focusPinnedQuote = { text: found.text, lang: found.lang || 'VI' };
+                        showToast('Đã ghim câu nói lên màn hình Flocus! 📌', 'success');
+                    }
+                    renderDailyFocusQuote();
+                    renderFocusSavedQuotes();
+                });
+            });
+
+            listEl.querySelectorAll('.focus-copy-quote-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const found = focusSavedQuotes.find(q => q.id === btn.getAttribute('data-copy-quote'));
+                    if (found) copyQuoteText(found.text);
+                });
+            });
+
+            listEl.querySelectorAll('.focus-del-quote-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-del-quote');
+                    const found = focusSavedQuotes.find(q => q.id === id);
+                    if (found && focusPinnedQuote && focusPinnedQuote.text === found.text) {
+                        focusPinnedQuote = null;
+                    }
+                    focusSavedQuotes = focusSavedQuotes.filter(q => q.id !== id);
+                    await persistFocusSavedQuotes();
+                    renderDailyFocusQuote();
+                    showToast('Đã xóa câu nói đã lưu.', 'info');
+                });
+            });
+        }
+
+        function renderFocusTodos() {
+            const listEl = document.getElementById('focus-todo-list');
+            const countEl = document.getElementById('focus-todo-count');
+            if (!listEl) return;
+
+            const remaining = focusTodos.filter(t => !t.done).length;
+            if (countEl) countEl.textContent = `${remaining} chưa xong`;
+            listEl.innerHTML = '';
+
+            if (focusTodos.length === 0) {
+                listEl.innerHTML = '<p class="text-xs text-slate-400 dark:text-slate-500 text-center py-4">Chưa có đầu việc nào. Thêm 1-3 việc quan trọng nhất cho phiên học này nhé!</p>';
+                return;
+            }
+
+            focusTodos.forEach(todo => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 group';
+
+                const left = document.createElement('div');
+                left.className = 'flex items-center gap-2.5 min-w-0 flex-1';
+
+                const chk = document.createElement('input');
+                chk.type = 'checkbox';
+                chk.checked = todo.done;
+                chk.className = 'w-4 h-4 rounded accent-violet-600 cursor-pointer shrink-0';
+                chk.addEventListener('change', () => {
+                    todo.done = chk.checked;
+                    renderFocusTodos();
+                });
+
+                const txtBtn = document.createElement('button');
+                txtBtn.type = 'button';
+                txtBtn.title = 'Ghim làm mục tiêu trên màn hình Flocus';
+                txtBtn.className = `text-left text-xs sm:text-sm font-medium truncate flex-1 ${todo.done ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100 hover:text-violet-600 dark:hover:text-violet-400'}`;
+                txtBtn.textContent = todo.text;
+                txtBtn.addEventListener('click', () => {
+                    document.getElementById('focus-current-task-input').value = todo.text;
+                    showToast('Đã ghim lên màn hình Flocus!', 'info');
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'p-1 rounded-lg text-slate-400 hover:text-rose-500 transition-colors';
+                delBtn.innerHTML = '✕';
+                delBtn.addEventListener('click', () => {
+                    focusTodos = focusTodos.filter(t => t.id !== todo.id);
+                    renderFocusTodos();
+                });
+
+                left.appendChild(chk);
+                left.appendChild(txtBtn);
+                row.appendChild(left);
+                row.appendChild(delBtn);
+                listEl.appendChild(row);
+            });
+        }
+
+        function renderFocusStatsUI() {
+            const todayKey = getTodayKey();
+            const todayData = focusLogs[todayKey] || { minutes: 0, sessions: 0 };
+            const { current: currentStreak, best: bestStreak } = calculateFocusStreaks();
+
+            const stageStreakBadge = document.getElementById('focus-stage-streak-badge');
+            if (stageStreakBadge) stageStreakBadge.textContent = `🔥 ${currentStreak} ngày streak`;
+
+            const stageStats = document.getElementById('focus-stage-today-stats');
+            if (stageStats) stageStats.textContent = `🍅 ${todayData.sessions} phiên • ${todayData.minutes} phút hôm nay`;
+
+            const curStreakEl = document.getElementById('focus-stat-current-streak');
+            const bestStreakEl = document.getElementById('focus-stat-best-streak');
+            if (curStreakEl) curStreakEl.textContent = `${currentStreak} ngày`;
+            if (bestStreakEl) bestStreakEl.textContent = `Kỷ lục: ${bestStreak} ngày`;
+
+            const minsEl = document.getElementById('focus-stat-today-mins');
+            const sessEl = document.getElementById('focus-stat-today-sessions');
+            if (minsEl) minsEl.textContent = `${todayData.minutes} phút`;
+            if (sessEl) sessEl.textContent = `${todayData.sessions} phiên`;
+
+            if (!focusIsRunning) {
+                const navBadge = document.getElementById('nav-focus-badge');
+                if (navBadge) navBadge.textContent = `${todayData.minutes}p`;
+            }
+
+            // Tính 7 ngày gần nhất & tổng tích lũy
+            const today = new Date();
+            const last7 = [];
+            let sum7 = 0;
+            let maxDayMins = 25;
+            const wdNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+            for (let i = 6; i >= 0; i--) {
+                const d = addDays(today, -i);
+                const k = formatDateKey(d);
+                const m = focusLogs[k]?.minutes || 0;
+                sum7 += m;
+                if (m > maxDayMins) maxDayMins = m;
+                last7.push({ label: wdNames[d.getDay()], mins: m, isToday: i === 0 });
+            }
+
+            let totalAllMins = 0;
+            Object.values(focusLogs).forEach(l => { totalAllMins += l.minutes || 0; });
+
+            const weekEl = document.getElementById('focus-stat-week-mins');
+            const totalEl = document.getElementById('focus-stat-total-mins');
+            if (weekEl) weekEl.textContent = `${sum7} phút`;
+            if (totalEl) totalEl.textContent = `Tổng: ${(totalAllMins / 60).toFixed(1)} giờ`;
+
+            const barsEl = document.getElementById('focus-week-bars');
+            if (barsEl) {
+                barsEl.innerHTML = last7.map(item => {
+                    const pct = Math.max(item.mins > 0 ? 12 : 4, Math.round((item.mins / maxDayMins) * 100));
+                    const barCls = item.mins > 0
+                        ? (item.isToday ? 'bg-violet-600' : 'bg-violet-400/80 dark:bg-violet-500/80')
+                        : 'bg-slate-200 dark:bg-slate-800';
+                    return `
+                        <div class="flex flex-col items-center gap-1 h-full justify-end">
+                            <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500">${item.mins > 0 ? item.mins : ''}</span>
+                            <div class="w-full max-w-[26px] rounded-t-md ${barCls} transition-all duration-300" style="height: ${Math.min(72, pct * 0.72)}px"></div>
+                            <span class="text-[10px] font-semibold ${item.isToday ? 'text-violet-600 dark:text-violet-400 font-extrabold' : 'text-slate-400 dark:text-slate-500'}">${item.label}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function initFocusModule() {
+            applyFocusTheme('aura');
+            renderFocusTodos();
+            renderFocusStatsUI();
+            updateFocusGreeting();
+            renderDailyFocusQuote();
+            renderFocusSavedQuotes();
+            updateFocusDisplayUI();
+
+            // Cập nhật đồng hồ thời gian thực & tự chuyển câu nói / streak khi bước sang ngày mới
+            clearInterval(focusClockInterval);
+            focusClockInterval = setInterval(() => {
+                if (focusViewMode === 'clock') updateFocusDisplayUI();
+                if (getTodayKey() !== focusLastQuoteDateKey) {
+                    renderDailyFocusQuote();
+                    renderFocusStatsUI();
+                    updateFocusGreeting();
+                }
+            }, 1000);
+        }
+
+        // =========================================================================
         // 9. HÀNH ĐỘNG CRUD, MODALS & GIAO DIỆN SÁNG/TỐI
         // =========================================================================
 
@@ -4345,16 +5891,23 @@
             });
 
             document.getElementById('logout-btn').addEventListener('click', () => {
-                logoutAccount();
+                openConfirmModal(
+                    'Đăng xuất tài khoản?',
+                    'Dữ liệu của bạn đã được lưu an toàn. Bạn có chắc muốn đăng xuất khỏi thiết bị này không?',
+                    () => logoutAccount()
+                );
             });
 
-            // Chuyển đổi tab Thói quen <-> Anki AI
+            // Chuyển đổi tab Thói quen <-> Anki AI <-> Tập trung (Flocus)
             document.getElementById('nav-tab-habits').addEventListener('click', () => switchMainView('habits'));
             document.getElementById('nav-tab-anki').addEventListener('click', () => switchMainView('anki'));
+            document.getElementById('nav-tab-focus').addEventListener('click', () => switchMainView('focus'));
 
             document.getElementById('open-add-modal-btn').addEventListener('click', () => {
                 if (activeView === 'anki') {
                     openAnkiManualModal(null);
+                } else if (activeView === 'focus') {
+                    toggleFocusFullscreen();
                 } else {
                     openHabitModal(null);
                 }
@@ -4657,6 +6210,138 @@
                 seedSampleAnkiLogs();
             });
 
+            // Sự kiện không gian Tập trung (Flocus)
+            document.getElementById('focus-mode-pomo-btn').addEventListener('click', () => setFocusViewMode('pomodoro'));
+            document.getElementById('focus-mode-clock-btn').addEventListener('click', () => setFocusViewMode('clock'));
+
+            document.querySelectorAll('.focus-phase-btn').forEach(btn => {
+                btn.addEventListener('click', () => setFocusPhase(btn.getAttribute('data-phase'), true));
+            });
+
+            document.getElementById('focus-start-pause-btn').addEventListener('click', () => {
+                if (focusIsRunning) pauseFocusTimer();
+                else startFocusTimer();
+            });
+            document.getElementById('focus-reset-btn').addEventListener('click', resetFocusTimer);
+            document.getElementById('focus-finish-now-btn').addEventListener('click', () => handleFocusTimerComplete(true));
+            document.getElementById('focus-fullscreen-btn').addEventListener('click', toggleFocusFullscreen);
+
+            document.getElementById('focus-sound-toggle-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFocusPopover('focus-sound-panel');
+            });
+            document.getElementById('focus-theme-toggle-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFocusPopover('focus-theme-panel');
+            });
+            document.getElementById('focus-config-toggle-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleFocusPopover('focus-config-panel');
+            });
+
+            // Đóng popover khi click ra vùng trống của sân khấu
+            document.getElementById('focus-stage').addEventListener('click', (e) => {
+                if (!e.target.closest('#focus-sound-panel, #focus-theme-panel, #focus-config-panel')) {
+                    closeAllFocusPopovers();
+                }
+            });
+
+            // Bộ trộn âm thanh nền
+            document.querySelectorAll('.focus-sound-slider').forEach(slider => {
+                slider.addEventListener('input', (e) => {
+                    FocusSoundEngine.setVolume(e.target.getAttribute('data-sound-slider'), e.target.value);
+                });
+            });
+            document.querySelectorAll('.focus-sound-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-sound-toggle');
+                    const curr = FocusSoundEngine.getVolume(key);
+                    FocusSoundEngine.setVolume(key, curr > 0 ? 0 : 45);
+                });
+            });
+            document.getElementById('focus-sound-mute-all-btn').addEventListener('click', () => {
+                FocusSoundEngine.muteAll();
+            });
+
+            // Tùy chỉnh thời lượng Pomodoro
+            document.querySelectorAll('.focus-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const [w, s, l] = btn.getAttribute('data-pomo-preset').split(',');
+                    document.getElementById('focus-cfg-work').value = w;
+                    document.getElementById('focus-cfg-short').value = s;
+                    document.getElementById('focus-cfg-long').value = l;
+                });
+            });
+            document.getElementById('focus-config-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                focusDurations.work = Math.max(1, parseInt(document.getElementById('focus-cfg-work').value, 10) || 25);
+                focusDurations.short = Math.max(1, parseInt(document.getElementById('focus-cfg-short').value, 10) || 5);
+                focusDurations.long = Math.max(1, parseInt(document.getElementById('focus-cfg-long').value, 10) || 15);
+                resetFocusTimer();
+                closeAllFocusPopovers();
+                showToast(`Đã áp dụng Pomodoro ${focusDurations.work}/${focusDurations.short}/${focusDurations.long} phút!`, 'success');
+            });
+
+            // Đổi sang câu nói khác cùng ngôn ngữ của ngày hôm nay
+            const cycleFocusQuote = () => {
+                focusPinnedQuote = null;
+                focusQuoteOffset++;
+                renderDailyFocusQuote();
+                renderFocusSavedQuotes();
+            };
+            document.getElementById('focus-quote-btn').addEventListener('click', cycleFocusQuote);
+            document.getElementById('focus-next-quote-btn').addEventListener('click', cycleFocusQuote);
+
+            // Lưu / Bỏ lưu câu nói đang hiển thị trên màn hình Flocus
+            document.getElementById('focus-save-quote-btn').addEventListener('click', () => {
+                toggleSaveCurrentFocusQuote();
+            });
+
+            // Tự thêm câu nói yêu thích mới vào bộ sưu tập
+            document.getElementById('focus-custom-quote-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const input = document.getElementById('focus-custom-quote-input');
+                const langSel = document.getElementById('focus-custom-quote-lang');
+                let rawText = input.value.trim();
+                if (!rawText) return;
+                if (!rawText.startsWith('"') && !rawText.endsWith('"')) {
+                    rawText = `"${rawText}"`;
+                }
+
+                if (focusSavedQuotes.some(q => q.text.trim() === rawText)) {
+                    showToast('Câu nói này đã có trong bộ sưu tập của bạn rồi!', 'info');
+                    return;
+                }
+
+                focusSavedQuotes.unshift({
+                    id: 'fq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    text: rawText,
+                    lang: langSel.value || 'VI',
+                    savedDate: getTodayKey()
+                });
+                input.value = '';
+                await persistFocusSavedQuotes();
+                showToast('Đã lưu câu nói mới của bạn! 💖', 'success');
+            });
+
+            // Thêm đầu việc cho phiên tập trung
+            document.getElementById('focus-todo-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = document.getElementById('focus-todo-input');
+                const text = input.value.trim();
+                if (!text) return;
+                focusTodos.unshift({ id: 'ft_' + Date.now(), text, done: false });
+                input.value = '';
+                renderFocusTodos();
+            });
+
+            // Đồng bộ trạng thái khi thoát Fullscreen bằng phím hệ thống
+            document.addEventListener('fullscreenchange', () => {
+                if (!document.fullscreenElement && focusIsFullscreen) {
+                    toggleFocusFullscreen();
+                }
+            });
+
             document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
             document.getElementById('confirm-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'confirm-modal') closeConfirmModal();
@@ -4685,6 +6370,8 @@
                     closeAnkiManualModal();
                     closeAnkiSettingsModal();
                     closeConfirmModal();
+                    closeAllFocusPopovers();
+                    if (focusIsFullscreen) toggleFocusFullscreen();
                 }
             });
         }
@@ -4693,6 +6380,7 @@
             document.getElementById('header-date').textContent = formatHeaderDate();
             initThemeFromSystem();
             bindEvents();
+            initFocusModule();
             renderAll();
             initCloudConnection();
         }
