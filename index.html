@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HabitFlow — Theo Dõi Thói Quen & Tài Khoản Đám Mây</title>
+    <title>HabitFlow & AnkiTrack AI — Thói Quen & Số Thẻ Anki</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,14 +71,14 @@
                     </svg>
                 </button>
 
-                <!-- Nút thêm thói quen mới -->
+                <!-- Nút thêm mới theo tab đang mở -->
                 <button id="open-add-modal-btn" type="button"
                     class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/25 transition-all active:scale-95">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
-                    <span class="hidden sm:inline">Thêm thói quen</span>
-                    <span class="sm:hidden">Thêm</span>
+                    <span id="header-add-label-desktop" class="hidden sm:inline">Thêm thói quen</span>
+                    <span id="header-add-label-mobile" class="sm:hidden">Thêm</span>
                 </button>
             </div>
         </div>
@@ -108,6 +108,26 @@
 
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- THANH CHUYỂN ĐỔI GIỮA THÓI QUEN & ANKITRACK AI -->
+        <nav aria-label="Chuyển đổi không gian theo dõi" class="flex items-center justify-center">
+            <div class="w-full sm:w-auto inline-grid grid-cols-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm gap-1">
+                <button id="nav-tab-habits" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition-all">
+                    <span>✅</span>
+                    <span>Thói quen</span>
+                </button>
+                <button id="nav-tab-anki" type="button"
+                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                    <span>⭐</span>
+                    <span>Anki AI</span>
+                    <span id="nav-anki-badge" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">0 thẻ</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== KHÔNG GIAN 1: THEO DÕI THÓI QUEN (HABITFLOW) ==================== -->
+        <div id="habits-view" class="space-y-6">
 
         <!-- KHU VỰC THỐNG KÊ TỔNG QUAN (4 thẻ) -->
         <section aria-label="Thống kê tổng quan" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -389,6 +409,383 @@
             </div>
         </section>
 
+        </div>
+        <!-- HẾT KHÔNG GIAN 1: THÓI QUEN -->
+
+        <!-- ==================== KHÔNG GIAN 2: ANKITRACK AI (QUÉT ẢNH & THỐNG KÊ THẺ) ==================== -->
+        <div id="anki-view" class="hidden space-y-6">
+
+            <!-- Thanh công cụ nhanh của AnkiTrack AI -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 px-4 py-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.25l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 16.85l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.25z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">AnkiTrack AI</h2>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">Đồng bộ chung</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Gửi ảnh chụp Anki để AI tự đếm số thẻ & lưu vào tài khoản</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="anki-open-settings-btn" type="button"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-all active:scale-95">
+                        <span>🎯</span>
+                        <span id="anki-goal-label">100 thẻ/ngày</span>
+                    </button>
+                    <button id="anki-open-manual-btn" type="button"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-sky-500/20 transition-all active:scale-95">
+                        <span>+ Nhập tay</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KHU VỰC AI VISION: QUÉT ẢNH CHỤP MÀN HÌNH ANKI -->
+            <section aria-label="Quét ảnh Anki bằng AI"
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">Quét ảnh màn hình Anki bằng AI</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Chụp ảnh, kéo thả hoặc bấm <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold">Ctrl+V</kbd> để dán ảnh Anki</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-900 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>AI Vision sẵn sàng</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                        <!-- Cột trái: Vùng tải ảnh & xem trước -->
+                        <div class="lg:col-span-6 flex flex-col">
+                            <input id="anki-image-input" type="file" accept="image/*" class="hidden">
+
+                            <div id="anki-upload-dropzone" tabindex="0" role="button" aria-label="Tải lên hoặc kéo thả ảnh màn hình Anki"
+                                class="flex-1 min-h-[230px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-950/40 hover:border-sky-400 dark:hover:border-sky-500 hover:bg-sky-50/40 dark:hover:bg-sky-950/20 transition-all cursor-pointer flex flex-col items-center justify-center p-6 text-center group">
+                                <div class="w-14 h-14 rounded-2xl bg-sky-100 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3.5 group-hover:scale-105 transition-transform">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                                    </svg>
+                                </div>
+                                <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">Chạm để chọn / chụp ảnh màn hình Anki</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs leading-relaxed">
+                                    Hỗ trợ màn hình Anki Desktop ("Studied X cards in Y minutes today"), AnkiDroid, AnkiMobile hoặc Stats.
+                                </p>
+                                <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                                    <span class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-semibold shadow-sm">Chọn ảnh / Chụp ảnh</span>
+                                    <span class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-medium">Hoặc dán Ctrl + V</span>
+                                </div>
+                            </div>
+
+                            <div id="anki-preview-wrapper" class="hidden flex-1 flex-col rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-950 overflow-hidden relative min-h-[230px]">
+                                <img id="anki-preview-image" src="" alt="Ảnh chụp màn hình Anki" class="w-full h-56 sm:h-64 object-contain bg-slate-900/5 dark:bg-black/40">
+
+                                <div id="anki-ai-loading-overlay" class="hidden absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center text-white p-5 text-center">
+                                    <div class="w-11 h-11 rounded-full border-4 border-sky-400/30 border-t-sky-400 animate-spin mb-3"></div>
+                                    <p class="text-sm font-bold tracking-wide">AI đang đọc số thẻ từ ảnh...</p>
+                                    <p class="text-xs text-slate-300 mt-1">Đang trích xuất số thẻ, thời gian học và bộ thẻ</p>
+                                </div>
+
+                                <div class="p-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                                    <button id="anki-change-image-btn" type="button"
+                                        class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                        Đổi ảnh khác
+                                    </button>
+                                    <button id="anki-reanalyze-btn" type="button"
+                                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition-all active:scale-95">
+                                        <span>✨</span>
+                                        <span>Phân tích lại</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cột phải: Kết quả AI trích xuất & xác nhận lưu -->
+                        <div class="lg:col-span-6 flex flex-col justify-between rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5">
+                            <div id="anki-ai-idle-state" class="h-full flex flex-col items-center justify-center text-center py-6 space-y-3">
+                                <div class="w-12 h-12 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-2xl shadow-sm">🤖</div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">Chưa có kết quả phân tích</h4>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs leading-relaxed">
+                                        Gửi ảnh màn hình Anki bên trái, AI sẽ tự đọc số thẻ đã học hôm nay, thời gian và tên bộ thẻ rồi đồng bộ lên tài khoản của bạn.
+                                    </p>
+                                </div>
+                                <div class="w-full max-w-xs pt-2 grid grid-cols-3 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                                    <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                                        <div class="font-bold text-sky-600 dark:text-sky-400">1. Chụp</div>
+                                        <div>Màn hình Anki</div>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                                        <div class="font-bold text-indigo-600 dark:text-indigo-400">2. AI Quét</div>
+                                        <div>Tự đọc số thẻ</div>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                                        <div class="font-bold text-emerald-600 dark:text-emerald-400">3. Đồng bộ</div>
+                                        <div>Lên biểu đồ</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="anki-ai-error-state" class="hidden h-full flex-col items-center justify-center text-center py-6 space-y-3">
+                                <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center text-2xl">⚠️</div>
+                                <div class="space-y-1">
+                                    <h4 class="text-sm font-bold text-rose-600 dark:text-rose-400">Chưa thể đọc được ảnh</h4>
+                                    <p id="anki-ai-error-message" class="text-xs text-slate-600 dark:text-slate-300 max-w-xs leading-relaxed"></p>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                                    <button id="anki-ai-retry-btn" type="button"
+                                        class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-all">
+                                        Thử quét lại
+                                    </button>
+                                    <button id="anki-ai-open-key-btn" type="button"
+                                        class="px-3.5 py-2 rounded-xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold hover:bg-sky-100 dark:hover:bg-sky-900/50 transition-colors">
+                                        Cài API Key
+                                    </button>
+                                    <button id="anki-ai-fallback-manual-btn" type="button"
+                                        class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                        Nhập tay
+                                    </button>
+                                </div>
+                            </div>
+
+                            <form id="anki-ai-result-form" class="hidden space-y-3.5">
+                                <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-900/70 space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-bold text-sky-700 dark:text-sky-300">✨ Kết quả AI đọc được</span>
+                                        <span id="anki-ai-confidence-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Độ tin cậy cao</span>
+                                    </div>
+                                    <p id="anki-ai-summary-text" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="anki-ai-cards-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                                            Số thẻ đã học <span class="text-rose-500">*</span>
+                                        </label>
+                                        <input id="anki-ai-cards-input" type="number" min="0" max="50000" required
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                    <div>
+                                        <label for="anki-ai-date-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                                            Ngày học <span class="text-rose-500">*</span>
+                                        </label>
+                                        <input id="anki-ai-date-input" type="date" required
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="anki-ai-minutes-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                                            Thời gian (phút)
+                                        </label>
+                                        <input id="anki-ai-minutes-input" type="number" min="0" step="0.1" placeholder="vd: 25.5"
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                    <div>
+                                        <label for="anki-ai-deck-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                                            Bộ thẻ (Deck)
+                                        </label>
+                                        <input id="anki-ai-deck-input" type="text" maxlength="60" placeholder="vd: Core 2k, IELTS..."
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300">
+                                        <input type="radio" name="anki-save-mode" value="replace" checked class="text-sky-600 focus:ring-sky-500">
+                                        <span>Đặt làm tổng ngày</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300">
+                                        <input type="radio" name="anki-save-mode" value="add" class="text-sky-600 focus:ring-sky-500">
+                                        <span>Cộng dồn vào ngày</span>
+                                    </label>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white text-sm font-bold shadow-md shadow-sky-500/25 transition-all active:scale-95">
+                                    ✓ Xác nhận & Tự động lưu
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 THẺ THỐNG KÊ ANKI -->
+            <section aria-label="Thống kê tổng quan Anki" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hôm nay</span>
+                        <span id="anki-stat-today-percent" class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400">0%</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 mb-3">
+                        <span id="anki-stat-today-cards" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                        <span id="anki-stat-today-goal" class="text-xs text-slate-500 dark:text-slate-400">/ 100 thẻ</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div id="anki-stat-today-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chuỗi Anki</span>
+                        <span class="text-base">🔥</span>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="anki-stat-current-streak" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">ngày</span>
+                        </div>
+                        <p id="anki-stat-best-streak-label" class="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">Kỷ lục: 0 ngày</p>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">TB 7 ngày</span>
+                        <span class="text-base">📈</span>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="anki-stat-avg-7days" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">thẻ/ngày</span>
+                        </div>
+                        <p id="anki-stat-total-7days-label" class="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">Tổng 7 ngày: 0 thẻ</p>
+                    </div>
+                </div>
+
+                <div class="col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tổng tích lũy</span>
+                        <span class="text-base">⭐</span>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline gap-1.5">
+                            <span id="anki-stat-total-cards" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">thẻ</span>
+                        </div>
+                        <p id="anki-stat-total-minutes-label" class="text-xs text-slate-400 dark:text-slate-500 mt-1 truncate">Tổng thời gian: 0 phút</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BIỂU ĐỒ SỐ THẺ ANKI THEO THÁNG / NĂM & REVIEW HEATMAP -->
+            <section aria-label="Biểu đồ thống kê số thẻ Anki"
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-5">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">Biểu đồ số thẻ đã học</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Xu hướng học Anki theo ngày trong tháng & cả năm</p>
+                        </div>
+                    </div>
+
+                    <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 self-start sm:self-auto">
+                        <button id="anki-chart-mode-month-btn" type="button"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all">
+                            Theo tháng
+                        </button>
+                        <button id="anki-chart-mode-year-btn" type="button"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all">
+                            Theo năm
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button id="anki-chart-prev-btn" type="button" aria-label="Kỳ trước"
+                            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                            </svg>
+                        </button>
+                        <button id="anki-chart-period-label" type="button" title="Quay về hiện tại"
+                            class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 transition-colors min-w-[140px] text-center">
+                            Tháng hiện tại
+                        </button>
+                        <button id="anki-chart-next-btn" type="button" aria-label="Kỳ sau"
+                            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="anki-chart-period-summary" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300"></div>
+                </div>
+
+                <div id="anki-chart-hover-detail"
+                    class="px-3.5 py-2.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 text-xs sm:text-sm text-sky-900 dark:text-sky-200 min-h-[42px] flex items-center">
+                    <span>💡 Di chuột hoặc chạm vào từng cột/ô ngày để xem số thẻ chi tiết.</span>
+                </div>
+
+                <div id="anki-chart-bar-container" class="w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 sm:p-4 overflow-x-auto"></div>
+
+                <div class="space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 id="anki-heatmap-title" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Anki Review Heatmap</h4>
+                        <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                            <span>0 thẻ</span>
+                            <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></span>
+                            <span class="w-3 h-3 rounded bg-sky-200 dark:bg-sky-900"></span>
+                            <span class="w-3 h-3 rounded bg-sky-400 dark:bg-sky-700"></span>
+                            <span class="w-3 h-3 rounded bg-sky-600 dark:bg-sky-500"></span>
+                            <span class="w-3 h-3 rounded bg-emerald-500"></span>
+                            <span>Đạt mục tiêu</span>
+                        </div>
+                    </div>
+                    <div id="anki-heatmap-container" class="w-full rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 sm:p-4 overflow-x-auto"></div>
+                </div>
+            </section>
+
+            <!-- NHẬT KÝ SỐ THẺ ANKI THEO NGÀY -->
+            <section aria-label="Nhật ký học Anki theo ngày"
+                class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Lịch sử học Anki theo ngày</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Tự động lưu chung với tài khoản của bạn</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="anki-log-count-badge" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">0 ngày</span>
+                        <button id="anki-load-demo-btn" type="button" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                            Nạp mẫu
+                        </button>
+                    </div>
+                </div>
+
+                <div id="anki-logs-list" class="space-y-2.5"></div>
+
+                <div id="anki-logs-empty" class="hidden py-10 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                    <div class="text-3xl mb-2">🃏</div>
+                    <p class="text-sm font-bold text-slate-800 dark:text-slate-200">Chưa có ngày học Anki nào</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hãy gửi ảnh chụp Anki lên khung phía trên để AI đọc tự động, hoặc bấm "Nhập tay" nhé!</p>
+                </div>
+            </section>
+        </div>
+        <!-- HẾT KHÔNG GIAN 2: ANKITRACK AI -->
+
         <!-- GHI CHÚ CHÂN TRANG -->
         <footer class="pt-4 pb-8 text-center text-xs text-slate-400 dark:text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
             <p id="footer-sync-note">Tự động lưu theo thời gian thực.</p>
@@ -616,14 +1013,18 @@
                 </div>
 
                 <!-- Tóm tắt dữ liệu đồng bộ -->
-                <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="grid grid-cols-3 gap-2.5 text-center">
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                        <p id="profile-habit-count" class="text-xl font-extrabold text-slate-900 dark:text-white">0</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Thói quen đã lưu</p>
+                        <p id="profile-habit-count" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">0</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Thói quen</p>
                     </div>
                     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
-                        <p id="profile-checkin-count" class="text-xl font-extrabold text-slate-900 dark:text-white">0</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Lượt check-in</p>
+                        <p id="profile-checkin-count" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">0</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Check-in</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
+                        <p id="profile-anki-cards-count" class="text-lg sm:text-xl font-extrabold text-sky-600 dark:text-sky-400">0</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Thẻ Anki</p>
                     </div>
                 </div>
 
@@ -659,6 +1060,119 @@
                     </p>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL NHẬP / SỬA SỐ THẺ ANKI THỦ CÔNG ==================== -->
+    <div id="anki-manual-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="anki-manual-modal-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Ghi số thẻ Anki thủ công</h2>
+                <button id="anki-close-manual-modal-btn" type="button" aria-label="Đóng"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="anki-manual-form" class="p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="anki-manual-date" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ngày học <span class="text-rose-500">*</span></label>
+                        <input id="anki-manual-date" type="date" required
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label for="anki-manual-cards" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Số thẻ đã học <span class="text-rose-500">*</span></label>
+                        <input id="anki-manual-cards" type="number" min="0" max="50000" required placeholder="vd: 120"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="anki-manual-minutes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Thời gian (phút)</label>
+                        <input id="anki-manual-minutes" type="number" min="0" step="0.1" placeholder="vd: 24.5"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label for="anki-manual-deck" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Bộ thẻ (Deck)</label>
+                        <input id="anki-manual-deck" type="text" maxlength="60" placeholder="vd: IELTS, N3..."
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="anki-manual-note" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ghi chú (không bắt buộc)</label>
+                    <input id="anki-manual-note" type="text" maxlength="100" placeholder="vd: Ôn xong toàn bộ thẻ đến hạn"
+                        class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button id="anki-cancel-manual-btn" type="button"
+                        class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-md shadow-sky-500/20 active:scale-95">
+                        Lưu ngày học
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CÀI ĐẶT MỤC TIÊU ANKI & GEMINI API KEY ==================== -->
+    <div id="anki-settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Cài đặt Anki & AI Vision</h2>
+                <button id="anki-close-settings-btn" type="button" aria-label="Đóng"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="anki-settings-form" class="p-5 space-y-4">
+                <div>
+                    <label for="anki-settings-goal-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                        Mục tiêu số thẻ mỗi ngày
+                    </label>
+                    <input id="anki-settings-goal-input" type="number" min="1" max="5000" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" data-anki-preset-goal="50" class="anki-preset-goal-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-xs font-semibold">50 thẻ</button>
+                        <button type="button" data-anki-preset-goal="100" class="anki-preset-goal-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-xs font-semibold">100 thẻ</button>
+                        <button type="button" data-anki-preset-goal="200" class="anki-preset-goal-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-xs font-semibold">200 thẻ</button>
+                        <button type="button" data-anki-preset-goal="300" class="anki-preset-goal-btn px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-sky-900/50 text-xs font-semibold">300 thẻ</button>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <label for="anki-settings-apikey-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                        Gemini API Key riêng <span class="font-normal text-slate-400">(dùng khi chạy trên Netlify)</span>
+                    </label>
+                    <input id="anki-settings-apikey-input" type="password" placeholder="Dán khóa AIza... lấy miễn phí từ Google AI Studio"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5 leading-relaxed">
+                        Khóa được lưu riêng tư cho trình duyệt của bạn (không chia sẻ công khai). Lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 underline">aistudio.google.com/apikey</a>.
+                    </p>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button id="anki-cancel-settings-btn" type="button"
+                        class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-md shadow-sky-500/20 active:scale-95">
+                        Lưu cài đặt
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -816,8 +1330,20 @@
         let chartMonth = initialNow.getMonth(); // 0..11
         let chartHabitFilter = 'all'; // 'all' hoặc habit.id
 
+        // Trạng thái không gian & AnkiTrack AI
+        let activeView = 'habits'; // 'habits' | 'anki'
+        let ankiLogs = {}; // { 'YYYY-MM-DD': { date, cards, minutes, deck, note, source } }
+        let ankiDailyGoal = 100;
+        let ankiCustomApiKey = '';
+        let ankiCurrentImageBase64 = null;
+        let ankiCurrentImageMime = 'image/jpeg';
+        let ankiChartMode = 'month'; // 'month' | 'year'
+        let ankiChartYear = initialNow.getFullYear();
+        let ankiChartMonth = initialNow.getMonth();
+
         // Hủy lắng nghe thời gian thực khi đổi tài khoản / đăng xuất
         let unsubscribeData = null;
+        let unsubscribeAnkiData = null;
 
         // =========================================================================
         // 4. TIỆN ÍCH BẢO MẬT (BĂM MẬT KHẨU), NGÀY THÁNG & CHUNG
@@ -906,6 +1432,14 @@
             return `${weekdays[now.getDay()]}, ${now.getDate()} tháng ${now.getMonth() + 1}, ${now.getFullYear()}`;
         }
 
+        function formatVietnameseDate(dateKey) {
+            const parts = String(dateKey || '').split('-').map(Number);
+            if (parts.length !== 3) return dateKey;
+            const d = new Date(parts[0], parts[1] - 1, parts[2]);
+            const weekdays = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+            return `${weekdays[d.getDay()]}, ${String(parts[2]).padStart(2, '0')}/${String(parts[1]).padStart(2, '0')}/${parts[0]}`;
+        }
+
         function escapeHTML(str) {
             return String(str)
                 .replace(/&/g, '&amp;')
@@ -981,6 +1515,18 @@
             };
         }
 
+        function normalizeAnkiLog(log, fallbackDate = '') {
+            const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(log?.date) ? log.date : fallbackDate;
+            return {
+                date: dateStr,
+                cards: Math.max(0, Math.round(Number(log?.cards) || 0)),
+                minutes: Math.max(0, Math.round((Number(log?.minutes) || 0) * 10) / 10),
+                deck: String(log?.deck || '').trim(),
+                note: String(log?.note || '').trim(),
+                source: log?.source === 'ai' ? 'ai' : 'manual'
+            };
+        }
+
         // =========================================================================
         // 5. ĐƯỜNG DẪN LƯU TRỮ & KẾT NỐI ĐÁM MÂY
         // =========================================================================
@@ -991,6 +1537,10 @@
 
         function getGuestHabitsColRef() {
             return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'habits');
+        }
+
+        function getGuestAnkiColRef() {
+            return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'anki_logs');
         }
 
         function getAccountDocRef(accountKey) {
@@ -1059,6 +1609,11 @@
                 let totalCheckins = 0;
                 habits.forEach(h => { totalCheckins += h.completedDates.length; });
                 document.getElementById('profile-checkin-count').textContent = totalCheckins;
+
+                let totalAnkiCards = 0;
+                Object.values(ankiLogs).forEach(l => { totalAnkiCards += l.cards || 0; });
+                const ankiCountEl = document.getElementById('profile-anki-cards-count');
+                if (ankiCountEl) ankiCountEl.textContent = totalAnkiCards.toLocaleString('vi-VN');
             } else {
                 headerAvatar.classList.add('hidden');
                 headerAvatar.classList.remove('inline-flex');
@@ -1170,6 +1725,14 @@
                 applyTheme(prefs.theme === 'dark', false);
             }
 
+            // Nạp API Key riêng của thiết bị và mục tiêu Anki mặc định
+            if (typeof prefs.ankiApiKey === 'string') {
+                ankiCustomApiKey = prefs.ankiApiKey;
+            }
+            if (typeof prefs.ankiGoal === 'number' && prefs.ankiGoal > 0) {
+                ankiDailyGoal = prefs.ankiGoal;
+            }
+
             if (prefs.activeAccountKey) {
                 try {
                     const accSnap = await getDoc(getAccountDocRef(prefs.activeAccountKey));
@@ -1211,6 +1774,10 @@
                 unsubscribeData();
                 unsubscribeData = null;
             }
+            if (unsubscribeAnkiData) {
+                unsubscribeAnkiData();
+                unsubscribeAnkiData = null;
+            }
 
             isLoadingData = true;
             setSyncStatus('connecting');
@@ -1229,6 +1796,21 @@
                             habits = Object.values(map).map(normalizeHabit);
                             habits.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
+                            // Đọc dữ liệu Anki đồng bộ chung trong tài khoản
+                            const rawAnkiMap = data && typeof data.ankiLogsMap === 'object' && data.ankiLogsMap !== null
+                                ? data.ankiLogsMap
+                                : {};
+                            const nextAnkiLogs = {};
+                            Object.entries(rawAnkiMap).forEach(([k, val]) => {
+                                const norm = normalizeAnkiLog(val, k);
+                                if (norm.date) nextAnkiLogs[norm.date] = norm;
+                            });
+                            ankiLogs = nextAnkiLogs;
+
+                            if (typeof data.ankiGoal === 'number' && data.ankiGoal > 0) {
+                                ankiDailyGoal = data.ankiGoal;
+                            }
+
                             if (data.theme === 'dark' || data.theme === 'light') {
                                 applyTheme(data.theme === 'dark', false);
                             }
@@ -1237,6 +1819,7 @@
                             }
                         } else {
                             habits = [];
+                            ankiLogs = {};
                         }
                         isLoadingData = false;
                         updateAccountUI();
@@ -1275,6 +1858,24 @@
                         showToast('Lỗi tải dữ liệu. Hãy kiểm tra Bước 4 (Firestore Rules) đã Publish chưa.', 'error');
                     }
                 );
+
+                // Lắng nghe nhật ký Anki ở chế độ Khách
+                const ankiColRef = getGuestAnkiColRef();
+                unsubscribeAnkiData = onSnapshot(
+                    ankiColRef,
+                    (snapshot) => {
+                        const nextAnki = {};
+                        snapshot.forEach(docSnap => {
+                            const norm = normalizeAnkiLog(docSnap.data(), docSnap.id);
+                            if (norm.date) nextAnki[norm.date] = norm;
+                        });
+                        ankiLogs = nextAnki;
+                        renderAnkiAll();
+                    },
+                    (err) => {
+                        console.error('Lỗi tải nhật ký Anki chế độ Khách:', err);
+                    }
+                );
             }
         }
 
@@ -1306,6 +1907,15 @@
                 habitsMap[clean.id] = clean;
             });
 
+            // Đồng thời mang theo dữ liệu Anki hiện có nếu người dùng chọn giữ lại
+            const ankiLogsMap = {};
+            if (importCurrentHabits) {
+                Object.entries(ankiLogs).forEach(([k, val]) => {
+                    const norm = normalizeAnkiLog(val, k);
+                    if (norm.date) ankiLogsMap[norm.date] = norm;
+                });
+            }
+
             const isDark = document.documentElement.classList.contains('dark');
             const finalName = displayName.trim() || normId.split('@')[0];
 
@@ -1316,6 +1926,8 @@
                 passwordHash,
                 theme: isDark ? 'dark' : 'light',
                 habitsMap,
+                ankiLogsMap,
+                ankiGoal: ankiDailyGoal,
                 createdAt: Date.now(),
                 updatedAt: Date.now()
             });
@@ -1570,6 +2182,7 @@
             renderWeekNavigator();
             renderHabitList();
             renderAnalytics();
+            renderAnkiAll();
         }
 
         function renderStats() {
@@ -2490,6 +3103,876 @@
         }
 
         // =========================================================================
+        // 8C. ANKITRACK AI — CHUYỂN TAB, AI VISION, LƯU TRỮ CLOUD & BIỂU ĐỒ ANKI
+        // =========================================================================
+
+        function switchMainView(viewName) {
+            activeView = viewName === 'anki' ? 'anki' : 'habits';
+            const habitsView = document.getElementById('habits-view');
+            const ankiView = document.getElementById('anki-view');
+            const tabHabits = document.getElementById('nav-tab-habits');
+            const tabAnki = document.getElementById('nav-tab-anki');
+            const addBtn = document.getElementById('open-add-modal-btn');
+            const addDeskLbl = document.getElementById('header-add-label-desktop');
+            const addMobLbl = document.getElementById('header-add-label-mobile');
+
+            if (activeView === 'anki') {
+                habitsView.classList.add('hidden');
+                ankiView.classList.remove('hidden');
+
+                tabAnki.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-sm shadow-sky-500/25 transition-all';
+                tabHabits.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+
+                addBtn.className = 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-md shadow-sky-500/25 transition-all active:scale-95';
+                addDeskLbl.textContent = 'Nhập thẻ Anki';
+                addMobLbl.textContent = 'Nhập thẻ';
+
+                renderAnkiAll();
+            } else {
+                ankiView.classList.add('hidden');
+                habitsView.classList.remove('hidden');
+
+                tabHabits.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm shadow-indigo-500/25 transition-all';
+                tabAnki.className = 'inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all';
+
+                addBtn.className = 'inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/25 transition-all active:scale-95';
+                addDeskLbl.textContent = 'Thêm thói quen';
+                addMobLbl.textContent = 'Thêm';
+            }
+        }
+
+        // Lưu 1 ngày học Anki lên Firebase (Tài khoản hoặc Khách)
+        async function persistAnkiLog(log) {
+            const clean = normalizeAnkiLog(log, log.date);
+            if (!clean.date) return;
+
+            ankiLogs[clean.date] = clean;
+            renderAnkiAll();
+            updateAccountUI();
+
+            if (!isCloudReady || !db || !currentUser) return;
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    await setDoc(
+                        getAccountDocRef(activeAccount.accountKey),
+                        {
+                            ankiLogsMap: { [clean.date]: clean },
+                            updatedAt: Date.now()
+                        },
+                        { merge: true }
+                    );
+                } else {
+                    const logRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'anki_logs', clean.date);
+                    await setDoc(logRef, clean);
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi lưu dữ liệu Anki:', err);
+                setSyncStatus('error');
+                showToast('Không thể lưu số thẻ Anki lên máy chủ.', 'error');
+            }
+        }
+
+        // Xóa 1 ngày học Anki khỏi Firebase
+        async function deleteAnkiLogFromCloud(dateKey) {
+            delete ankiLogs[dateKey];
+            renderAnkiAll();
+            updateAccountUI();
+
+            if (!isCloudReady || !db || !currentUser) return;
+
+            setSyncStatus('saving');
+            try {
+                if (activeAccount) {
+                    await updateDoc(getAccountDocRef(activeAccount.accountKey), {
+                        [`ankiLogsMap.${dateKey}`]: deleteField(),
+                        updatedAt: Date.now()
+                    });
+                } else {
+                    const logRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'anki_logs', dateKey);
+                    await deleteDoc(logRef);
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi xóa bản ghi Anki:', err);
+                setSyncStatus('error');
+                showToast('Không thể xóa ngày học Anki trên máy chủ.', 'error');
+            }
+        }
+
+        // Lưu mục tiêu thẻ/ngày (đồng bộ tài khoản) & API Key (riêng tư theo thiết bị)
+        async function persistAnkiSettings(newGoal, newApiKey) {
+            ankiDailyGoal = newGoal;
+            ankiCustomApiKey = newApiKey;
+            renderAnkiAll();
+
+            if (!isCloudReady || !db || !currentUser) return;
+
+            setSyncStatus('saving');
+            try {
+                // Lưu API Key riêng tư trên thiết bị
+                await setDoc(
+                    getDevicePrefsRef(),
+                    { ankiApiKey: newApiKey, ankiGoal: newGoal },
+                    { merge: true }
+                );
+                if (activeAccount) {
+                    await setDoc(
+                        getAccountDocRef(activeAccount.accountKey),
+                        { ankiGoal: newGoal, updatedAt: Date.now() },
+                        { merge: true }
+                    );
+                }
+                setSyncStatus('synced');
+            } catch (err) {
+                console.error('Lỗi lưu cài đặt Anki:', err);
+                setSyncStatus('error');
+            }
+        }
+
+        // Nạp nhanh vài ngày mẫu Anki để xem trước biểu đồ
+        async function seedSampleAnkiLogs() {
+            const today = new Date();
+            const samples = [
+                { offset: 0, cards: 85, minutes: 18.5, deck: 'IELTS Core Vocab', source: 'ai', note: 'Đọc từ màn hình Anki' },
+                { offset: -1, cards: 142, minutes: 28.0, deck: 'IELTS Core Vocab', source: 'ai', note: 'Hoàn thành vượt mục tiêu' },
+                { offset: -2, cards: 115, minutes: 22.4, deck: 'Japanese N3', source: 'ai', note: '' },
+                { offset: -3, cards: 64, minutes: 13.0, deck: 'IELTS Core Vocab', source: 'manual', note: 'Ôn nhanh' },
+                { offset: -4, cards: 130, minutes: 26.2, deck: 'IELTS Core Vocab', source: 'ai', note: '' }
+            ];
+
+            for (const item of samples) {
+                const key = formatDateKey(addDays(today, item.offset));
+                await persistAnkiLog({
+                    date: key,
+                    cards: item.cards,
+                    minutes: item.minutes,
+                    deck: item.deck,
+                    note: item.note,
+                    source: item.source
+                });
+            }
+            showToast('Đã nạp dữ liệu Anki mẫu!', 'info');
+        }
+
+        // Nén & chuẩn hóa ảnh chụp màn hình Anki trước khi gửi AI Vision
+        function prepareAnkiImageForAI(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('Vui lòng chọn tệp hình ảnh hợp lệ (PNG, JPG, WebP...).'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh này.'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Ảnh bị lỗi hoặc không được hỗ trợ.'));
+                    img.onload = () => {
+                        const maxDim = 1400;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                        resolve({
+                            dataUrl,
+                            base64: dataUrl.split(',')[1],
+                            mimeType: 'image/jpeg'
+                        });
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Gọi API với exponential backoff (1s -> 2s -> 4s)
+        async function fetchAnkiAIWithRetry(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                    if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    const errHint = response.status === 400 || response.status === 403
+                        ? 'Hãy bấm "Cài API Key" và dán khóa Gemini miễn phí từ Google AI Studio (cần thiết khi chạy trên Netlify).'
+                        : `Mã lỗi máy chủ: ${response.status}.`;
+                    throw new Error(`AI chưa thể xử lý ảnh. ${errHint}`);
+                } catch (err) {
+                    if (attempt < maxRetries && !String(err.message).includes('Cài API Key')) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+        }
+
+        // Phân tích ảnh màn hình Anki bằng Gemini 3 Flash Vision (JSON Schema)
+        async function analyzeAnkiScreenshotWithAI(base64Data, mimeType) {
+            const todayKey = getTodayKey();
+            const apiKey = ankiCustomApiKey.trim() || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const prompt = [
+                'Bạn là trợ lý phân tích ảnh chụp màn hình ứng dụng Anki (Anki Desktop, AnkiDroid, AnkiMobile, AnkiWeb, hoặc biểu đồ Stats/Heatmap của Anki).',
+                `Hôm nay là ngày ${todayKey}.`,
+                'Trích xuất chính xác các thông tin sau từ ảnh:',
+                '1. cardsStudied: Tổng số thẻ đã học/ôn tập (ví dụ "Studied 142 cards in 28.5 minutes today", "Đã học 80 thẻ hôm nay", hoặc mục Today trong Stats). Nếu không thấy đặt 0.',
+                '2. studyMinutes: Số phút đã học (số thực; nếu là giây thì đổi sang phút; không thấy đặt 0).',
+                `3. date: Ngày ghi nhận định dạng YYYY-MM-DD nếu ảnh hiển thị rõ một ngày cụ thể; nếu chỉ ghi "today / hôm nay" hoặc không rõ ngày, dùng "${todayKey}".`,
+                '4. deckName: Tên bộ thẻ (deck) chính nổi bật nếu có (nếu không thấy rõ để "").',
+                '5. confidence: "high", "medium" hoặc "low".',
+                '6. summary: 1 câu tiếng Việt ngắn gọn nêu rõ bạn vừa đọc con số từ vị trí nào trên ảnh.'
+            ].join('\n');
+
+            const payload = {
+                contents: [
+                    {
+                        role: 'user',
+                        parts: [
+                            { text: prompt },
+                            { inlineData: { mimeType, data: base64Data } }
+                        ]
+                    }
+                ],
+                generationConfig: {
+                    responseMimeType: 'application/json',
+                    responseSchema: {
+                        type: 'OBJECT',
+                        properties: {
+                            cardsStudied: { type: 'INTEGER' },
+                            studyMinutes: { type: 'NUMBER' },
+                            date: { type: 'STRING' },
+                            deckName: { type: 'STRING' },
+                            confidence: { type: 'STRING' },
+                            summary: { type: 'STRING' }
+                        },
+                        required: ['cardsStudied', 'studyMinutes', 'date', 'deckName', 'confidence', 'summary']
+                    }
+                }
+            };
+
+            const response = await fetchAnkiAIWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawText) throw new Error('AI không trả về dữ liệu. Hãy thử ảnh rõ nét hơn.');
+
+            const parsed = JSON.parse(rawText);
+            return {
+                cardsStudied: Math.max(0, Math.round(Number(parsed.cardsStudied) || 0)),
+                studyMinutes: Math.max(0, Math.round((Number(parsed.studyMinutes) || 0) * 10) / 10),
+                date: /^\d{4}-\d{2}-\d{2}$/.test(parsed.date) ? parsed.date : todayKey,
+                deckName: String(parsed.deckName || '').trim(),
+                confidence: ['high', 'medium', 'low'].includes(parsed.confidence) ? parsed.confidence : 'medium',
+                summary: String(parsed.summary || 'Đã hoàn tất phân tích ảnh chụp Anki.')
+            };
+        }
+
+        async function handleAnkiImageSelected(file) {
+            try {
+                const prepared = await prepareAnkiImageForAI(file);
+                ankiCurrentImageBase64 = prepared.base64;
+                ankiCurrentImageMime = prepared.mimeType;
+
+                document.getElementById('anki-preview-image').src = prepared.dataUrl;
+                document.getElementById('anki-upload-dropzone').classList.add('hidden');
+                const wrapper = document.getElementById('anki-preview-wrapper');
+                wrapper.classList.remove('hidden');
+                wrapper.classList.add('flex');
+
+                await runAnkiAIAnalysis();
+            } catch (err) {
+                showToast(err.message || 'Không thể xử lý ảnh này.', 'error');
+            }
+        }
+
+        async function runAnkiAIAnalysis() {
+            if (!ankiCurrentImageBase64) return;
+
+            const overlay = document.getElementById('anki-ai-loading-overlay');
+            const idleEl = document.getElementById('anki-ai-idle-state');
+            const errorEl = document.getElementById('anki-ai-error-state');
+            const formEl = document.getElementById('anki-ai-result-form');
+
+            overlay.classList.remove('hidden');
+            idleEl.classList.add('hidden');
+            errorEl.classList.add('hidden');
+            errorEl.classList.remove('flex');
+            formEl.classList.add('hidden');
+
+            try {
+                const data = await analyzeAnkiScreenshotWithAI(ankiCurrentImageBase64, ankiCurrentImageMime);
+
+                document.getElementById('anki-ai-cards-input').value = data.cardsStudied;
+                document.getElementById('anki-ai-date-input').value = data.date;
+                document.getElementById('anki-ai-minutes-input').value = data.studyMinutes > 0 ? data.studyMinutes : '';
+                document.getElementById('anki-ai-deck-input').value = data.deckName;
+                document.getElementById('anki-ai-summary-text').textContent = data.summary;
+
+                const badge = document.getElementById('anki-ai-confidence-badge');
+                if (data.confidence === 'high') {
+                    badge.textContent = 'Độ tin cậy cao';
+                    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+                } else if (data.confidence === 'medium') {
+                    badge.textContent = 'Cần kiểm tra lại';
+                    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
+                } else {
+                    badge.textContent = 'Độ tin cậy thấp';
+                    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';
+                }
+
+                formEl.classList.remove('hidden');
+                showToast(`AI đã đọc được ${data.cardsStudied} thẻ! Bấm xác nhận để lưu.`, 'success');
+            } catch (err) {
+                document.getElementById('anki-ai-error-message').textContent = err.message || 'Lỗi kết nối AI phân tích ảnh.';
+                errorEl.classList.remove('hidden');
+                errorEl.classList.add('flex');
+            } finally {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function calculateAnkiStreaks() {
+            const studiedDates = Object.keys(ankiLogs)
+                .filter(k => (ankiLogs[k]?.cards || 0) > 0)
+                .sort();
+            if (studiedDates.length === 0) return { current: 0, best: 0 };
+
+            const dateSet = new Set(studiedDates);
+            const today = new Date();
+            let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            if (!dateSet.has(formatDateKey(cursor))) cursor = addDays(cursor, -1);
+
+            let current = 0;
+            while (dateSet.has(formatDateKey(cursor))) {
+                current++;
+                cursor = addDays(cursor, -1);
+            }
+
+            let best = 1;
+            let run = 1;
+            for (let i = 1; i < studiedDates.length; i++) {
+                const p = studiedDates[i - 1].split('-').map(Number);
+                const c = studiedDates[i].split('-').map(Number);
+                const diff = Math.round((new Date(c[0], c[1] - 1, c[2]) - new Date(p[0], p[1] - 1, p[2])) / 86400000);
+                if (diff === 1) {
+                    run++;
+                    if (run > best) best = run;
+                } else {
+                    run = 1;
+                }
+            }
+            return { current, best };
+        }
+
+        function renderAnkiAll() {
+            const todayCards = ankiLogs[getTodayKey()]?.cards || 0;
+            const navBadge = document.getElementById('nav-anki-badge');
+            if (navBadge) navBadge.textContent = `${todayCards} thẻ`;
+
+            renderAnkiKPIs();
+            renderAnkiCharts();
+            renderAnkiLogsList();
+        }
+
+        function renderAnkiKPIs() {
+            const todayCards = ankiLogs[getTodayKey()]?.cards || 0;
+            const todayPct = ankiDailyGoal > 0 ? Math.round((todayCards / ankiDailyGoal) * 100) : 0;
+
+            document.getElementById('anki-goal-label').textContent = `${ankiDailyGoal} thẻ/ngày`;
+            document.getElementById('anki-stat-today-cards').textContent = todayCards.toLocaleString('vi-VN');
+            document.getElementById('anki-stat-today-goal').textContent = `/ ${ankiDailyGoal} thẻ`;
+            document.getElementById('anki-stat-today-percent').textContent = `${todayPct}%`;
+            document.getElementById('anki-stat-today-bar').style.width = `${Math.min(100, todayPct)}%`;
+
+            const { current, best } = calculateAnkiStreaks();
+            document.getElementById('anki-stat-current-streak').textContent = current;
+            document.getElementById('anki-stat-best-streak-label').textContent = `Kỷ lục: ${best} ngày`;
+
+            let sum7 = 0;
+            const today = new Date();
+            for (let i = 0; i < 7; i++) {
+                sum7 += ankiLogs[formatDateKey(addDays(today, -i))]?.cards || 0;
+            }
+            document.getElementById('anki-stat-avg-7days').textContent = Math.round(sum7 / 7).toLocaleString('vi-VN');
+            document.getElementById('anki-stat-total-7days-label').textContent = `Tổng 7 ngày: ${sum7.toLocaleString('vi-VN')} thẻ`;
+
+            let totalCards = 0;
+            let totalMinutes = 0;
+            Object.values(ankiLogs).forEach(log => {
+                totalCards += log.cards || 0;
+                totalMinutes += log.minutes || 0;
+            });
+            document.getElementById('anki-stat-total-cards').textContent = totalCards.toLocaleString('vi-VN');
+            document.getElementById('anki-stat-total-minutes-label').textContent = `Tổng thời gian: ${Math.round(totalMinutes).toLocaleString('vi-VN')} phút`;
+        }
+
+        function getAnkiHeatColor(cards, isFuture) {
+            if (isFuture) return 'bg-slate-100/50 dark:bg-slate-800/30 border border-dashed border-slate-200 dark:border-slate-800 text-slate-300 dark:text-slate-600';
+            if (!cards || cards <= 0) return 'bg-slate-100 dark:bg-slate-800/90 text-slate-400 dark:text-slate-500';
+            const ratio = ankiDailyGoal > 0 ? cards / ankiDailyGoal : 1;
+            if (ratio < 0.35) return 'bg-sky-200 dark:bg-sky-900/90 text-sky-900 dark:text-sky-200';
+            if (ratio < 0.7) return 'bg-sky-400 dark:bg-sky-700 text-white';
+            if (ratio < 1) return 'bg-sky-600 dark:bg-sky-500 text-white';
+            return 'bg-emerald-500 dark:bg-emerald-500 text-white';
+        }
+
+        function setAnkiHoverDetail(html) {
+            const el = document.getElementById('anki-chart-hover-detail');
+            if (el) el.innerHTML = html;
+        }
+
+        function renderAnkiCharts() {
+            const monthBtn = document.getElementById('anki-chart-mode-month-btn');
+            const yearBtn = document.getElementById('anki-chart-mode-year-btn');
+            const periodLbl = document.getElementById('anki-chart-period-label');
+            const heatTitle = document.getElementById('anki-heatmap-title');
+
+            if (ankiChartMode === 'month') {
+                monthBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+                yearBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+                periodLbl.textContent = `Tháng ${ankiChartMonth + 1}, ${ankiChartYear}`;
+                heatTitle.textContent = `Lịch ôn tập Anki Tháng ${ankiChartMonth + 1}/${ankiChartYear}`;
+                renderAnkiMonthCharts();
+            } else {
+                yearBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition-all';
+                monthBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-all';
+                periodLbl.textContent = `Năm ${ankiChartYear}`;
+                heatTitle.textContent = `Anki Review Heatmap 365 ngày — Năm ${ankiChartYear}`;
+                renderAnkiYearCharts();
+            }
+        }
+
+        function renderAnkiMonthCharts() {
+            const todayKey = getTodayKey();
+            const daysInMonth = new Date(ankiChartYear, ankiChartMonth + 1, 0).getDate();
+            const days = [];
+            let monthCards = 0;
+            let studiedDays = 0;
+            let maxCards = ankiDailyGoal;
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const key = formatDateKey(new Date(ankiChartYear, ankiChartMonth, day));
+                const log = ankiLogs[key];
+                const cards = log ? log.cards : 0;
+                const isFuture = key > todayKey;
+                const isToday = key === todayKey;
+
+                if (!isFuture) {
+                    monthCards += cards;
+                    if (cards > 0) studiedDays++;
+                    if (cards > maxCards) maxCards = cards;
+                }
+                days.push({ day, key, cards, minutes: log?.minutes || 0, deck: log?.deck || '', isFuture, isToday });
+            }
+
+            const yMax = Math.max(20, Math.ceil((maxCards * 1.15) / 10) * 10);
+            document.getElementById('anki-chart-period-summary').innerHTML =
+                `Tổng tháng: <span class="text-sky-600 dark:text-sky-400 font-extrabold">${monthCards.toLocaleString('vi-VN')} thẻ</span> • ${studiedDays} ngày có học`;
+
+            setAnkiHoverDetail(`<span>📅 Tháng ${ankiChartMonth + 1}/${ankiChartYear}: Đã học <strong>${monthCards.toLocaleString('vi-VN')} thẻ</strong> (${studiedDays} ngày). Đường nét đứt cam là mục tiêu ${ankiDailyGoal} thẻ/ngày.</span>`);
+
+            const svgW = 720, svgH = 225, padL = 44, padR = 14, padT = 20, padB = 30;
+            const plotW = svgW - padL - padR;
+            const plotH = svgH - padT - padB;
+            const step = plotW / days.length;
+            const barW = Math.max(8, Math.min(16, step * 0.64));
+
+            let gridSvg = '';
+            [0, 0.5, 1].forEach(ratio => {
+                const val = Math.round(yMax * ratio);
+                const y = padT + plotH - ratio * plotH;
+                gridSvg += `
+                    <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="1" ${ratio > 0 ? 'stroke-dasharray="4 4"' : ''} />
+                    <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" class="text-slate-400 dark:text-slate-500 fill-current font-medium">${val}</text>
+                `;
+            });
+
+            const goalY = padT + plotH - Math.min(1, ankiDailyGoal / yMax) * plotH;
+            const goalLineSvg = `
+                <line x1="${padL}" y1="${goalY}" x2="${svgW - padR}" y2="${goalY}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.85" />
+                <text x="${svgW - padR}" y="${goalY - 4}" text-anchor="end" font-size="9.5" fill="#f59e0b" font-weight="700">Mục tiêu ${ankiDailyGoal}</text>
+            `;
+
+            let barsSvg = '';
+            days.forEach((d, idx) => {
+                const cx = padL + idx * step + step / 2;
+                const x = cx - barW / 2;
+                const h = d.isFuture ? 0 : Math.max(d.cards > 0 ? 4 : 0, (d.cards / yMax) * plotH);
+                const y = padT + plotH - h;
+                const fill = d.cards >= ankiDailyGoal ? '#10b981' : '#0ea5e9';
+                const showLbl = d.day === 1 || d.day % 5 === 0 || d.day === days.length || d.isToday;
+
+                barsSvg += `
+                    <g class="anki-day-bar cursor-pointer group" data-idx="${idx}">
+                        <rect x="${padL + idx * step}" y="${padT}" width="${step}" height="${plotH + 22}" fill="transparent" />
+                        <rect x="${x}" y="${padT}" width="${barW}" height="${plotH}" rx="4" class="${d.isFuture ? 'text-slate-200/35 dark:text-slate-800/30' : 'text-slate-200/70 dark:text-slate-800/70'} fill-current" opacity="0.55" />
+                        ${h > 0 ? `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="${fill}" class="transition-all duration-200 group-hover:brightness-110" />` : ''}
+                        ${d.isToday ? `<circle cx="${cx}" cy="${padT + plotH + 7}" r="2.5" fill="#0ea5e9" />` : ''}
+                        ${showLbl ? `<text x="${cx}" y="${svgH - 6}" text-anchor="middle" font-size="10" class="${d.isToday ? 'text-sky-600 dark:text-sky-400 font-bold' : 'text-slate-400 dark:text-slate-500 font-medium'} fill-current">${d.day}</text>` : ''}
+                    </g>
+                `;
+            });
+
+            const barContainer = document.getElementById('anki-chart-bar-container');
+            barContainer.innerHTML = `<div class="min-w-[540px]"><svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto select-none">${gridSvg}${barsSvg}${goalLineSvg}</svg></div>`;
+
+            const showDayInfo = (idx) => {
+                const d = days[idx];
+                if (!d) return;
+                if (d.isFuture) {
+                    setAnkiHoverDetail(`<span>🗓️ <strong>${d.day}/${ankiChartMonth + 1}/${ankiChartYear}</strong> — Chưa đến ngày này.</span>`);
+                } else {
+                    const extra = [d.minutes > 0 ? `${d.minutes} phút` : '', d.deck ? `Bộ thẻ: ${escapeHTML(d.deck)}` : ''].filter(Boolean).join(' • ');
+                    setAnkiHoverDetail(`<span>🃏 <strong>${formatVietnameseDate(d.key)}</strong>: <strong>${d.cards.toLocaleString('vi-VN')} thẻ</strong>${extra ? ` (${extra})` : ''}</span>`);
+                }
+            };
+
+            barContainer.querySelectorAll('.anki-day-bar').forEach(el => {
+                const idx = Number(el.getAttribute('data-idx'));
+                el.addEventListener('mouseenter', () => showDayInfo(idx));
+                el.addEventListener('click', () => showDayInfo(idx));
+            });
+
+            const firstWeekday = (new Date(ankiChartYear, ankiChartMonth, 1).getDay() + 6) % 7;
+            let calHtml = '<div class="grid grid-cols-7 gap-1.5 sm:gap-2">';
+            DAY_SHORT_NAMES.forEach(n => { calHtml += `<div class="text-center text-[11px] font-bold text-slate-400 dark:text-slate-500 pb-1">${n}</div>`; });
+            for (let i = 0; i < firstWeekday; i++) calHtml += '<div></div>';
+
+            days.forEach((d, idx) => {
+                const cls = getAnkiHeatColor(d.cards, d.isFuture);
+                const todayRing = d.isToday ? 'ring-2 ring-sky-500 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-950' : '';
+                calHtml += `
+                    <button type="button" data-cal-idx="${idx}"
+                        class="anki-cal-cell ${cls} ${todayRing} rounded-xl p-1.5 sm:p-2.5 flex flex-col items-center justify-center min-h-[48px] sm:min-h-[56px] transition-transform hover:scale-105 active:scale-95">
+                        <span class="text-xs sm:text-sm font-bold leading-none">${d.day}</span>
+                        <span class="text-[10px] mt-1 font-semibold opacity-90">${d.isFuture ? '·' : d.cards}</span>
+                    </button>
+                `;
+            });
+            calHtml += '</div>';
+
+            const heatContainer = document.getElementById('anki-heatmap-container');
+            heatContainer.innerHTML = calHtml;
+            heatContainer.querySelectorAll('.anki-cal-cell').forEach(btn => {
+                const idx = Number(btn.getAttribute('data-cal-idx'));
+                btn.addEventListener('mouseenter', () => showDayInfo(idx));
+                btn.addEventListener('click', () => showDayInfo(idx));
+            });
+        }
+
+        function renderAnkiYearCharts() {
+            const todayKey = getTodayKey();
+            const months = [];
+            let yearTotalCards = 0;
+            let yearStudiedDays = 0;
+            let maxMonthCards = 100;
+
+            for (let m = 0; m < 12; m++) {
+                const daysInM = new Date(ankiChartYear, m + 1, 0).getDate();
+                let mCards = 0, mDays = 0, validDays = 0;
+                for (let d = 1; d <= daysInM; d++) {
+                    const key = formatDateKey(new Date(ankiChartYear, m, d));
+                    if (key <= todayKey) {
+                        validDays++;
+                        const c = ankiLogs[key]?.cards || 0;
+                        mCards += c;
+                        if (c > 0) mDays++;
+                    }
+                }
+                yearTotalCards += mCards;
+                yearStudiedDays += mDays;
+                if (mCards > maxMonthCards) maxMonthCards = mCards;
+                months.push({ m, label: `T${m + 1}`, cards: mCards, days: mDays, isFuture: validDays === 0 });
+            }
+
+            const yMax = Math.max(100, Math.ceil((maxMonthCards * 1.15) / 50) * 50);
+            document.getElementById('anki-chart-period-summary').innerHTML =
+                `Tổng năm ${ankiChartYear}: <span class="text-sky-600 dark:text-sky-400 font-extrabold">${yearTotalCards.toLocaleString('vi-VN')} thẻ</span> • ${yearStudiedDays} ngày có học`;
+
+            setAnkiHoverDetail(`<span>📆 Năm ${ankiChartYear}: Tổng cộng <strong>${yearTotalCards.toLocaleString('vi-VN')} thẻ</strong>. Bấm vào cột tháng bất kỳ để xem từng ngày.</span>`);
+
+            const svgW = 720, svgH = 230, padL = 48, padR = 14, padT = 24, padB = 30;
+            const plotW = svgW - padL - padR;
+            const plotH = svgH - padT - padB;
+            const step = plotW / 12;
+            const barW = Math.min(34, step * 0.56);
+            const now = new Date();
+
+            let gridSvg = '';
+            [0, 0.5, 1].forEach(ratio => {
+                const val = Math.round(yMax * ratio);
+                const y = padT + plotH - ratio * plotH;
+                gridSvg += `
+                    <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="1" ${ratio > 0 ? 'stroke-dasharray="4 4"' : ''} />
+                    <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" class="text-slate-400 dark:text-slate-500 fill-current font-medium">${val}</text>
+                `;
+            });
+
+            let barsSvg = '';
+            months.forEach((mObj, idx) => {
+                const cx = padL + idx * step + step / 2;
+                const x = cx - barW / 2;
+                const h = mObj.isFuture ? 0 : Math.max(mObj.cards > 0 ? 5 : 0, (mObj.cards / yMax) * plotH);
+                const y = padT + plotH - h;
+                const isCurr = ankiChartYear === now.getFullYear() && mObj.m === now.getMonth();
+
+                barsSvg += `
+                    <g class="anki-month-bar cursor-pointer group" data-month="${mObj.m}">
+                        <rect x="${padL + idx * step}" y="${padT}" width="${step}" height="${plotH + 22}" fill="transparent" />
+                        <rect x="${x}" y="${padT}" width="${barW}" height="${plotH}" rx="7" class="${mObj.isFuture ? 'text-slate-200/35 dark:text-slate-800/30' : 'text-slate-200/70 dark:text-slate-800/70'} fill-current" opacity="0.55" />
+                        ${h > 0 ? `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="7" fill="#0ea5e9" class="transition-all duration-200 group-hover:brightness-110" />` : ''}
+                        ${!mObj.isFuture && mObj.cards > 0 ? `<text x="${cx}" y="${Math.max(padT - 6, y - 6)}" text-anchor="middle" font-size="10" class="text-slate-600 dark:text-slate-300 fill-current font-bold">${mObj.cards}</text>` : ''}
+                        <text x="${cx}" y="${svgH - 7}" text-anchor="middle" font-size="11" class="${isCurr ? 'text-sky-600 dark:text-sky-400 font-extrabold' : 'text-slate-500 dark:text-slate-400 font-semibold'} fill-current">${mObj.label}</text>
+                    </g>
+                `;
+            });
+
+            const barContainer = document.getElementById('anki-chart-bar-container');
+            barContainer.innerHTML = `<div class="min-w-[520px]"><svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-auto select-none">${gridSvg}${barsSvg}</svg></div>`;
+
+            barContainer.querySelectorAll('.anki-month-bar').forEach(el => {
+                const mIdx = Number(el.getAttribute('data-month'));
+                const mObj = months[mIdx];
+                el.addEventListener('mouseenter', () => {
+                    if (mObj.isFuture) {
+                        setAnkiHoverDetail(`<span>📆 <strong>Tháng ${mIdx + 1}/${ankiChartYear}</strong> — Chưa đến tháng này.</span>`);
+                    } else {
+                        setAnkiHoverDetail(`<span>📊 <strong>Tháng ${mIdx + 1}/${ankiChartYear}</strong>: <strong>${mObj.cards.toLocaleString('vi-VN')} thẻ</strong> (${mObj.days} ngày) <em>(Bấm để xem từng ngày)</em></span>`);
+                    }
+                });
+                el.addEventListener('click', () => {
+                    ankiChartMonth = mIdx;
+                    ankiChartMode = 'month';
+                    renderAnkiCharts();
+                });
+            });
+
+            const jan1 = new Date(ankiChartYear, 0, 1);
+            const dec31 = new Date(ankiChartYear, 11, 31);
+            const startPad = (jan1.getDay() + 6) % 7;
+            const cells = [];
+            for (let i = 0; i < startPad; i++) cells.push(null);
+
+            let cursor = new Date(jan1.getFullYear(), jan1.getMonth(), jan1.getDate());
+            while (cursor <= dec31) {
+                const key = formatDateKey(cursor);
+                const log = ankiLogs[key];
+                cells.push({
+                    key,
+                    day: cursor.getDate(),
+                    month: cursor.getMonth(),
+                    cards: log?.cards || 0,
+                    minutes: log?.minutes || 0,
+                    isFuture: key > todayKey,
+                    isToday: key === todayKey
+                });
+                cursor = addDays(cursor, 1);
+            }
+
+            const totalWeeks = Math.ceil(cells.length / 7);
+            const monthLabels = new Array(totalWeeks).fill('');
+            const seen = new Set();
+            cells.forEach((c, idx) => {
+                if (c && !seen.has(c.month)) {
+                    seen.add(c.month);
+                    monthLabels[Math.floor(idx / 7)] = `T${c.month + 1}`;
+                }
+            });
+
+            let headerHtml = `<div class="grid gap-1 mb-1.5 pl-7" style="grid-template-columns: repeat(${totalWeeks}, 13px);">`;
+            monthLabels.forEach(lbl => { headerHtml += `<span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 leading-none whitespace-nowrap">${lbl}</span>`; });
+            headerHtml += '</div>';
+
+            let gridHtml = '<div class="flex items-start gap-1.5">';
+            gridHtml += `<div class="grid grid-rows-7 gap-1 text-[9px] font-semibold text-slate-400 dark:text-slate-500 w-5 shrink-0 text-right pr-0.5 leading-[13px]"><span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span><span>CN</span></div>`;
+            gridHtml += '<div class="grid grid-flow-col grid-rows-7 gap-1">';
+            cells.forEach((c, idx) => {
+                if (!c) { gridHtml += '<span class="w-[13px] h-[13px]"></span>'; return; }
+                const cls = getAnkiHeatColor(c.cards, c.isFuture);
+                const ring = c.isToday ? 'ring-1 ring-sky-600 dark:ring-sky-400' : '';
+                gridHtml += `<button type="button" data-yidx="${idx}" class="anki-ycell w-[13px] h-[13px] rounded-[3px] ${cls} ${ring} transition-transform hover:scale-125 focus:outline-none"></button>`;
+            });
+            gridHtml += '</div></div>';
+
+            const heatContainer = document.getElementById('anki-heatmap-container');
+            heatContainer.innerHTML = `<div class="inline-block min-w-max">${headerHtml}${gridHtml}</div>`;
+
+            heatContainer.querySelectorAll('.anki-ycell').forEach(btn => {
+                const idx = Number(btn.getAttribute('data-yidx'));
+                const c = cells[idx];
+                const handler = () => {
+                    if (c.isFuture) {
+                        setAnkiHoverDetail(`<span>🗓️ <strong>${c.day}/${c.month + 1}/${ankiChartYear}</strong> — Chưa đến ngày này.</span>`);
+                    } else {
+                        setAnkiHoverDetail(`<span>🟩 <strong>${c.day}/${c.month + 1}/${ankiChartYear}</strong>: <strong>${c.cards.toLocaleString('vi-VN')} thẻ</strong>${c.minutes > 0 ? ` (${c.minutes} phút)` : ''}</span>`);
+                    }
+                };
+                btn.addEventListener('mouseenter', handler);
+                btn.addEventListener('click', handler);
+            });
+        }
+
+        function renderAnkiLogsList() {
+            const listEl = document.getElementById('anki-logs-list');
+            const emptyEl = document.getElementById('anki-logs-empty');
+            const countBadge = document.getElementById('anki-log-count-badge');
+
+            const sorted = Object.values(ankiLogs).sort((a, b) => b.date.localeCompare(a.date));
+            countBadge.textContent = `${sorted.length} ngày`;
+            listEl.innerHTML = '';
+
+            if (sorted.length === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            sorted.forEach(log => {
+                const hitGoal = log.cards >= ankiDailyGoal;
+                const pct = ankiDailyGoal > 0 ? Math.min(100, Math.round((log.cards / ankiDailyGoal) * 100)) : 100;
+
+                const row = document.createElement('div');
+                row.className = 'p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-12 h-12 rounded-xl ${hitGoal ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300' : 'bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300'} flex flex-col items-center justify-center shrink-0">
+                            <span class="text-sm font-extrabold leading-none">${log.cards}</span>
+                            <span class="text-[9px] font-bold uppercase mt-0.5 opacity-80">thẻ</span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">${formatVietnameseDate(log.date)}</h4>
+                                ${log.source === 'ai'
+                                    ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">✨ AI Quét</span>'
+                                    : '<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Nhập tay</span>'}
+                                ${hitGoal ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">✓ Đạt mục tiêu</span>' : ''}
+                            </div>
+                            <div class="flex items-center flex-wrap gap-2 mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                ${log.minutes > 0 ? `<span>⏱️ ${log.minutes} phút</span>` : ''}
+                                ${log.deck ? `<span>• 📚 ${escapeHTML(log.deck)}</span>` : ''}
+                                ${log.note ? `<span class="truncate max-w-[240px]">• ${escapeHTML(log.note)}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                        <div class="w-24 sm:w-28">
+                            <div class="flex justify-between text-[10px] font-semibold text-slate-400 mb-1">
+                                <span>Mục tiêu</span>
+                                <span>${pct}%</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                                <div class="h-full rounded-full ${hitGoal ? 'bg-emerald-500' : 'bg-sky-500'}" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-anki-edit="${log.date}" title="Sửa"
+                                class="anki-edit-log-btn p-2 rounded-lg text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                                </svg>
+                            </button>
+                            <button type="button" data-anki-del="${log.date}" title="Xóa"
+                                class="anki-delete-log-btn p-2 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            listEl.querySelectorAll('.anki-edit-log-btn').forEach(btn => {
+                btn.addEventListener('click', () => openAnkiManualModal(ankiLogs[btn.getAttribute('data-anki-edit')]));
+            });
+
+            listEl.querySelectorAll('.anki-delete-log-btn').forEach(btn => {
+                const dateKey = btn.getAttribute('data-anki-del');
+                btn.addEventListener('click', () => {
+                    openConfirmModal(
+                        'Xóa ngày học Anki?',
+                        `Bạn có chắc muốn xóa dữ liệu Anki ngày ${formatVietnameseDate(dateKey)} không?`,
+                        () => {
+                            deleteAnkiLogFromCloud(dateKey);
+                            showToast('Đã xóa bản ghi ngày học Anki.', 'info');
+                        }
+                    );
+                });
+            });
+        }
+
+        function openAnkiManualModal(logToEdit = null) {
+            const modal = document.getElementById('anki-manual-modal');
+            const title = document.getElementById('anki-manual-modal-title');
+            if (logToEdit) {
+                title.textContent = `Sửa ngày ${formatVietnameseDate(logToEdit.date)}`;
+                document.getElementById('anki-manual-date').value = logToEdit.date;
+                document.getElementById('anki-manual-cards').value = logToEdit.cards;
+                document.getElementById('anki-manual-minutes').value = logToEdit.minutes || '';
+                document.getElementById('anki-manual-deck').value = logToEdit.deck || '';
+                document.getElementById('anki-manual-note').value = logToEdit.note || '';
+            } else {
+                title.textContent = 'Ghi số thẻ Anki thủ công';
+                document.getElementById('anki-manual-date').value = getTodayKey();
+                document.getElementById('anki-manual-cards').value = '';
+                document.getElementById('anki-manual-minutes').value = '';
+                document.getElementById('anki-manual-deck').value = '';
+                document.getElementById('anki-manual-note').value = '';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAnkiManualModal() {
+            const modal = document.getElementById('anki-manual-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAnkiSettingsModal() {
+            document.getElementById('anki-settings-goal-input').value = ankiDailyGoal;
+            document.getElementById('anki-settings-apikey-input').value = ankiCustomApiKey;
+            const modal = document.getElementById('anki-settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAnkiSettingsModal() {
+            const modal = document.getElementById('anki-settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
         // 9. HÀNH ĐỘNG CRUD, MODALS & GIAO DIỆN SÁNG/TỐI
         // =========================================================================
 
@@ -2865,7 +4348,17 @@
                 logoutAccount();
             });
 
-            document.getElementById('open-add-modal-btn').addEventListener('click', () => openHabitModal(null));
+            // Chuyển đổi tab Thói quen <-> Anki AI
+            document.getElementById('nav-tab-habits').addEventListener('click', () => switchMainView('habits'));
+            document.getElementById('nav-tab-anki').addEventListener('click', () => switchMainView('anki'));
+
+            document.getElementById('open-add-modal-btn').addEventListener('click', () => {
+                if (activeView === 'anki') {
+                    openAnkiManualModal(null);
+                } else {
+                    openHabitModal(null);
+                }
+            });
             document.getElementById('empty-add-btn').addEventListener('click', () => openHabitModal(null));
             document.getElementById('close-modal-btn').addEventListener('click', closeHabitModal);
             document.getElementById('cancel-modal-btn').addEventListener('click', closeHabitModal);
@@ -2986,6 +4479,184 @@
                 renderAnalytics();
             });
 
+            // Sự kiện AnkiTrack AI: Tải ảnh / Kéo thả / Dán Ctrl+V
+            const ankiFileInput = document.getElementById('anki-image-input');
+            const ankiDropzone = document.getElementById('anki-upload-dropzone');
+
+            ankiDropzone.addEventListener('click', () => ankiFileInput.click());
+            ankiDropzone.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    ankiFileInput.click();
+                }
+            });
+            ankiDropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                ankiDropzone.classList.add('border-sky-500', 'bg-sky-50/70', 'dark:bg-sky-950/40');
+            });
+            ankiDropzone.addEventListener('dragleave', () => {
+                ankiDropzone.classList.remove('border-sky-500', 'bg-sky-50/70', 'dark:bg-sky-950/40');
+            });
+            ankiDropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                ankiDropzone.classList.remove('border-sky-500', 'bg-sky-50/70', 'dark:bg-sky-950/40');
+                const file = e.dataTransfer?.files?.[0];
+                if (file) handleAnkiImageSelected(file);
+            });
+            ankiFileInput.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (file) handleAnkiImageSelected(file);
+                ankiFileInput.value = '';
+            });
+
+            // Hỗ trợ dán ảnh trực tiếp bằng Ctrl + V khi đang ở tab Anki AI
+            document.addEventListener('paste', (e) => {
+                if (activeView !== 'anki') return;
+                const items = e.clipboardData?.items;
+                if (!items) return;
+                for (let i = 0; i < items.length; i++) {
+                    if (items[i].type.startsWith('image/')) {
+                        const file = items[i].getAsFile();
+                        if (file) {
+                            e.preventDefault();
+                            handleAnkiImageSelected(file);
+                            break;
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('anki-change-image-btn').addEventListener('click', () => ankiFileInput.click());
+            document.getElementById('anki-reanalyze-btn').addEventListener('click', runAnkiAIAnalysis);
+            document.getElementById('anki-ai-retry-btn').addEventListener('click', runAnkiAIAnalysis);
+            document.getElementById('anki-ai-open-key-btn').addEventListener('click', openAnkiSettingsModal);
+            document.getElementById('anki-ai-fallback-manual-btn').addEventListener('click', () => openAnkiManualModal(null));
+
+            // Xác nhận & lưu kết quả AI đọc được lên Firebase
+            document.getElementById('anki-ai-result-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const dateKey = document.getElementById('anki-ai-date-input').value;
+                const cards = Math.max(0, parseInt(document.getElementById('anki-ai-cards-input').value, 10) || 0);
+                const minutes = Math.max(0, parseFloat(document.getElementById('anki-ai-minutes-input').value) || 0);
+                const deck = document.getElementById('anki-ai-deck-input').value.trim();
+                const summary = document.getElementById('anki-ai-summary-text').textContent.trim();
+                const saveMode = document.querySelector('input[name="anki-save-mode"]:checked')?.value || 'replace';
+
+                if (!dateKey) return;
+                const existing = ankiLogs[dateKey];
+                const nextLog = (saveMode === 'add' && existing)
+                    ? {
+                        date: dateKey,
+                        cards: existing.cards + cards,
+                        minutes: Math.round(((existing.minutes || 0) + minutes) * 10) / 10,
+                        deck: deck || existing.deck || '',
+                        note: summary || existing.note || '',
+                        source: 'ai'
+                    }
+                    : {
+                        date: dateKey,
+                        cards,
+                        minutes: Math.round(minutes * 10) / 10,
+                        deck,
+                        note: summary,
+                        source: 'ai'
+                    };
+
+                const [y, m] = dateKey.split('-').map(Number);
+                ankiChartYear = y;
+                ankiChartMonth = m - 1;
+
+                await persistAnkiLog(nextLog);
+                showToast(`Đã lưu ${nextLog.cards} thẻ cho ngày ${formatVietnameseDate(dateKey)}! 🎉`, 'success');
+            });
+
+            // Modal nhập tay Anki & cài đặt Anki
+            document.getElementById('anki-open-manual-btn').addEventListener('click', () => openAnkiManualModal(null));
+            document.getElementById('anki-close-manual-modal-btn').addEventListener('click', closeAnkiManualModal);
+            document.getElementById('anki-cancel-manual-btn').addEventListener('click', closeAnkiManualModal);
+            document.getElementById('anki-manual-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'anki-manual-modal') closeAnkiManualModal();
+            });
+
+            document.getElementById('anki-manual-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const dateKey = document.getElementById('anki-manual-date').value;
+                const cards = Math.max(0, parseInt(document.getElementById('anki-manual-cards').value, 10) || 0);
+                const minutes = Math.max(0, parseFloat(document.getElementById('anki-manual-minutes').value) || 0);
+                const deck = document.getElementById('anki-manual-deck').value.trim();
+                const note = document.getElementById('anki-manual-note').value.trim();
+                if (!dateKey) return;
+
+                const prevSource = ankiLogs[dateKey]?.source;
+                closeAnkiManualModal();
+                await persistAnkiLog({
+                    date: dateKey,
+                    cards,
+                    minutes: Math.round(minutes * 10) / 10,
+                    deck,
+                    note,
+                    source: prevSource === 'ai' ? 'ai' : 'manual'
+                });
+                showToast(`Đã lưu ${cards} thẻ cho ngày ${formatVietnameseDate(dateKey)}.`, 'success');
+            });
+
+            document.getElementById('anki-open-settings-btn').addEventListener('click', openAnkiSettingsModal);
+            document.getElementById('anki-close-settings-btn').addEventListener('click', closeAnkiSettingsModal);
+            document.getElementById('anki-cancel-settings-btn').addEventListener('click', closeAnkiSettingsModal);
+            document.getElementById('anki-settings-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'anki-settings-modal') closeAnkiSettingsModal();
+            });
+            document.querySelectorAll('.anki-preset-goal-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('anki-settings-goal-input').value = btn.getAttribute('data-anki-preset-goal');
+                });
+            });
+            document.getElementById('anki-settings-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const goalVal = parseInt(document.getElementById('anki-settings-goal-input').value, 10) || 100;
+                const keyVal = document.getElementById('anki-settings-apikey-input').value.trim();
+                closeAnkiSettingsModal();
+                await persistAnkiSettings(Math.max(1, goalVal), keyVal);
+                showToast('Đã lưu cài đặt Anki & AI Vision!', 'success');
+            });
+
+            // Điều hướng biểu đồ Anki
+            document.getElementById('anki-chart-mode-month-btn').addEventListener('click', () => {
+                ankiChartMode = 'month';
+                renderAnkiCharts();
+            });
+            document.getElementById('anki-chart-mode-year-btn').addEventListener('click', () => {
+                ankiChartMode = 'year';
+                renderAnkiCharts();
+            });
+            document.getElementById('anki-chart-prev-btn').addEventListener('click', () => {
+                if (ankiChartMode === 'month') {
+                    ankiChartMonth--;
+                    if (ankiChartMonth < 0) { ankiChartMonth = 11; ankiChartYear--; }
+                } else {
+                    ankiChartYear--;
+                }
+                renderAnkiCharts();
+            });
+            document.getElementById('anki-chart-next-btn').addEventListener('click', () => {
+                if (ankiChartMode === 'month') {
+                    ankiChartMonth++;
+                    if (ankiChartMonth > 11) { ankiChartMonth = 0; ankiChartYear++; }
+                } else {
+                    ankiChartYear++;
+                }
+                renderAnkiCharts();
+            });
+            document.getElementById('anki-chart-period-label').addEventListener('click', () => {
+                const n = new Date();
+                ankiChartYear = n.getFullYear();
+                ankiChartMonth = n.getMonth();
+                renderAnkiCharts();
+            });
+            document.getElementById('anki-load-demo-btn').addEventListener('click', () => {
+                seedSampleAnkiLogs();
+            });
+
             document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
             document.getElementById('confirm-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'confirm-modal') closeConfirmModal();
@@ -3011,6 +4682,8 @@
                 if (e.key === 'Escape') {
                     closeHabitModal();
                     closeAccountModal();
+                    closeAnkiManualModal();
+                    closeAnkiSettingsModal();
                     closeConfirmModal();
                 }
             });
