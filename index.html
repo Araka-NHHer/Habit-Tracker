@@ -51,26 +51,8 @@
                 </div>
             </div>
 
-            <!-- Thanh chuyển 3 Tab -->
-            <nav class="order-3 md:order-2 w-full md:w-auto">
-                <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
-                    <button type="button" data-tab="habits" class="nav-tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
-                        <span>✅</span><span>Thói quen</span>
-                        <span id="badge-habits" class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">0/0</span>
-                    </button>
-                    <button type="button" data-tab="anki" class="nav-tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
-                        <span>⭐</span><span>Anki AI</span>
-                        <span id="badge-anki" class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">0</span>
-                    </button>
-                    <button type="button" data-tab="flocus" class="nav-tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
-                        <span>🎧</span><span>Tập trung</span>
-                        <span id="badge-flocus" class="hidden sm:inline-flex px-1.5 py-0.5 rounded-md text-[10px] bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300">🔥0</span>
-                    </button>
-                </div>
-            </nav>
-
             <!-- Light/Dark + Hành động nhanh -->
-            <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0">
                 <button id="theme-toggle-btn" type="button" aria-label="Đổi giao diện" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">
                     <span id="theme-icon">🌙</span>
                 </button>
@@ -83,6 +65,27 @@
 
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Thanh tiêu đề chuyển 3 mục lớn (Heading Navigation) -->
+        <nav aria-label="Chuyển mục chính" class="w-full max-w-3xl mx-auto">
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-md shadow-slate-200/50 dark:shadow-none">
+                <button type="button" data-tab="habits" class="nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 px-2.5 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-sm sm:text-lg md:text-xl font-extrabold tracking-tight transition-all">
+                    <span class="text-lg sm:text-2xl leading-none">✅</span>
+                    <span>Thói quen</span>
+                    <span id="badge-habits" class="nav-tab-badge hidden md:inline-flex px-2 py-0.5 rounded-lg text-xs font-bold">0/0</span>
+                </button>
+                <button type="button" data-tab="anki" class="nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 px-2.5 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-sm sm:text-lg md:text-xl font-extrabold tracking-tight transition-all">
+                    <span class="text-lg sm:text-2xl leading-none">⭐</span>
+                    <span>Anki AI</span>
+                    <span id="badge-anki" class="nav-tab-badge hidden md:inline-flex px-2 py-0.5 rounded-lg text-xs font-bold">0</span>
+                </button>
+                <button type="button" data-tab="flocus" class="nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 px-2.5 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-sm sm:text-lg md:text-xl font-extrabold tracking-tight transition-all">
+                    <span class="text-lg sm:text-2xl leading-none">🎧</span>
+                    <span>Tập trung</span>
+                    <span id="badge-flocus" class="nav-tab-badge hidden md:inline-flex px-2 py-0.5 rounded-lg text-xs font-bold">🔥0</span>
+                </button>
+            </div>
+        </nav>
 
         <!-- TAB 1: THÓI QUEN -->
         <section id="view-habits" class="space-y-5">
@@ -767,11 +770,30 @@
             ['habits', 'anki', 'flocus'].forEach(t => {
                 document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
             });
+            const activeStyles = {
+                habits: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30',
+                anki: 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-500/30',
+                flocus: 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/30'
+            };
+            const inactiveBadgeStyles = {
+                habits: 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300',
+                anki: 'bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-300',
+                flocus: 'bg-violet-50 dark:bg-violet-950/80 text-violet-600 dark:text-violet-300'
+            };
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                const isAct = btn.dataset.tab === tab;
-                btn.className = `nav-tab-btn flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    isAct ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800'
+                const t = btn.dataset.tab;
+                const isAct = t === tab;
+                btn.className = `nav-tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 px-2.5 sm:px-5 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-sm sm:text-lg md:text-xl font-extrabold tracking-tight transition-all ${
+                    isAct
+                        ? activeStyles[t]
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                 }`;
+                const badge = btn.querySelector('.nav-tab-badge');
+                if (badge) {
+                    badge.className = `nav-tab-badge hidden md:inline-flex px-2 py-0.5 rounded-lg text-xs font-bold transition-colors ${
+                        isAct ? 'bg-white/20 text-white' : inactiveBadgeStyles[t]
+                    }`;
+                }
             });
             const actBtn = document.getElementById('header-action-btn');
             if (tab === 'habits') { actBtn.textContent = '+ Thói quen'; actBtn.className = 'px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm'; }
