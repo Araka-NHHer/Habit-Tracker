@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HabitFlow — Thói Quen, Anki AI, Flocus & Chi Tiêu</title>
+    <title>HabitFlow — Thói Quen, Anki AI, Flocus, Chi Tiêu & No Relapse</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -65,24 +65,28 @@
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
 
-        <!-- Thanh chuyển 4 không gian lớn (Heading Navigation) -->
+        <!-- Thanh chuyển 5 không gian lớn (Heading Navigation) -->
         <nav aria-label="Chuyển đổi mục chính" class="w-full">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                <button type="button" data-tab="habits" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl text-sm sm:text-base font-extrabold transition-all">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <button type="button" data-tab="habits" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
                     <span>✅</span><span>Thói quen</span>
-                    <span id="badge-habits" class="nav-badge hidden md:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0/0</span>
+                    <span id="badge-habits" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0/0</span>
                 </button>
-                <button type="button" data-tab="anki" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl text-sm sm:text-base font-extrabold transition-all">
+                <button type="button" data-tab="anki" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
                     <span>⭐</span><span>Anki AI</span>
-                    <span id="badge-anki" class="nav-badge hidden md:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0</span>
+                    <span id="badge-anki" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0</span>
                 </button>
-                <button type="button" data-tab="focus" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl text-sm sm:text-base font-extrabold transition-all">
+                <button type="button" data-tab="focus" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
                     <span>🎧</span><span>Tập trung</span>
-                    <span id="badge-focus" class="nav-badge hidden md:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
+                    <span id="badge-focus" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
                 </button>
-                <button type="button" data-tab="expense" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl text-sm sm:text-base font-extrabold transition-all">
+                <button type="button" data-tab="expense" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
                     <span>💰</span><span>Chi tiêu</span>
-                    <span id="badge-expense" class="nav-badge hidden md:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0đ</span>
+                    <span id="badge-expense" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0đ</span>
+                </button>
+                <button type="button" data-tab="relapse" class="nav-tab col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
+                    <span>🛡️</span><span>No Relapse</span>
+                    <span id="badge-relapse" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0n</span>
                 </button>
             </div>
         </nav>
@@ -556,6 +560,178 @@
             </div>
         </section>
 
+        <!-- ==================== TAB 5: NO RELAPSE (ĐỒNG HỒ ĐẾM TIẾN & ĐỘNG VIÊN) ==================== -->
+        <section id="view-relapse" class="hidden space-y-5">
+            <!-- Thanh chọn mục tiêu cai bỏ thói quen xấu -->
+            <div class="bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+                <div id="nr-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+                <button id="nr-add-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95">
+                    + Thêm mục tiêu
+                </button>
+            </div>
+
+            <!-- Trạng thái trống: Bắt đầu nhanh trong 1 chạm -->
+            <div id="nr-empty" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-10 text-center space-y-5">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white text-3xl flex items-center justify-center shadow-lg shadow-amber-500/25">🛡️</div>
+                <div class="space-y-1.5 max-w-md mx-auto">
+                    <h2 class="text-lg sm:text-xl font-extrabold">Bắt đầu hành trình No Relapse</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Theo dõi từng giây phút bạn làm chủ bản thân, vượt qua thói quen xấu và nhận lời động viên mỗi ngày.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 max-w-lg mx-auto">
+                    <button type="button" data-nr-quick="🛡️|No Relapse|Làm chủ tâm trí, sống tỉnh táo và mạnh mẽ hơn mỗi ngày" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold hover:scale-105 transition-transform">🛡️ No Relapse</button>
+                    <button type="button" data-nr-quick="📱|Bỏ lướt MXH vô thức|Giành lại thời gian cho học tập và giấc ngủ" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:scale-105 transition-transform">📱 Bỏ lướt MXH vô thức</button>
+                    <button type="button" data-nr-quick="🌙|Không thức khuya|Ngủ sớm trước 11h để sáng hôm sau tràn đầy năng lượng" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:scale-105 transition-transform">🌙 Không thức khuya</button>
+                    <button type="button" data-nr-quick="🧋|Bỏ đồ ngọt / Trà sữa|Bảo vệ sức khỏe, làn da và tiết kiệm tiền" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:scale-105 transition-transform">🧋 Bỏ đồ ngọt</button>
+                </div>
+                <div>
+                    <button id="nr-empty-create" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md shadow-amber-500/20">
+                        + Tự tạo mục tiêu riêng
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bảng điều khiển chính khi đã có mục tiêu -->
+            <div id="nr-dashboard" class="hidden space-y-5">
+                <!-- Thẻ Đồng hồ Đếm Tiến (Count-Up Hero Card) -->
+                <div class="relative overflow-hidden rounded-3xl text-white shadow-xl border border-white/10 p-5 sm:p-8 space-y-6"
+                    style="background: radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.32) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.28) 0%, transparent 52%), linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #090d16 100%);">
+
+                    <!-- Tiêu đề mục tiêu & nút Sửa / Xóa -->
+                    <div class="relative z-10 flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="nr-hero-emoji" class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-2xl shrink-0">🛡️</div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h2 id="nr-hero-name" class="text-lg sm:text-xl font-extrabold truncate">No Relapse</h2>
+                                    <span id="nr-rank-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-300/35 text-amber-200 text-[11px] font-bold">🌱 Khởi đầu mới</span>
+                                </div>
+                                <p id="nr-hero-reason" class="text-xs sm:text-sm text-white/75 mt-0.5 line-clamp-2"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="nr-edit-btn" type="button" title="Sửa mục tiêu / Chỉnh giờ bắt đầu" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">✏️ Sửa</button>
+                            <button id="nr-del-btn" type="button" title="Xóa mục tiêu" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/40 border border-white/15 text-xs font-semibold">🗑️</button>
+                        </div>
+                    </div>
+
+                    <!-- Đồng hồ Count-Up 4 khối: Ngày - Giờ - Phút - Giây -->
+                    <div class="relative z-10 grid grid-cols-4 gap-2 sm:gap-4 max-w-2xl mx-auto text-center py-1">
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                            <div id="nr-d" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Ngày</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                            <div id="nr-h" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Giờ</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                            <div id="nr-m" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none">00</div>
+                            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Phút</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                            <div id="nr-s" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none text-amber-300">00</div>
+                            <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Giây</div>
+                        </div>
+                    </div>
+
+                    <!-- Tiến độ đến cột mốc kế tiếp -->
+                    <div class="relative z-10 max-w-2xl mx-auto space-y-1.5">
+                        <div class="flex items-center justify-between text-xs text-white/85 font-semibold">
+                            <span id="nr-ms-next">Mốc tiếp theo: 24 giờ</span>
+                            <span id="nr-ms-pct" class="tabular-nums font-extrabold text-amber-300">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                            <div id="nr-ms-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hộp Lời động viên -->
+                    <div class="relative z-10 max-w-2xl mx-auto rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">💬 Lời động viên dành cho bạn</span>
+                            <button id="nr-next-msg-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold transition-colors">↻ Lời khuyên khác</button>
+                        </div>
+                        <p id="nr-encourage-text" class="text-xs sm:text-sm leading-relaxed text-white/95 font-medium"></p>
+                    </div>
+
+                    <!-- Khung SOS Vượt qua cơn thèm (mở khi bấm nút SOS) -->
+                    <div id="nr-sos-panel" class="hidden relative z-10 max-w-2xl mx-auto rounded-2xl bg-rose-950/75 backdrop-blur-md border border-rose-400/35 p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs sm:text-sm font-extrabold text-rose-200">🆘 Bình tĩnh 60 giây — Cơn thèm sẽ tự đi qua!</span>
+                            <button id="nr-sos-close" type="button" class="text-xs px-2 py-0.5 rounded bg-white/10">Đóng</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                            <div class="sm:col-span-5 flex flex-col items-center justify-center p-3 rounded-xl bg-black/25 border border-white/10 text-center space-y-1.5">
+                                <div id="nr-breathe-cue" class="text-base font-extrabold text-amber-300">Hít sâu (4s)</div>
+                                <div id="nr-breathe-sec" class="text-3xl font-black tabular-nums">4</div>
+                                <button id="nr-breathe-btn" type="button" class="px-3 py-1 rounded-lg bg-white text-slate-900 text-[11px] font-extrabold">Bắt đầu hít thở</button>
+                            </div>
+                            <ul class="sm:col-span-7 text-xs text-white/90 space-y-1.5 list-disc pl-4">
+                                <li>Đặt điện thoại xuống, đứng dậy uống ngay 1 ly nước mát.</li>
+                                <li>Đổi không gian: bước ra khỏi phòng hoặc chống đẩy 15 cái.</li>
+                                <li>Nhớ lý do bạn bắt đầu: <strong id="nr-sos-reason" class="text-amber-200"></strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Chân thẻ: Thời điểm bắt đầu + Nút SOS + Nút Đặt lại -->
+                    <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/10 text-xs">
+                        <span id="nr-start-label" class="text-white/70">Bắt đầu: —</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="nr-sos-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/35 text-emerald-100 font-bold transition-all active:scale-95">
+                                🆘 Cần động lực ngay
+                            </button>
+                            <button id="nr-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/45 border border-rose-300/35 text-rose-100 font-bold transition-all active:scale-95">
+                                🔄 Tái phạm / Đặt lại
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Thẻ thống kê nhanh No Relapse -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Chuỗi hiện tại</div>
+                        <div id="nr-kpi-cur" class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 truncate">0 giờ</div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Kỷ lục tốt nhất 🏆</div>
+                        <div id="nr-kpi-best" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 truncate">0 giờ</div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Cột mốc đạt được</div>
+                        <div id="nr-kpi-ms" class="text-lg sm:text-xl font-extrabold">0/8</div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Lần thử lại</div>
+                        <div id="nr-kpi-tries" class="text-lg sm:text-xl font-extrabold">0 lần</div>
+                    </div>
+                </div>
+
+                <!-- Lưới Cột mốc thành tựu & Nhật ký các lần trước -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm sm:text-base font-bold">🏅 Cột mốc thành tựu</h3>
+                            <span class="text-[11px] text-slate-400">Tự động mở khóa theo thời gian</span>
+                        </div>
+                        <div id="nr-milestones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm sm:text-base font-bold">📓 Nhật ký & Bài học</h3>
+                            <span id="nr-hist-cnt" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">0 lần</span>
+                        </div>
+                        <div id="nr-history-list" class="space-y-2 max-h-60 overflow-y-auto custom-scroll"></div>
+                        <p id="nr-history-empty" class="hidden text-xs text-slate-400 text-center py-6">Chưa có lần tái phạm nào — tiếp tục giữ vững chuỗi sạch nhé! 💪</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- FOOTER -->
         <footer class="pt-4 pb-8 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
             <p id="footer-note">Tự động lưu theo thời gian thực.</p>
@@ -694,6 +870,47 @@
         </div>
     </div>
 
+    <!-- Modal Thêm / Sửa mục tiêu No Relapse -->
+    <div id="m-relapse" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center"><h3 id="mr-title" class="text-base font-bold">🛡️ Thêm mục tiêu No Relapse</h3><button id="mr-close" type="button" class="text-slate-400">✕</button></div>
+            <form id="mr-form" class="space-y-3">
+                <input id="mr-id" type="hidden">
+                <div><label class="block text-xs font-semibold mb-1">Thói quen xấu muốn cai bỏ *</label><input id="mr-name" type="text" required maxlength="60" placeholder="vd: No Relapse, Không thức khuya..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"></div>
+                <div><label class="block text-xs font-semibold mb-1">Thời điểm bắt đầu tính *</label><input id="mr-start" type="datetime-local" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold"></div>
+                <div><label class="block text-xs font-semibold mb-1">Lý do tôi quyết tâm dừng lại</label><input id="mr-reason" type="text" maxlength="140" placeholder="vd: Để tỉnh táo, tự tin và làm chủ cuộc sống..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm"></div>
+                <div><label class="block text-xs font-semibold mb-1.5">Biểu tượng</label><div id="mr-emoji-box" class="grid grid-cols-8 gap-1.5"></div></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="mr-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">Lưu mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Ghi nhận tái phạm & Đặt lại đồng hồ -->
+    <div id="m-relapse-reset" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold">🔄 Không sao cả — Đứng dậy ngay!</h3>
+                <button id="mrr-close" type="button" class="text-slate-400">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Vấp ngã không xóa đi toàn bộ tiến bộ trước đó của bạn. Hãy ghi lại nguyên nhân để lần sau tránh được và bắt đầu chuỗi mới mạnh mẽ hơn!
+            </p>
+            <form id="mrr-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Điều gì đã kích hoạt cơn thèm / Bài học rút ra?</label>
+                    <textarea id="mrr-note" rows="3" maxlength="200" placeholder="vd: Do thức khuya và dùng điện thoại trên giường -> Lần sau để điện thoại ngoài bàn..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="mrr-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Giữ nguyên chuỗi</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Lưu nhật ký & Đặt lại 00:00</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal Xác nhận -->
     <div id="m-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
         <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
@@ -725,7 +942,7 @@
         };
         const APP_ID = 'habitflow-nhher';
         const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
-        const BASE_TITLE = 'HabitFlow — Thói Quen, Anki AI, Flocus & Chi Tiêu';
+        const BASE_TITLE = 'HabitFlow — Thói Quen, Anki AI, Flocus, Chi Tiêu & No Relapse';
 
         // 2. HẰNG SỐ GIAO DIỆN & DANH MỤC
         const $ = (id) => document.getElementById(id);
@@ -791,6 +1008,29 @@
             '"Chiến thắng lớn nhất mỗi ngày là chiến thắng sự lười biếng của chính mình."',
             '"Bắt đầu ngay lúc này luôn tốt hơn chờ đến lúc hoàn hảo."'
         ];
+        const NR_EMOJIS = ['🛡️','🔥','🧠','💪','🌱','🌙','📱','🧋','🚭','🎮','⚡','🏆','🧘','💎','🦅','☀️'];
+        const NR_MILESTONES = [
+            { sec: 3600,       icon: '🌱', title: '1 Giờ',    desc: 'Bước đầu làm chủ' },
+            { sec: 86400,      icon: '🔥', title: '24 Giờ',   desc: 'Trọn 1 ngày sạch' },
+            { sec: 259200,     icon: '⚡', title: '3 Ngày',   desc: 'Vượt đỉnh thèm' },
+            { sec: 604800,     icon: '🛡️', title: '7 Ngày',   desc: 'Tuần lễ bản lĩnh' },
+            { sec: 1209600,    icon: '🌿', title: '14 Ngày',  desc: 'Tâm trí sáng rõ' },
+            { sec: 2592000,    icon: '🏆', title: '30 Ngày',  desc: 'Tái lập thói quen' },
+            { sec: 7776000,    icon: '👑', title: '90 Ngày',  desc: 'Lột xác hoàn toàn' },
+            { sec: 31536000,   icon: '🌟', title: '365 Ngày', desc: 'Tự do bền vững' }
+        ];
+        const NR_MSGS = [
+            'Mỗi giây trôi qua là một lần bạn chứng minh bản thân mạnh mẽ hơn cơn thèm nhất thời.',
+            'Cơn thèm chỉ kéo dài vài phút, nhưng cảm giác tự hào khi vượt qua nó sẽ ở lại cả ngày.',
+            'Đừng đánh đổi mục tiêu lớn nhất của bạn lấy một khoảnh khắc thoải mái ngắn ngủi.',
+            'Não bộ của bạn đang dần hồi phục sự tỉnh táo và tập trung. Hãy kiên nhẫn thêm chút nữa!',
+            'Bạn không cần phải chiến thắng cả năm nay — bạn chỉ cần chiến thắng ngay trong hôm nay.',
+            'Kỷ luật là tự do. Càng nói KHÔNG với thói quen xấu, bạn càng làm chủ cuộc đời mình.',
+            'Hãy tự hào về chuỗi thời gian bạn đang giữ. Phiên bản tương lai của bạn đang cảm ơn bạn đấy!',
+            'Khi cảm thấy mệt mỏi hay chán nản, hãy nghỉ ngơi lành mạnh thay vì quay lại lối mòn cũ.',
+            'Từng giờ sạch sẽ đang xây lại sự tự tin và sức mạnh ý chí vững chắc bên trong bạn.',
+            'Giữ vững tay lái! Bạn đã đi được một chặng đường đáng nể — đừng quay đầu lại.'
+        ];
 
         // 3. TRẠNG THÁI ỨNG DỤNG
         const now0 = new Date();
@@ -799,7 +1039,7 @@
         let activeTab = 'habits', confirmCb = null;
 
         // Dữ liệu đồng bộ
-        let habits = [], ankiLogs = {}, focusLogs = {}, savedQuotes = [], focusTodos = [], expenses = [];
+        let habits = [], ankiLogs = {}, focusLogs = {}, savedQuotes = [], focusTodos = [], expenses = [], relapses = [];
         let ankiGoal = 100, ankiKey = '', expenseBudget = 5000000;
 
         // Trạng thái UI từng tab
@@ -811,6 +1051,7 @@
         let fRemSec = 1500, fElapsed = 0, fRunning = false, fEndTs = null, fTick = null, fFull = false;
         let fTodoCollapsed = false, fActiveTodoId = null, fQOff = 0, fQLastDate = '', fPinnedQ = null;
         let eY = now0.getFullYear(), eM = now0.getMonth(), eFormType = 'expense', eCatFilter = 'all';
+        let nrActiveId = null, nrSelEmoji = NR_EMOJIS[0], nrMsgIdx = 0, nrBreatheInt = null;
 
         // 4. TIỆN ÍCH CHUNG (NGÀY, TIỀN TỆ, BẢO MẬT, TOAST)
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
@@ -877,10 +1118,23 @@
         const normHabit = (h) => ({ id: h.id || 'h_' + Date.now(), name: h.name || 'Thói quen', note: h.note || '', category: h.category || 'Cá nhân', emoji: h.emoji || '✨', color: H_COLORS[h.color] ? h.color : 'indigo', completedDates: Array.isArray(h.completedDates) ? h.completedDates : [], createdAt: Number(h.createdAt) || Date.now() });
         const normAnki = (l, fb = '') => ({ date: /^\d{4}-\d{2}-\d{2}$/.test(l?.date) ? l.date : fb, cards: Math.max(0, Math.round(Number(l?.cards) || 0)), minutes: Math.max(0, Math.round((Number(l?.minutes) || 0) * 10) / 10), deck: String(l?.deck || '').trim(), note: String(l?.note || '').trim(), source: l?.source === 'ai' ? 'ai' : 'manual' });
         const normExp = (x, fbId = '') => ({ id: x?.id || fbId || ('tx_' + Date.now()), type: x?.type === 'income' ? 'income' : 'expense', amount: Math.max(0, Math.round(Number(x?.amount) || 0)), category: String(x?.category || 'Khác'), date: /^\d{4}-\d{2}-\d{2}$/.test(x?.date) ? x.date : todayKey(), note: String(x?.note || '').trim(), createdAt: Number(x?.createdAt) || Date.now() });
+        const normRelapse = (r, fbId = '') => ({ id: r?.id || fbId || ('nr_' + Date.now()), name: String(r?.name || 'No Relapse').trim(), emoji: r?.emoji || '🛡️', reason: String(r?.reason || '').trim(), startTs: Number(r?.startTs) > 0 ? Number(r.startTs) : Date.now(), bestSec: Math.max(0, Math.floor(Number(r?.bestSec) || 0)), history: Array.isArray(r?.history) ? r.history : [], createdAt: Number(r?.createdAt) || Date.now() });
+        const fmtDurVN = (sec) => {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+            if (d > 0) return `${d} ngày ${h} giờ`;
+            if (h > 0) return `${h} giờ ${m} phút`;
+            if (m > 0) return `${m} phút ${s % 60} giây`;
+            return `${s} giây`;
+        };
+        const toDateTimeLocal = (ts) => {
+            const d = new Date(ts);
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        };
 
         // 5. ĐỒNG BỘ FIREBASE + DỰ PHÒNG LOCALSTORAGE
         const saveLocalBackup = () => {
-            try { localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ habits, ankiLogs, focusLogs, savedQuotes, focusTodos, expenses, ankiGoal, ankiKey, expenseBudget })); } catch {}
+            try { localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ habits, ankiLogs, focusLogs, savedQuotes, focusTodos, expenses, relapses, ankiGoal, ankiKey, expenseBudget })); } catch {}
         };
         const loadLocalBackup = () => {
             try {
@@ -891,6 +1145,7 @@
                 savedQuotes = Array.isArray(d.savedQuotes) ? d.savedQuotes : [];
                 focusTodos = Array.isArray(d.focusTodos) ? d.focusTodos : [];
                 expenses = (d.expenses || []).map(x => normExp(x));
+                relapses = (d.relapses || []).map(r => normRelapse(r));
                 if (d.ankiGoal > 0) ankiGoal = d.ankiGoal;
                 if (d.ankiKey) ankiKey = d.ankiKey;
                 if (d.expenseBudget > 0) expenseBudget = d.expenseBudget;
@@ -999,6 +1254,7 @@
                             if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) };
                         });
                         expenses = Object.entries(d.expensesMap || {}).map(([k, v]) => normExp(v, k)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                        relapses = Object.entries(d.noRelapseMap || {}).map(([k, v]) => normRelapse(v, k)).sort((a, b) => a.createdAt - b.createdAt);
                         savedQuotes = Array.isArray(d.savedQuotes) ? d.savedQuotes : [];
                         focusTodos = Array.isArray(d.focusTodos) ? d.focusTodos : [];
                         if (d.ankiGoal > 0) ankiGoal = d.ankiGoal;
@@ -1014,6 +1270,7 @@
                 subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); renderAnki(); updateBadges(); });
                 subCol('focus_logs', (s) => { focusLogs = {}; s.docs.forEach(d => { const v = d.data(); const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id; if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) }; }); renderFocusStats(); updateBadges(); });
                 subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); renderExpenses(); updateBadges(); });
+                subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderRelapse(); updateBadges(); });
             }
         }
 
@@ -1052,25 +1309,28 @@
         // 6. CHUYỂN TAB & BADGES
         function switchTab(tab) {
             activeTab = tab;
-            ['habits', 'anki', 'focus', 'expense'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
+            ['habits', 'anki', 'focus', 'expense', 'relapse'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
             const actStyle = {
                 habits:  'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
                 anki:    'bg-sky-600 text-white shadow-md shadow-sky-500/25',
                 focus:   'bg-violet-600 text-white shadow-md shadow-violet-500/25',
-                expense: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25'
+                expense: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
+                relapse: 'bg-amber-600 text-white shadow-md shadow-amber-500/25'
             };
             document.querySelectorAll('.nav-tab').forEach(b => {
                 const t = b.dataset.tab, on = t === tab;
-                b.className = `nav-tab flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-3 rounded-xl text-sm sm:text-base font-extrabold transition-all ${on ? actStyle[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                const spanCls = t === 'relapse' ? 'col-span-2 sm:col-span-1' : '';
+                b.className = `nav-tab ${spanCls} flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all ${on ? actStyle[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
                 const badge = b.querySelector('.nav-badge');
-                if (badge) badge.className = `nav-badge hidden md:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold ${on ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+                if (badge) badge.className = `nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold ${on ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
             });
             const addBtn = $('header-add-btn');
             const btnMap = {
-                habits:  ['+ Thói quen', 'bg-indigo-600 hover:bg-indigo-700'],
-                anki:    ['+ Nhập thẻ',  'bg-sky-600 hover:bg-sky-700'],
-                focus:   ['⛶ Fullscreen', 'bg-violet-600 hover:bg-violet-700'],
-                expense: ['+ Ghi chi tiêu', 'bg-emerald-600 hover:bg-emerald-700']
+                habits:  ['+ Thói quen',   'bg-indigo-600 hover:bg-indigo-700'],
+                anki:    ['+ Nhập thẻ',    'bg-sky-600 hover:bg-sky-700'],
+                focus:   ['⛶ Fullscreen',  'bg-violet-600 hover:bg-violet-700'],
+                expense: ['+ Ghi chi tiêu','bg-emerald-600 hover:bg-emerald-700'],
+                relapse: ['+ No Relapse',  'bg-amber-600 hover:bg-amber-700']
             };
             addBtn.textContent = btnMap[tab][0];
             addBtn.className = `px-3 sm:px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 ${btnMap[tab][1]}`;
@@ -1085,6 +1345,14 @@
             const curMonthPrefix = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}`;
             const monthExp = expenses.filter(x => x.type === 'expense' && x.date.startsWith(curMonthPrefix)).reduce((s, x) => s + x.amount, 0);
             $('badge-expense').textContent = fmtShortVnd(monthExp);
+            const activeNr = relapses.find(r => r.id === nrActiveId) || relapses[0];
+            if (activeNr) {
+                const sec = Math.max(0, Math.floor((Date.now() - activeNr.startTs) / 1000));
+                const days = Math.floor(sec / 86400), hrs = Math.floor(sec / 3600);
+                $('badge-relapse').textContent = days > 0 ? `${days}n` : `${hrs}g`;
+            } else {
+                $('badge-relapse').textContent = '0n';
+            }
         }
 
         // 7. VẼ BIỂU ĐỒ SVG DÙNG CHUNG (CỘT & HEATMAP GỌN NHẸ)
@@ -1755,6 +2023,129 @@
             }));
         }
 
+        // 11B. TAB 5: NO RELAPSE (ĐỒNG HỒ COUNT-UP, CỘT MỐC & LỜI ĐỘNG VIÊN)
+        const getActiveRelapse = () => {
+            if (!relapses.length) { nrActiveId = null; return null; }
+            const found = relapses.find(r => r.id === nrActiveId) || relapses[0];
+            nrActiveId = found.id;
+            return found;
+        };
+
+        function updateRelapseTick() {
+            const cur = getActiveRelapse();
+            if (!cur) return;
+            const sec = Math.max(0, Math.floor((Date.now() - cur.startTs) / 1000));
+            const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+            $('nr-d').textContent = pad2(d);
+            $('nr-h').textContent = pad2(h);
+            $('nr-m').textContent = pad2(m);
+            $('nr-s').textContent = pad2(s);
+
+            // Tính cột mốc kế tiếp & danh hiệu hiện tại
+            let unlocked = 0, lastMs = null, nextMs = null;
+            for (const ms of NR_MILESTONES) {
+                if (sec >= ms.sec) { unlocked++; lastMs = ms; }
+                else if (!nextMs) { nextMs = ms; }
+            }
+            $('nr-rank-badge').textContent = lastMs ? `${lastMs.icon} ${lastMs.desc}` : '🌱 Khởi đầu mới';
+            if (nextMs) {
+                const prevSec = lastMs ? lastMs.sec : 0;
+                const pct = Math.max(0, Math.min(100, Math.round(((sec - prevSec) / Math.max(1, nextMs.sec - prevSec)) * 100)));
+                $('nr-ms-next').textContent = `Mốc tiếp theo: ${nextMs.icon} ${nextMs.title} (${nextMs.desc}) • còn ${fmtDurVN(nextMs.sec - sec)}`;
+                $('nr-ms-pct').textContent = `${pct}%`;
+                $('nr-ms-bar').style.width = `${pct}%`;
+            } else {
+                $('nr-ms-next').textContent = '🌟 Đã chinh phục toàn bộ các cột mốc!';
+                $('nr-ms-pct').textContent = '100%';
+                $('nr-ms-bar').style.width = '100%';
+            }
+
+            const best = Math.max(cur.bestSec || 0, sec);
+            $('nr-kpi-cur').textContent = fmtDurVN(sec);
+            $('nr-kpi-best').textContent = fmtDurVN(best);
+            $('nr-kpi-ms').textContent = `${unlocked}/${NR_MILESTONES.length}`;
+            $('badge-relapse').textContent = d > 0 ? `${d}n` : `${Math.floor(sec / 3600)}g`;
+        }
+
+        function renderRelapse() {
+            const cur = getActiveRelapse();
+            $('nr-tabs').innerHTML = relapses.length
+                ? relapses.map(r => {
+                    const on = cur && r.id === cur.id;
+                    return `<button type="button" data-nrid="${esc(r.id)}" class="nr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${on ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">${esc(r.emoji)} ${esc(r.name)}</button>`;
+                }).join('')
+                : '<span class="text-xs font-bold text-slate-400">🛡️ Hành trình làm chủ bản thân</span>';
+
+            $('nr-tabs').querySelectorAll('.nr-tab-btn').forEach(b => b.addEventListener('click', () => {
+                nrActiveId = b.dataset.nrid;
+                renderRelapse();
+            }));
+
+            $('nr-empty').classList.toggle('hidden', !!cur);
+            $('nr-dashboard').classList.toggle('hidden', !cur);
+            if (!cur) return;
+
+            $('nr-hero-emoji').textContent = cur.emoji;
+            $('nr-hero-name').textContent = cur.name;
+            const reasonTxt = cur.reason || 'Làm chủ bản thân, sống tỉnh táo và tốt hơn hôm qua.';
+            $('nr-hero-reason').textContent = `“${reasonTxt}”`;
+            $('nr-sos-reason').textContent = reasonTxt;
+
+            const startD = new Date(cur.startTs);
+            $('nr-start-label').textContent = `Bắt đầu từ: ${pad2(startD.getHours())}:${pad2(startD.getMinutes())} • ${fmtVnDate(fmtKey(startD))}`;
+            $('nr-encourage-text').textContent = NR_MSGS[nrMsgIdx % NR_MSGS.length];
+            $('nr-kpi-tries').textContent = `${cur.history.length} lần`;
+
+            const sec = Math.max(0, Math.floor((Date.now() - cur.startTs) / 1000));
+            $('nr-milestones-grid').innerHTML = NR_MILESTONES.map(ms => {
+                const done = sec >= ms.sec;
+                return `<div class="p-3 rounded-xl border text-center transition-all ${done ? 'border-amber-400/80 bg-amber-50/70 dark:bg-amber-950/40 shadow-sm' : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 opacity-55'}">
+                    <div class="text-2xl mb-1">${ms.icon}</div>
+                    <div class="text-xs font-extrabold ${done ? 'text-amber-700 dark:text-amber-300' : ''}">${ms.title}</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${done ? '✓ Đã đạt' : ms.desc}</div>
+                </div>`;
+            }).join('');
+
+            const hist = [...cur.history].sort((a, b) => (b.endTs || 0) - (a.endTs || 0));
+            $('nr-hist-cnt').textContent = `${hist.length} lần`;
+            $('nr-history-empty').classList.toggle('hidden', hist.length > 0);
+            $('nr-history-list').innerHTML = hist.map(h => {
+                const endD = new Date(h.endTs || Date.now());
+                return `<div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-1">
+                    <div class="flex justify-between items-center text-xs font-bold">
+                        <span class="text-amber-600 dark:text-amber-400">Giữ được: ${fmtDurVN(h.durationSec)}</span>
+                        <span class="text-[10px] text-slate-400">${fmtVnDate(fmtKey(endD))}</span>
+                    </div>
+                    ${h.note ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">📝 ${esc(h.note)}</p>` : ''}
+                </div>`;
+            }).join('');
+
+            updateRelapseTick();
+        }
+
+        function openRelapseModal(r = null) {
+            $('mr-title').textContent = r ? '✏️ Sửa mục tiêu No Relapse' : '🛡️ Thêm mục tiêu No Relapse';
+            $('mr-id').value = r ? r.id : '';
+            $('mr-name').value = r ? r.name : '';
+            $('mr-start').value = toDateTimeLocal(r ? r.startTs : Date.now());
+            $('mr-reason').value = r ? r.reason : '';
+            nrSelEmoji = r ? r.emoji : NR_EMOJIS[0];
+            const drawNrEmojis = () => {
+                $('mr-emoji-box').innerHTML = NR_EMOJIS.map(e => `<button type="button" data-e="${e}" class="mre h-9 rounded-xl text-lg ${e === nrSelEmoji ? 'bg-amber-100 dark:bg-amber-900 ring-2 ring-amber-500' : 'bg-slate-100 dark:bg-slate-800'}">${e}</button>`).join('');
+                $('mr-emoji-box').querySelectorAll('.mre').forEach(b => b.addEventListener('click', () => { nrSelEmoji = b.dataset.e; drawNrEmojis(); }));
+            };
+            drawNrEmojis();
+            toggleModal('m-relapse', true);
+        }
+
+        function stopBreathingGuide() {
+            clearInterval(nrBreatheInt);
+            nrBreatheInt = null;
+            if ($('nr-breathe-btn')) $('nr-breathe-btn').textContent = 'Bắt đầu hít thở';
+            if ($('nr-breathe-cue')) $('nr-breathe-cue').textContent = 'Hít sâu (4s)';
+            if ($('nr-breathe-sec')) $('nr-breathe-sec').textContent = '4';
+        }
+
         // 12. SÁNG / TỐI & RENDER TỔNG
         function applyTheme(dark, sync = true) {
             document.documentElement.classList.toggle('dark', dark);
@@ -1771,6 +2162,7 @@
             renderQuotes();
             updateFocusClockUI();
             renderExpenses();
+            renderRelapse();
         }
 
         // 13. GẮN TOÀN BỘ SỰ KIỆN
@@ -1781,6 +2173,7 @@
                 if (activeTab === 'habits') openHabitModal();
                 else if (activeTab === 'anki') openAnkiModal();
                 else if (activeTab === 'focus') toggleFullscreen();
+                else if (activeTab === 'relapse') openRelapseModal();
                 else { resetExpenseForm(); $('e-amount').focus(); }
             });
 
@@ -1830,10 +2223,10 @@
                     if ((await getDoc(accRef(key))).exists()) throw new Error('Tên đăng nhập đã tồn tại.');
                     const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
                     const imp = $('ma-r-imp').checked;
-                    const hMap = {}, aMap = {}, fMap = {}, eMap = {};
+                    const hMap = {}, aMap = {}, fMap = {}, eMap = {}, nrMap = {};
                     (imp && habits.length ? habits : demoHabits()).forEach(h => hMap[h.id] = h);
-                    if (imp) { Object.assign(aMap, ankiLogs); Object.assign(fMap, focusLogs); expenses.forEach(x => eMap[x.id] = x); }
-                    await setDoc(accRef(key), { identifier: id, displayName: name || id.split('@')[0], salt, passwordHash: await sha256(salt + ':' + pw), theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light', habitsMap: hMap, ankiLogsMap: aMap, focusLogsMap: fMap, expensesMap: eMap, savedQuotes: imp ? savedQuotes : [], focusTodos: imp ? focusTodos : [], ankiGoal, expenseBudget, createdAt: Date.now(), updatedAt: Date.now() });
+                    if (imp) { Object.assign(aMap, ankiLogs); Object.assign(fMap, focusLogs); expenses.forEach(x => eMap[x.id] = x); relapses.forEach(r => nrMap[r.id] = r); }
+                    await setDoc(accRef(key), { identifier: id, displayName: name || id.split('@')[0], salt, passwordHash: await sha256(salt + ':' + pw), theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light', habitsMap: hMap, ankiLogsMap: aMap, focusLogsMap: fMap, expensesMap: eMap, noRelapseMap: nrMap, savedQuotes: imp ? savedQuotes : [], focusTodos: imp ? focusTodos : [], ankiGoal, expenseBudget, createdAt: Date.now(), updatedAt: Date.now() });
                     await setDoc(prefsRef(), { activeAccountKey: key }, { merge: true });
                     activeAcc = { accountKey: key, identifier: id, displayName: name || id.split('@')[0] };
                     toggleModal('m-account', false); updateAccUI(); subscribeData(); toast('Đã tạo tài khoản & đồng bộ!', 'success');
@@ -2023,6 +2416,81 @@
                 toggleModal('m-budget', false); renderExpenses(); saveField({ expenseBudget }); toast('Đã cập nhật ngân sách tháng!', 'success');
             });
 
+            // No Relapse events
+            $('nr-add-btn').addEventListener('click', () => openRelapseModal());
+            $('nr-empty-create').addEventListener('click', () => openRelapseModal());
+            document.querySelectorAll('.nr-quick-btn').forEach(b => b.addEventListener('click', () => {
+                const [emoji, name, reason] = b.dataset.nrQuick.split('|');
+                const item = normRelapse({ id: 'nr_' + Date.now(), emoji, name, reason, startTs: Date.now(), bestSec: 0, history: [], createdAt: Date.now() });
+                relapses.push(item); nrActiveId = item.id;
+                renderAll(); saveMapItem('noRelapseMap', 'no_relapse', item.id, item);
+                toast(`🛡️ Đã bắt đầu đếm tiến "${name}"! Cố lên nhé!`, 'success');
+            }));
+            $('nr-edit-btn').addEventListener('click', () => { const cur = getActiveRelapse(); if (cur) openRelapseModal(cur); });
+            $('nr-del-btn').addEventListener('click', () => {
+                const cur = getActiveRelapse(); if (!cur) return;
+                confirmAction('Xóa mục tiêu No Relapse?', `Xóa "${cur.name}" cùng toàn bộ lịch sử đếm của mục này?`, () => {
+                    relapses = relapses.filter(r => r.id !== cur.id); nrActiveId = null;
+                    renderAll(); deleteMapItem('noRelapseMap', 'no_relapse', cur.id); toast('Đã xóa mục tiêu.');
+                });
+            });
+            $('nr-next-msg-btn').addEventListener('click', () => { nrMsgIdx = (nrMsgIdx + 1) % NR_MSGS.length; $('nr-encourage-text').textContent = NR_MSGS[nrMsgIdx]; });
+            $('nr-sos-btn').addEventListener('click', () => {
+                const opening = $('nr-sos-panel').classList.toggle('hidden');
+                if (opening) stopBreathingGuide();
+            });
+            $('nr-sos-close').addEventListener('click', () => { $('nr-sos-panel').classList.add('hidden'); stopBreathingGuide(); });
+            $('nr-breathe-btn').addEventListener('click', () => {
+                if (nrBreatheInt) return stopBreathingGuide();
+                const steps = ['Hít sâu (4s)', 'Giữ hơi (4s)', 'Thở chậm (4s)', 'Thả lỏng (4s)'];
+                let stepIdx = 0, secLeft = 4;
+                $('nr-breathe-btn').textContent = 'Dừng lại';
+                $('nr-breathe-cue').textContent = steps[0]; $('nr-breathe-sec').textContent = '4';
+                nrBreatheInt = setInterval(() => {
+                    if (--secLeft <= 0) { stepIdx = (stepIdx + 1) % steps.length; secLeft = 4; }
+                    $('nr-breathe-cue').textContent = steps[stepIdx];
+                    $('nr-breathe-sec').textContent = String(secLeft);
+                }, 1000);
+            });
+            $('nr-reset-btn').addEventListener('click', () => { if (!getActiveRelapse()) return; $('mrr-note').value = ''; toggleModal('m-relapse-reset', true); });
+            $('mr-close').addEventListener('click', () => toggleModal('m-relapse', false));
+            $('mr-cancel').addEventListener('click', () => toggleModal('m-relapse', false));
+            $('mr-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = $('mr-id').value, name = $('mr-name').value.trim(); if (!name) return;
+                const parsedStart = new Date($('mr-start').value).getTime();
+                const startTs = Number.isFinite(parsedStart) ? Math.min(parsedStart, Date.now()) : Date.now();
+                const ex = relapses.find(r => r.id === id);
+                const item = normRelapse({
+                    id: id || ('nr_' + Date.now()),
+                    name,
+                    emoji: nrSelEmoji,
+                    reason: $('mr-reason').value.trim(),
+                    startTs,
+                    bestSec: ex ? ex.bestSec : 0,
+                    history: ex ? ex.history : [],
+                    createdAt: ex ? ex.createdAt : Date.now()
+                });
+                if (ex) Object.assign(ex, item); else relapses.push(item);
+                nrActiveId = item.id;
+                toggleModal('m-relapse', false); renderAll(); saveMapItem('noRelapseMap', 'no_relapse', item.id, item);
+                toast('🛡️ Đã lưu mục tiêu No Relapse!', 'success');
+            });
+            $('mrr-close').addEventListener('click', () => toggleModal('m-relapse-reset', false));
+            $('mrr-cancel').addEventListener('click', () => toggleModal('m-relapse-reset', false));
+            $('mrr-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const cur = getActiveRelapse(); if (!cur) return;
+                const nowTs = Date.now();
+                const durSec = Math.max(0, Math.floor((nowTs - cur.startTs) / 1000));
+                cur.bestSec = Math.max(cur.bestSec || 0, durSec);
+                cur.history.unshift({ startTs: cur.startTs, endTs: nowTs, durationSec: durSec, note: $('mrr-note').value.trim() });
+                cur.startTs = nowTs;
+                nrMsgIdx = (nrMsgIdx + 1) % NR_MSGS.length;
+                toggleModal('m-relapse-reset', false); renderAll(); saveMapItem('noRelapseMap', 'no_relapse', cur.id, cur);
+                toast('Đã lưu bài học & bắt đầu chuỗi mới. Bạn làm được! 💪', 'info');
+            });
+
             // Confirm & Footer
             $('mc-cancel').addEventListener('click', () => toggleModal('m-confirm', false));
             $('mc-ok').addEventListener('click', () => { const fn = confirmCb; toggleModal('m-confirm', false); if (fn) fn(); });
@@ -2034,9 +2502,12 @@
             }));
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { ['m-habit','m-account','m-anki','m-anki-set','m-budget','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
+                if (e.key === 'Escape') { ['m-habit','m-account','m-anki','m-anki-set','m-budget','m-relapse','m-relapse-reset','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
             });
-            setInterval(() => { if (fMode === 'clock' || todayKey() !== fQLastDate) { updateFocusClockUI(); renderQuotes(); } }, 1000);
+            setInterval(() => {
+                if (fMode === 'clock' || todayKey() !== fQLastDate) { updateFocusClockUI(); renderQuotes(); }
+                if (relapses.length) updateRelapseTick();
+            }, 1000);
         }
 
         // 14. KHỞI CHẠY
