@@ -190,8 +190,9 @@
                         <h2 class="text-base font-bold">⭐ AnkiTrack AI — Quét ảnh màn hình Anki</h2>
                         <p class="text-xs text-slate-500">Chạm chọn ảnh, kéo thả hoặc dán <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px]">Ctrl+V</kbd></p>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <button id="a-goal-btn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">🎯 100 thẻ/ngày</button>
+                        <button id="a-sync-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all active:scale-95">🔄 Sync Anki</button>
                         <button id="a-manual-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">+ Nhập tay</button>
                     </div>
                 </div>
@@ -1826,7 +1827,7 @@
 
             if (fMode === 'clock') {
                 const n = new Date();
-                $('f-display').textContent = `${pad2(n.getHours())}:${pad2(n.getMinutes())}:${pad2(n.getSeconds())}`;
+                $('f-display').textContent = `${pad2(n.getHours())}:${pad2(n.getMinutes())}`;
                 $('f-clock-sub').textContent = $('header-date').textContent;
             } else {
                 const txt = fmtMMSS(fRemSec);
@@ -2280,6 +2281,45 @@
             $('a-goal-btn').addEventListener('click', openAnkiSet);
             $('a-err-key-btn').addEventListener('click', openAnkiSet);
             $('a-manual-btn').addEventListener('click', () => openAnkiModal());
+
+            async function syncFromAnkiConnect() {
+                const btn = $('a-sync-btn');
+                btn.disabled = true;
+                btn.textContent = '⏳ Đang kéo...';
+                try {
+                    const res = await fetch('http://127.0.0.1:8765', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'getNumCardsReviewedToday', version: 6 })
+                    });
+                    if (!res.ok) throw new Error('Không kết nối được AnkiConnect.');
+                    const data = await res.json();
+                    if (data.error) throw new Error(data.error);
+
+                    const cards = Math.max(0, Number(data.result) || 0);
+                    const dt = todayKey();
+                    const prev = ankiLogs[dt];
+                    const log = normAnki({
+                        date: dt,
+                        cards,
+                        minutes: prev?.minutes || 0,
+                        deck: prev?.deck || 'Anki Desktop',
+                        note: 'Đồng bộ từ AnkiConnect',
+                        source: 'ai'
+                    }, dt);
+                    ankiLogs[dt] = log;
+                    renderAll();
+                    await saveMapItem('ankiLogsMap', 'anki_logs', dt, log);
+                    toast(`✅ Đã đồng bộ ${cards} thẻ từ Anki!`, 'success');
+                } catch (err) {
+                    toast('Hãy mở Anki Desktop (đã cài AnkiConnect & thêm link web vào CORS).', 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = '🔄 Sync Anki';
+                }
+            }
+            $('a-sync-btn').addEventListener('click', syncFromAnkiConnect);
+
             $('a-err-manual-btn').addEventListener('click', () => openAnkiModal());
             $('mak-close').addEventListener('click', () => toggleModal('m-anki', false));
             $('mak-cancel').addEventListener('click', () => toggleModal('m-anki', false));
