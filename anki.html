@@ -102,6 +102,15 @@
         .iso-tree-node:hover {
             filter: drop-shadow(0 0 8px rgba(167, 243, 208, 0.65)) brightness(1.08);
         }
+
+        /* Hiệu ứng lịch để bàn lò xo (Desk Flip Calendar) */
+        .desk-cal-paper {
+            box-shadow: 0 14px 30px -12px rgba(234, 88, 12, 0.28), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+        }
+        .desk-cal-ring {
+            background: linear-gradient(90deg, #94a3b8 0%, #f8fafc 45%, #cbd5e1 65%, #64748b 100%);
+            box-shadow: 0 2px 3px rgba(15, 23, 42, 0.35);
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300">
@@ -207,23 +216,23 @@
                     <div id="kpi-rep-due" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">0</div>
                     <p id="kpi-rep-sub" class="text-[11px] text-slate-400 mt-1 truncate">Spaced Repetition</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- THANH CHUYỂN 4 KHÔNG GIAN BÊN TRONG ANKI -->
+        <!-- THANH CHUYỂN 5 KHÔNG GIAN BÊN TRONG ANKI -->
         <nav aria-label="Chuyển đổi mục Anki" class="w-full">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                <button type="button" data-subtab="forest" class="subtab-btn flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
-                    <span>🌲</span><span>Khu rừng Forest</span>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <button type="button" data-subtab="forest" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>🌲</span><span>Khu rừng</span>
                 </button>
-                <button type="button" data-subtab="repetition" class="subtab-btn flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
-                    <span>🧠</span><span>Lịch Repetition</span>
+                <button type="button" data-subtab="calendar" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>📅</span><span>Lịch Deck</span>
+                </button>
+                <button type="button" data-subtab="repetition" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>🧠</span><span>Repetition</span>
                     <span id="subtab-rep-badge" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-black bg-rose-500 text-white">0</span>
                 </button>
-                <button type="button" data-subtab="charts" class="subtab-btn flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
-                    <span>📊</span><span>Biểu đồ & Heatmap</span>
+                <button type="button" data-subtab="charts" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>📊</span><span>Biểu đồ</span>
                 </button>
-                <button type="button" data-subtab="aiscan" class="subtab-btn flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                <button type="button" data-subtab="aiscan" class="subtab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>📸</span><span>Quét ảnh AI</span>
                 </button>
             </div>
@@ -293,9 +302,14 @@
                                     <span class="text-sm font-extrabold">📚 Các Deck đã học hôm nay</span>
                                     <span id="today-decks-count" class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">0 deck</span>
                                 </div>
-                                <button id="btn-sync-decks" type="button" class="px-3 py-1 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/50 border border-emerald-300/40 text-[11px] font-bold transition-all active:scale-95">
-                                    🔄 Kéo từ AnkiConnect
-                                </button>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="btn-goto-deck-cal" type="button" class="px-2.5 py-1 rounded-xl bg-orange-500/35 hover:bg-orange-500/55 border border-orange-300/40 text-[11px] font-bold transition-all active:scale-95">
+                                        📅 Xem Lịch
+                                    </button>
+                                    <button id="btn-sync-decks" type="button" class="px-3 py-1 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/50 border border-emerald-300/40 text-[11px] font-bold transition-all active:scale-95">
+                                        🔄 Kéo từ AnkiConnect
+                                    </button>
+                                </div>
                             </div>
                             <div id="today-decks-list" class="flex flex-wrap gap-2"></div>
                             <p id="today-decks-empty" class="text-[11px] text-white/65 leading-relaxed">
@@ -370,7 +384,132 @@
             </div>
         </section>
 
-        <!-- ==================== SUBTAB 2: BẢNG SPACED REPETITION & THÔNG BÁO ==================== -->
+        <!-- ==================== SUBTAB 2: LỊCH ĐỂ BÀN XEM DECK ĐÃ HỌC THEO NGÀY ==================== -->
+        <section id="panel-calendar" class="hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- Cột trái: Cuốn lịch để bàn lò xo (Desk Flip Calendar) -->
+                <div class="lg:col-span-7 pt-3">
+                    <div class="relative">
+                        <!-- Dãy khoen lò xo kim loại phía trên gáy lịch -->
+                        <div id="cal-spiral-rings" class="absolute -top-3 left-5 right-5 z-20 flex items-center justify-between pointer-events-none"></div>
+
+                        <!-- Thân tờ lịch -->
+                        <div class="desk-cal-paper relative z-10 rounded-t-2xl rounded-b-xl overflow-hidden bg-white dark:bg-slate-900 border-x border-t border-slate-200 dark:border-slate-800">
+                            <!-- Dải lỗ đục gáy lò xo -->
+                            <div class="h-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200/70 dark:border-slate-700/70"></div>
+
+                            <!-- Thanh cam lớn hiển thị Tháng & Năm + Nút lật trang -->
+                            <div class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 text-white px-4 py-3.5 flex items-center justify-between gap-2">
+                                <button id="cal-prev-btn" type="button" aria-label="Tháng trước"
+                                    class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition-all active:scale-95">◀</button>
+                                <button id="cal-month-title" type="button" title="Bấm để quay về hôm nay"
+                                    class="text-base sm:text-lg font-black tracking-wide uppercase hover:opacity-90 transition-opacity">THÁNG 12 / 2026</button>
+                                <div class="flex items-center gap-1.5">
+                                    <button id="cal-today-btn" type="button"
+                                        class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-extrabold transition-all">Hôm nay</button>
+                                    <button id="cal-next-btn" type="button" aria-label="Tháng sau"
+                                        class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition-all active:scale-95">▶</button>
+                                </div>
+                            </div>
+
+                            <!-- Thanh thứ trong tuần (T2 -> CN màu cam vàng giống lịch bàn) -->
+                            <div class="grid grid-cols-7 bg-amber-400 dark:bg-amber-600/90 text-white text-[11px] sm:text-xs font-extrabold tracking-wider text-center">
+                                <div class="py-2">T2</div>
+                                <div class="py-2">T3</div>
+                                <div class="py-2">T4</div>
+                                <div class="py-2">T5</div>
+                                <div class="py-2">T6</div>
+                                <div class="py-2">T7</div>
+                                <div class="py-2 bg-orange-600/40">CN</div>
+                            </div>
+
+                            <!-- Lưới các ngày trong tháng -->
+                            <div id="cal-grid" class="grid grid-cols-7 bg-slate-200/75 dark:bg-slate-800 gap-px border-b border-slate-200 dark:border-slate-800"></div>
+
+                            <!-- Chân tờ lịch: Thống kê tháng & chú thích chấm Deck -->
+                            <div class="px-4 py-2.5 bg-slate-50/90 dark:bg-slate-900/90 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                                <span id="cal-month-summary" class="font-bold text-slate-700 dark:text-slate-300">0 ngày có học • 0 thẻ</span>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Đạt mục tiêu</span>
+                                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500"></span>Có ôn Deck</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chân đế bìa cam gấp của lịch để bàn -->
+                        <div class="mx-2 h-3.5 rounded-b-2xl bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 shadow-lg shadow-orange-500/25"></div>
+                        <div class="mx-6 h-1.5 rounded-b-xl bg-slate-900/10 dark:bg-black/40 blur-[2px]"></div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Chi tiết các Deck đã học của ngày đang bấm chọn -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                    <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">📖 Nhật ký Deck</span>
+                                <span id="cal-sel-today-tag" class="hidden px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 text-[10px] font-extrabold">Hôm nay</span>
+                            </div>
+                            <h2 id="cal-sel-date-lbl" class="text-base sm:text-lg font-extrabold mt-0.5 truncate">—</h2>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button id="cal-sync-today-btn" type="button" title="Đồng bộ Anki hôm nay"
+                                class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all active:scale-95">🔄 Sync</button>
+                            <button id="cal-edit-day-btn" type="button" title="Chỉnh sửa tổng số thẻ ngày này"
+                                class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold">✏️ Sửa</button>
+                        </div>
+                    </div>
+
+                    <!-- 3 chỉ số nhỏ của ngày đang chọn -->
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2.5 rounded-xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200/60 dark:border-orange-900/50">
+                            <div id="cal-sel-cards" class="text-lg font-black text-orange-600 dark:text-orange-400">0</div>
+                            <div class="text-[10px] font-bold text-slate-500">Tổng thẻ</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-900/50">
+                            <div id="cal-sel-decks-cnt" class="text-lg font-black text-sky-600 dark:text-sky-400">0</div>
+                            <div class="text-[10px] font-bold text-slate-500">Số Deck</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/50">
+                            <div id="cal-sel-mins" class="text-lg font-black text-emerald-600 dark:text-emerald-400">0p</div>
+                            <div class="text-[10px] font-bold text-slate-500">Thời gian</div>
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú ngày (nếu có) -->
+                    <p id="cal-sel-note" class="hidden text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800"></p>
+
+                    <!-- Danh sách chi tiết các Deck đã học trong ngày -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
+                            <span>📚 Danh sách Deck đã học</span>
+                            <span class="text-[11px] font-normal text-slate-400">Bấm + Rep để hẹn ôn lại</span>
+                        </div>
+                        <div id="cal-sel-decks-list" class="space-y-2 max-h-64 overflow-y-auto custom-scroll"></div>
+                        <div id="cal-sel-empty" class="hidden py-7 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-1.5">
+                            <div class="text-2xl">📭</div>
+                            <p class="text-xs font-bold text-slate-600 dark:text-slate-300">Ngày này chưa có dữ liệu Deck nào</p>
+                            <p class="text-[11px] text-slate-400">Chọn ngày khác trên lịch hoặc ghi nhanh Deck ở khung dưới.</p>
+                        </div>
+                    </div>
+
+                    <!-- Form thêm nhanh 1 Deck vào đúng ngày đang chọn -->
+                    <form id="cal-quick-deck-form" class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                        <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">+ Ghi thêm Deck cho ngày đang chọn</div>
+                        <div class="flex gap-2">
+                            <input id="cal-qd-name" type="text" required maxlength="70" placeholder="Tên Deck (vd: IELTS Vocab)"
+                                class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <input id="cal-qd-cards" type="number" min="1" max="10000" required placeholder="Thẻ"
+                                class="w-20 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-extrabold text-center focus:outline-none focus:ring-2 focus:ring-orange-500">
+                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-extrabold shadow-sm active:scale-95 shrink-0">Thêm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SUBTAB 3: BẢNG SPACED REPETITION & THÔNG BÁO ==================== -->
         <section id="panel-repetition" class="hidden space-y-5">
             <!-- Khung đầu: Bộ lọc + Thêm mới + Cài đặt thông báo nhanh -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
@@ -899,6 +1038,7 @@
         // Trạng thái giao diện
         let gScope = 'month', gViewMode = 'iso', gY = now0.getFullYear(), gM = now0.getMonth();
         let selectedTreeIdx = null;
+        let calY = now0.getFullYear(), calM = now0.getMonth(), calSelectedDate = `${now0.getFullYear()}-${String(now0.getMonth() + 1).padStart(2, '0')}-${String(now0.getDate()).padStart(2, '0')}`;
         let acMode = 'month', acY = now0.getFullYear(), acM = now0.getMonth();
         let repFilter = 'all', dueBannerDismissed = false;
         let aImgB64 = null, aImgMime = 'image/jpeg';
@@ -1589,6 +1729,183 @@
             }
         }
 
+        // 7B. RENDER LỊCH ĐỂ BÀN XEM DECK THEO NGÀY (DESK FLIP CALENDAR)
+        function renderDeckCalendar() {
+            const tk = todayKey();
+            // Dựng 15 khoen lò xo kim loại ở gáy lịch trên cùng
+            const ringsEl = $('cal-spiral-rings');
+            if (ringsEl && ringsEl.childElementCount === 0) {
+                let ringsHtml = '';
+                for (let i = 0; i < 15; i++) {
+                    ringsHtml += `<div class="flex flex-col items-center">
+                        <span class="desk-cal-ring w-2 sm:w-2.5 h-5 rounded-full block"></span>
+                        <span class="w-2.5 h-1.5 rounded-full bg-slate-400/70 dark:bg-slate-600 -mt-1"></span>
+                    </div>`;
+                }
+                ringsEl.innerHTML = ringsHtml;
+            }
+
+            $('cal-month-title').textContent = `THÁNG ${calM + 1} / ${calY}`;
+
+            const dim = new Date(calY, calM + 1, 0).getDate();
+            const startPad = (new Date(calY, calM, 1).getDay() + 6) % 7; // Thứ 2 = 0 ... Chủ Nhật = 6
+            const totalCells = Math.ceil((startPad + dim) / 7) * 7;
+
+            let monthCards = 0, monthDays = 0;
+            let cellsHtml = '';
+
+            for (let i = 0; i < totalCells; i++) {
+                const dayNum = i - startPad + 1;
+                const isSunday = i % 7 === 6;
+
+                if (dayNum < 1 || dayNum > dim) {
+                    cellsHtml += `<div class="bg-slate-50/70 dark:bg-slate-900/50 min-h-[64px] sm:min-h-[78px]"></div>`;
+                    continue;
+                }
+
+                const dateKey = `${calY}-${pad2(calM + 1)}-${pad2(dayNum)}`;
+                const log = ankiLogs[dateKey];
+                const cards = log?.cards || 0;
+                const deckEntries = Object.entries(log?.decks || {});
+                if (!deckEntries.length && log?.deck && cards > 0) deckEntries.push([log.deck, cards]);
+
+                if (cards > 0) {
+                    monthCards += cards;
+                    monthDays++;
+                }
+
+                const isToday = dateKey === tk;
+                const isSel = dateKey === calSelectedDate;
+                const isFuture = dateKey > tk;
+                const hitGoal = cards >= ankiGoal;
+
+                const cellBg = isSel
+                    ? 'bg-orange-50 dark:bg-orange-950/60 ring-2 ring-inset ring-orange-500 z-10'
+                    : isToday
+                        ? 'bg-amber-50/60 dark:bg-amber-950/25 hover:bg-orange-50/60 dark:hover:bg-slate-800'
+                        : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80';
+
+                const numColor = isSel
+                    ? 'text-orange-600 dark:text-orange-300'
+                    : isSunday
+                        ? 'text-orange-600 dark:text-orange-400'
+                        : isFuture
+                            ? 'text-slate-300 dark:text-slate-600'
+                            : 'text-slate-800 dark:text-slate-100';
+
+                const dotsCount = Math.min(4, deckEntries.length);
+                const dotsHtml = dotsCount > 0
+                    ? `<div class="flex items-center justify-center gap-0.5 mt-0.5">${Array(dotsCount).fill(`<span class="w-1.5 h-1.5 rounded-full ${hitGoal ? 'bg-emerald-500' : 'bg-orange-500'}"></span>`).join('')}</div>`
+                    : '';
+
+                cellsHtml += `<button type="button" data-caldate="${dateKey}"
+                    class="cal-day-cell relative p-1.5 sm:p-2 min-h-[64px] sm:min-h-[78px] flex flex-col items-center justify-between text-center transition-all ${cellBg}">
+                    <div class="w-full flex items-center justify-between">
+                        <span class="text-[9px] font-bold ${isToday ? 'px-1 rounded bg-orange-500 text-white' : 'text-transparent'}">${isToday ? 'Nay' : '.'}</span>
+                        <span class="text-sm sm:text-base font-extrabold leading-none ${numColor}">${dayNum}</span>
+                    </div>
+                    <div class="w-full flex flex-col items-center justify-end mt-1">
+                        ${cards > 0
+                            ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold leading-none ${hitGoal ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-orange-100 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300'}">${cards}</span>`
+                            : `<span class="text-[10px] text-slate-300 dark:text-slate-700">—</span>`}
+                        ${dotsHtml}
+                    </div>
+                </button>`;
+            }
+
+            $('cal-grid').innerHTML = cellsHtml;
+            $('cal-month-summary').textContent = `Tháng ${calM + 1}: ${monthDays} ngày có học • ${monthCards.toLocaleString('vi-VN')} thẻ`;
+
+            $('cal-grid').querySelectorAll('.cal-day-cell').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    calSelectedDate = btn.dataset.caldate;
+                    renderDeckCalendar();
+                });
+            });
+
+            // Render bảng chi tiết Deck của ngày đang chọn
+            const selLog = ankiLogs[calSelectedDate];
+            const selCards = selLog?.cards || 0;
+            const selMins = selLog?.minutes || 0;
+            const selDecks = Object.entries(selLog?.decks || {}).sort((a, b) => b[1] - a[1]);
+            if (!selDecks.length && selLog?.deck && selCards > 0) {
+                selDecks.push([selLog.deck, selCards]);
+            }
+
+            $('cal-sel-date-lbl').textContent = fmtVnDate(calSelectedDate);
+            $('cal-sel-today-tag').classList.toggle('hidden', calSelectedDate !== tk);
+            $('cal-sync-today-btn').classList.toggle('hidden', calSelectedDate !== tk);
+            $('cal-sel-cards').textContent = selCards.toLocaleString('vi-VN');
+            $('cal-sel-decks-cnt').textContent = selDecks.length;
+            $('cal-sel-mins').textContent = `${Math.round(selMins)}p`;
+
+            const noteEl = $('cal-sel-note');
+            if (selLog?.note) {
+                noteEl.textContent = `📝 ${selLog.note}`;
+                noteEl.classList.remove('hidden');
+            } else {
+                noteEl.classList.add('hidden');
+            }
+
+            const totalDeckCards = Math.max(1, selDecks.reduce((s, [, c]) => s + c, 0));
+            $('cal-sel-empty').classList.toggle('hidden', selDecks.length > 0);
+            $('cal-sel-decks-list').innerHTML = selDecks.map(([name, cnt]) => {
+                const pct = Math.min(100, Math.round((cnt / totalDeckCards) * 100));
+                return `<div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-7 h-7 rounded-lg bg-orange-100 dark:bg-orange-950/70 text-orange-600 dark:text-orange-300 flex items-center justify-center text-sm shrink-0">📘</span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-extrabold truncate" title="${esc(name)}">${esc(name)}</div>
+                                <div class="text-[10px] text-slate-400">${cnt.toLocaleString('vi-VN')} thẻ (${pct}%)</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" data-calrep="${esc(name)}" title="Thêm vào bảng Spaced Repetition"
+                                class="cal-rep-btn px-2 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 hover:text-white text-[10px] font-bold transition-colors">+ Rep</button>
+                            <button type="button" data-caldel="${esc(name)}" title="Xóa Deck này khỏi ngày"
+                                class="cal-del-deck px-1.5 py-1 rounded-lg text-slate-400 hover:text-rose-500 text-xs">✕</button>
+                        </div>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400" style="width:${pct}%"></div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            $('cal-sel-decks-list').querySelectorAll('.cal-rep-btn').forEach(b => {
+                b.addEventListener('click', () => addDeckToRepetition(b.dataset.calrep));
+            });
+            $('cal-sel-decks-list').querySelectorAll('.cal-del-deck').forEach(b => {
+                b.addEventListener('click', () => {
+                    const dk = b.dataset.caldel;
+                    const log = ankiLogs[calSelectedDate];
+                    if (!log) return;
+                    const newDecks = { ...(log.decks || {}) };
+                    const removedCards = newDecks[dk] || 0;
+                    delete newDecks[dk];
+                    const remainingNames = Object.keys(newDecks);
+                    const nextCards = Math.max(0, log.cards - removedCards);
+                    if (nextCards <= 0 && !remainingNames.length) {
+                        delete ankiLogs[calSelectedDate];
+                        renderAll();
+                        deleteAnkiLog(calSelectedDate);
+                    } else {
+                        const updated = normAnki({
+                            ...log,
+                            cards: remainingNames.length ? Math.max(nextCards, Object.values(newDecks).reduce((s, n) => s + n, 0)) : nextCards,
+                            deck: remainingNames[0] || (log.deck === dk ? '' : log.deck),
+                            decks: newDecks
+                        }, calSelectedDate);
+                        ankiLogs[calSelectedDate] = updated;
+                        renderAll();
+                        saveAnkiLog(calSelectedDate, updated);
+                    }
+                    toast(`Đã xóa "${dk}" khỏi ngày ${fmtVnDate(calSelectedDate)}.`);
+                });
+            });
+        }
+
         // 8. BẢNG SPACED REPETITION (1 - 3 - 7 - 14 - 30 - 90 NGÀY) & THÔNG BÁO
         function getRepStatus(item) {
             const tk = todayKey();
@@ -2107,16 +2424,18 @@
 
         function switchSubtab(tab) {
             activeSubtab = tab;
-            ['forest', 'repetition', 'charts', 'aiscan'].forEach(t => $(`panel-${t}`).classList.toggle('hidden', t !== tab));
+            ['forest', 'calendar', 'repetition', 'charts', 'aiscan'].forEach(t => $(`panel-${t}`).classList.toggle('hidden', t !== tab));
             const actStyle = {
                 forest:     'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
+                calendar:   'bg-orange-500 text-white shadow-md shadow-orange-500/25',
                 repetition: 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
                 charts:     'bg-sky-600 text-white shadow-md shadow-sky-500/25',
                 aiscan:     'bg-violet-600 text-white shadow-md shadow-violet-500/25'
             };
             document.querySelectorAll('.subtab-btn').forEach(b => {
                 const t = b.dataset.subtab, on = t === tab;
-                b.className = `subtab-btn flex items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${on ? actStyle[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                const spanCls = t === 'aiscan' ? 'col-span-2 sm:col-span-1' : '';
+                b.className = `subtab-btn ${spanCls} flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${on ? actStyle[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
             });
             renderAll();
         }
@@ -2148,6 +2467,7 @@
         function renderAll() {
             renderKPIs();
             renderForest();
+            renderDeckCalendar();
             renderRepetition();
             renderChartsAndLogs();
         }
@@ -2159,6 +2479,50 @@
             $('btn-theme').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
             $('btn-sync-top').addEventListener('click', syncFromAnkiConnect);
             $('btn-sync-decks').addEventListener('click', syncFromAnkiConnect);
+            $('btn-goto-deck-cal').addEventListener('click', () => {
+                const n = new Date();
+                calY = n.getFullYear(); calM = n.getMonth(); calSelectedDate = todayKey();
+                switchSubtab('calendar');
+            });
+
+            // Điều hướng Lịch Deck để bàn
+            $('cal-prev-btn').addEventListener('click', () => { if (--calM < 0) { calM = 11; calY--; } renderDeckCalendar(); });
+            $('cal-next-btn').addEventListener('click', () => { if (++calM > 11) { calM = 0; calY++; } renderDeckCalendar(); });
+            const jumpCalToday = () => { const n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); calSelectedDate = todayKey(); renderDeckCalendar(); };
+            $('cal-today-btn').addEventListener('click', jumpCalToday);
+            $('cal-month-title').addEventListener('click', jumpCalToday);
+            $('cal-sync-today-btn').addEventListener('click', syncFromAnkiConnect);
+            $('cal-edit-day-btn').addEventListener('click', () => {
+                const ex = ankiLogs[calSelectedDate];
+                openAnkiModal(ex || { date: calSelectedDate, cards: '', minutes: '', deck: '', note: '' });
+            });
+            $('cal-quick-deck-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = $('cal-qd-name').value.trim();
+                const cnt = Math.max(1, Math.round(Number($('cal-qd-cards').value) || 0));
+                if (!name || !cnt) return;
+                const ex = ankiLogs[calSelectedDate];
+                const decks = { ...(ex?.decks || {}) };
+                if (!Object.keys(decks).length && ex?.deck && ex?.cards > 0) decks[ex.deck] = ex.cards;
+                decks[name] = (decks[name] || 0) + cnt;
+                const sumDecks = Object.values(decks).reduce((s, n) => s + n, 0);
+                const log = normAnki({
+                    date: calSelectedDate,
+                    cards: Math.max(sumDecks, (ex?.cards || 0) + cnt),
+                    minutes: ex?.minutes || 0,
+                    deck: ex?.deck || name,
+                    decks,
+                    note: ex?.note || '',
+                    source: ex?.source || 'manual'
+                }, calSelectedDate);
+                ankiLogs[calSelectedDate] = log;
+                $('cal-qd-name').value = '';
+                $('cal-qd-cards').value = '';
+                renderAll();
+                saveAnkiLog(calSelectedDate, log);
+                toast(`📘 Đã thêm "${name}" (+${cnt} thẻ) vào ${fmtVnDate(calSelectedDate)}!`, 'success');
+            });
+
             $('btn-manual-top').addEventListener('click', () => openAnkiModal());
             $('btn-notify-top').addEventListener('click', () => switchSubtab('repetition'));
             $('btn-settings').addEventListener('click', openSettingsModal);
