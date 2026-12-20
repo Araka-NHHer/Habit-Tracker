@@ -72,10 +72,11 @@
                     <span>✅</span><span>Thói quen</span>
                     <span id="badge-habits" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0/0</span>
                 </button>
-                <button type="button" data-tab="anki" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
-                    <span>⭐</span><span>Anki AI</span>
-                    <span id="badge-anki" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0</span>
-                </button>
+                <a href="anki.html" title="Mở trang Anki riêng (anki.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-sky-950/60 hover:text-sky-600 dark:hover:text-sky-400 transition-all">
+                    <span>⭐</span><span>Anki</span>
+                    <span id="badge-anki" class="hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400">0</span>
+                    <span class="text-[10px] opacity-60">↗</span>
+                </a>
                 <button type="button" data-tab="focus" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
                     <span>🎧</span><span>Tập trung</span>
                     <span id="badge-focus" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
@@ -182,132 +183,9 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 2: ANKI AI ==================== -->
-        <section id="view-anki" class="hidden space-y-5">
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-base font-bold">⭐ AnkiTrack AI — Quét ảnh màn hình Anki</h2>
-                        <p class="text-xs text-slate-500">Chạm chọn ảnh, kéo thả hoặc dán <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px]">Ctrl+V</kbd></p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button id="a-goal-btn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">🎯 100 thẻ/ngày</button>
-                        <button id="a-sync-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all active:scale-95">🔄 Sync Anki</button>
-                        <button id="a-manual-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">+ Nhập tay</button>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-6">
-                        <input id="a-file" type="file" accept="image/*" class="hidden">
-                        <div id="a-dropzone" class="min-h-[200px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/40 hover:border-sky-500 cursor-pointer flex flex-col items-center justify-center p-5 text-center transition-all">
-                            <div class="text-3xl mb-2">📸</div>
-                            <p class="text-sm font-bold">Chọn / Chụp / Dán ảnh màn hình Anki</p>
-                            <p class="text-xs text-slate-500 mt-1">Hỗ trợ Anki Desktop, AnkiDroid, Stats & Heatmap</p>
-                        </div>
-                        <div id="a-preview-wrap" class="hidden rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-950 relative">
-                            <img id="a-preview-img" src="" alt="Ảnh Anki" class="w-full h-52 object-contain">
-                            <div id="a-loading" class="hidden absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center text-white text-center p-4">
-                                <div class="w-9 h-9 rounded-full border-4 border-sky-400/30 border-t-sky-400 animate-spin mb-2"></div>
-                                <p class="text-xs font-bold">AI đang đọc số thẻ Anki...</p>
-                            </div>
-                            <div class="p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between">
-                                <button id="a-change-img" type="button" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold">Đổi ảnh</button>
-                                <button id="a-rescan-btn" type="button" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">✨ Quét lại</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-6 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col justify-center">
-                        <div id="a-idle" class="text-center py-6 space-y-2">
-                            <div class="text-3xl">🤖</div>
-                            <p class="text-sm font-bold">Chờ ảnh Anki để phân tích</p>
-                            <p class="text-xs text-slate-500">AI tự đọc số thẻ, phút học & tên bộ thẻ rồi đồng bộ tài khoản.</p>
-                        </div>
-                        <div id="a-err" class="hidden text-center py-4 space-y-2">
-                            <div class="text-2xl">⚠️</div>
-                            <p id="a-err-msg" class="text-xs text-rose-600 dark:text-rose-400"></p>
-                            <div class="flex flex-wrap justify-center gap-2 pt-1">
-                                <button id="a-retry-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">Thử lại</button>
-                                <button id="a-err-key-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold">🔑 Cài API Key</button>
-                                <button id="a-err-manual-btn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">Nhập tay</button>
-                            </div>
-                        </div>
-                        <form id="a-ai-form" class="hidden space-y-3">
-                            <div class="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200/70 dark:border-sky-900 text-xs space-y-1">
-                                <div class="flex justify-between font-bold text-sky-700 dark:text-sky-300"><span>✨ AI đọc được</span><span id="a-ai-conf"></span></div>
-                                <p id="a-ai-sum" class="text-slate-700 dark:text-slate-300"></p>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <div><label class="block text-[11px] font-semibold mb-1">Số thẻ *</label><input id="a-ai-cards" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-extrabold"></div>
-                                <div><label class="block text-[11px] font-semibold mb-1">Ngày *</label><input id="a-ai-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold"></div>
-                                <div><label class="block text-[11px] font-semibold mb-1">Phút học</label><input id="a-ai-mins" type="number" min="0" step="0.1" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"></div>
-                                <div><label class="block text-[11px] font-semibold mb-1">Bộ thẻ</label><input id="a-ai-deck" type="text" maxlength="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"></div>
-                            </div>
-                            <div class="flex justify-between text-xs">
-                                <label class="inline-flex items-center gap-1.5"><input type="radio" name="a-save-mode" value="replace" checked> Đặt tổng ngày</label>
-                                <label class="inline-flex items-center gap-1.5"><input type="radio" name="a-save-mode" value="add"> Cộng dồn</label>
-                            </div>
-                            <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold">✓ Xác nhận & Lưu</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4 Thẻ thống kê Anki -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Hôm nay</span><span id="a-today-pct" class="text-sky-600">0%</span></div>
-                    <div class="text-2xl font-extrabold mb-2"><span id="a-today-cards">0</span> <span id="a-today-goal" class="text-xs font-normal text-slate-400">/ 100</span></div>
-                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div id="a-today-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500" style="width:0%"></div></div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm"><div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Chuỗi Anki</span><span>🔥</span></div><div class="text-2xl font-extrabold"><span id="a-streak">0</span> <span class="text-xs font-normal text-slate-400">ngày</span></div><p id="a-best-streak" class="text-xs text-slate-400 mt-1">Kỷ lục: 0 ngày</p></div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm"><div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>TB 7 ngày</span><span>📈</span></div><div class="text-2xl font-extrabold"><span id="a-avg7">0</span> <span class="text-xs font-normal text-slate-400">thẻ</span></div><p id="a-sum7" class="text-xs text-slate-400 mt-1">Tổng 7 ngày: 0</p></div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm"><div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Tổng tích lũy</span><span>⭐</span></div><div class="text-2xl font-extrabold"><span id="a-total-cards">0</span></div><p id="a-total-mins" class="text-xs text-slate-400 mt-1">0 phút</p></div>
-            </div>
-
-            <!-- Biểu đồ Anki Tháng / Năm -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                    <h3 class="text-base font-bold">📈 Biểu đồ số thẻ & Review Heatmap</h3>
-                    <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-                        <button id="ac-mode-month" type="button" class="px-3 py-1.5 rounded-lg">Theo tháng</button>
-                        <button id="ac-mode-year" type="button" class="px-3 py-1.5 rounded-lg">Theo năm</button>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                        <button id="ac-prev" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">◀</button>
-                        <button id="ac-period" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold min-w-[130px]"></button>
-                        <button id="ac-next" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">▶</button>
-                    </div>
-                    <div id="ac-summary" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></div>
-                </div>
-                <div id="ac-hover" class="px-3 py-2 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 text-xs text-sky-900 dark:text-sky-200"></div>
-                <div id="ac-bar-box" class="rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 overflow-x-auto"></div>
-                <div class="space-y-1.5">
-                    <h4 id="ac-heat-title" class="text-xs font-bold text-slate-600 dark:text-slate-300"></h4>
-                    <div id="ac-heat-box" class="rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 overflow-x-auto"></div>
-                </div>
-            </div>
-
-            <!-- Nhật ký Anki -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold">Lịch sử học Anki</h3>
-                    <div class="flex items-center gap-2">
-                        <span id="a-log-count" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0 ngày</span>
-                        <button id="a-demo-btn" type="button" class="text-xs font-semibold text-sky-600 hover:underline">Nạp mẫu</button>
-                    </div>
-                </div>
-                <div id="a-logs-list" class="space-y-2"></div>
-                <p id="a-logs-empty" class="hidden text-xs text-slate-400 text-center py-6">Chưa có ngày học Anki nào.</p>
-            </div>
-        </section>
-
         <!-- ==================== TAB 3: TẬP TRUNG (FLOCUS) ==================== -->
         <section id="view-focus" class="hidden space-y-5">
-            <div id="f-stage" class="relative overflow-hidden rounded-3xl min-h-[580px] text-white shadow-xl border border-white/10 flex flex-col justify-between p-5 sm:p-8 select-none transition-all duration-500">
+            <div id="f-stage" class="relative overflow-hidden rounded-3xl min-h-[580px] text-white shadow-xl border border-white/10 flex flex-col justify-between p-5 sm:p-8 select-none transition-all duration-500 bg-cover bg-center">
                 <div id="f-orb-1" class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full blur-3xl animate-pulse"></div>
                 <div id="f-orb-2" class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full blur-3xl animate-pulse"></div>
 
@@ -320,13 +198,14 @@
                             <span id="f-stage-today">🍅 0 phiên • 0 phút</span>
                         </div>
                     </div>
-                    <div class="inline-grid grid-cols-2 p-1 rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 text-xs font-bold">
-                        <button id="f-mode-pomo" type="button" class="px-3 py-1.5 rounded-xl bg-white text-slate-900">Pomodoro</button>
-                        <button id="f-mode-clock" type="button" class="px-3 py-1.5 rounded-xl text-white/80">Đồng hồ</button>
+                    <div class="inline-grid grid-cols-3 p-1 rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 text-xs font-bold">
+                        <button id="f-mode-pomo" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white text-slate-900">Pomodoro</button>
+                        <button id="f-mode-countup" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-white/80">Đếm tiến</button>
+                        <button id="f-mode-clock" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-white/80">Đồng hồ</button>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button id="f-btn-sound" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">🎧 <span class="hidden sm:inline">Âm thanh</span><span id="f-sound-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span></button>
-                        <button id="f-btn-theme" type="button" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">🎨 <span class="hidden sm:inline">Nền</span></button>
+                        <button id="f-btn-theme" type="button" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">🎨 <span class="hidden sm:inline">Nền (20)</span></button>
                         <button id="f-btn-cfg" type="button" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">⚙️</button>
                         <button id="f-btn-fs" type="button" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">⛶</button>
                     </div>
@@ -342,10 +221,30 @@
                     <label class="flex justify-between items-center pt-2 border-t border-white/10"><span>🔔 Chuông hết phiên</span><input id="f-chime" type="checkbox" checked class="accent-emerald-400 w-4 h-4"></label>
                 </div>
 
-                <!-- Popover Nền -->
-                <div id="f-pop-theme" class="hidden absolute right-4 sm:right-8 top-20 z-30 w-64 rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-white/15 p-4 space-y-2.5">
-                    <div class="font-bold text-sm border-b border-white/10 pb-2">🎨 Không gian nền</div>
-                    <div id="f-theme-grid" class="grid grid-cols-2 gap-2"></div>
+                <!-- Popover Nền (Thư viện 20 hình nền + Tải ảnh riêng) -->
+                <div id="f-pop-theme" class="hidden absolute right-4 sm:right-8 top-20 z-30 w-80 max-w-[calc(100vw-2.5rem)] max-h-[430px] overflow-y-auto custom-scroll rounded-2xl bg-slate-950/92 backdrop-blur-xl border border-white/15 p-4 space-y-3.5 text-xs shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span class="font-bold text-sm">🎨 Không gian nền</span>
+                        <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-indigo-500/30 hover:bg-indigo-500/50 border border-indigo-400/30 text-[11px] font-bold transition-colors">
+                            🖼️ Tải ảnh riêng
+                            <input id="f-bg-upload" type="file" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] text-white/75">
+                            <span>Độ tối lớp phủ (dễ đọc chữ)</span>
+                            <span id="f-dim-val" class="font-bold">48%</span>
+                        </div>
+                        <input id="f-bg-dim" type="range" min="15" max="80" value="48" class="w-full accent-violet-400">
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-white/60">📸 Ảnh phong cảnh & Chill (12)</div>
+                        <div id="f-theme-grid-photos" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+                    <div class="space-y-1.5 pt-1 border-t border-white/10">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-white/60">🌈 Màu Gradient tối giản (8)</div>
+                        <div id="f-theme-grid-grads" class="grid grid-cols-2 gap-2"></div>
+                    </div>
                 </div>
 
                 <!-- Popover Pomodoro Config -->
@@ -816,41 +715,6 @@
         </div>
     </div>
 
-    <!-- Modal Nhập tay Anki -->
-    <div id="m-anki" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
-        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
-            <div class="flex justify-between items-center"><h3 id="mak-title" class="text-base font-bold">Ghi số thẻ Anki</h3><button id="mak-close" type="button" class="text-slate-400">✕</button></div>
-            <form id="mak-form" class="space-y-3">
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div><label class="block text-xs font-semibold mb-1">Ngày *</label><input id="mak-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Số thẻ *</label><input id="mak-cards" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Phút</label><input id="mak-mins" type="number" min="0" step="0.1" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Bộ thẻ</label><input id="mak-deck" type="text" maxlength="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></div>
-                </div>
-                <input id="mak-note" type="text" maxlength="100" placeholder="Ghi chú (không bắt buộc)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
-                <div class="flex justify-end gap-2 pt-2">
-                    <button id="mak-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Lưu</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal Cài đặt Anki -->
-    <div id="m-anki-set" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
-        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
-            <div class="flex justify-between items-center"><h3 class="text-base font-bold">Cài đặt Anki & AI Vision</h3><button id="mas-close" type="button" class="text-slate-400">✕</button></div>
-            <form id="mas-form" class="space-y-3">
-                <div><label class="block text-xs font-semibold mb-1">Mục tiêu thẻ / ngày</label><input id="mas-goal" type="number" min="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold"></div>
-                <div><label class="block text-xs font-semibold mb-1">Gemini API Key (AIza... từ aistudio.google.com/apikey)</label><input id="mas-key" type="password" placeholder="Dán khóa API riêng của bạn" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button id="mas-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Lưu</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Modal Ngân sách chi tiêu tháng -->
     <div id="m-budget" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
         <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
@@ -943,7 +807,8 @@
         };
         const APP_ID = 'habitflow-nhher';
         const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
-        const BASE_TITLE = 'HabitFlow — Thói Quen, Anki AI, Flocus, Chi Tiêu & No Relapse';
+        const FOCUS_BG_KEY = 'habitflow_focus_bg_v1';
+        const BASE_TITLE = 'HabitFlow — Thói Quen, Flocus, Chi Tiêu & No Relapse';
 
         // 2. HẰNG SỐ GIAO DIỆN & DANH MỤC
         const $ = (id) => document.getElementById(id);
@@ -978,12 +843,28 @@
             ]
         };
         const F_THEMES = {
-            aura:     { name: 'Aura Midnight', prev: 'linear-gradient(135deg,#312e81,#7e22ce)', bg: 'radial-gradient(circle at 18% 20%,#4338ca 0%,transparent 50%),radial-gradient(circle at 82% 78%,#7e22ce 0%,transparent 52%),linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#090d1f 100%)', o1: 'bg-indigo-500/25', o2: 'bg-fuchsia-500/20' },
-            sunset:   { name: 'Sunset Lo-Fi',  prev: 'linear-gradient(135deg,#be185d,#f59e0b)', bg: 'radial-gradient(circle at 20% 25%,#e11d48 0%,transparent 48%),radial-gradient(circle at 80% 80%,#d97706 0%,transparent 50%),linear-gradient(135deg,#1f1135 0%,#4c1d4b 55%,#271024 100%)', o1: 'bg-rose-500/25', o2: 'bg-amber-400/20' },
-            forest:   { name: 'Matcha Forest', prev: 'linear-gradient(135deg,#065f46,#10b981)', bg: 'radial-gradient(circle at 18% 22%,#059669 0%,transparent 50%),radial-gradient(circle at 82% 78%,#0f766e 0%,transparent 50%),linear-gradient(135deg,#041d17 0%,#0b3328 55%,#031510 100%)', o1: 'bg-emerald-400/20', o2: 'bg-teal-500/20' },
-            ocean:    { name: 'Ocean Deep',    prev: 'linear-gradient(135deg,#0369a1,#06b6d4)', bg: 'radial-gradient(circle at 20% 20%,#0284c7 0%,transparent 52%),radial-gradient(circle at 80% 80%,#0891b2 0%,transparent 50%),linear-gradient(135deg,#061326 0%,#0c2b4a 55%,#040d1a 100%)', o1: 'bg-sky-400/25', o2: 'bg-cyan-400/20' },
-            sakura:   { name: 'Sakura Dusk',   prev: 'linear-gradient(135deg,#db2777,#8b5cf6)', bg: 'radial-gradient(circle at 22% 24%,#ec4899 0%,transparent 48%),radial-gradient(circle at 78% 76%,#8b5cf6 0%,transparent 52%),linear-gradient(135deg,#1e132c 0%,#3b1d4a 55%,#160e24 100%)', o1: 'bg-pink-400/25', o2: 'bg-violet-400/25' },
-            obsidian: { name: 'Minimal Dark',  prev: 'linear-gradient(135deg,#0f172a,#334155)', bg: 'radial-gradient(circle at 50% 0%,#1e293b 0%,transparent 60%),linear-gradient(180deg,#09090b 0%,#111827 100%)', o1: 'bg-slate-500/10', o2: 'bg-slate-400/10' }
+            // 12 Ảnh phong cảnh & không gian học tập chill (có màu dự phòng khi offline)
+            starry_peak:  { type: 'photo', name: 'Đêm Sao Tuyết',    img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#0f172a,#1e3a8a)', o1: 'bg-sky-500/15', o2: 'bg-indigo-500/15' },
+            misty_forest: { type: 'photo', name: 'Rừng Thông Sớm',   img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#064e3b,#0f766e)', o1: 'bg-emerald-400/15', o2: 'bg-teal-500/15' },
+            cozy_cafe:    { type: 'photo', name: 'Quán Cà Phê Ấm',   img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#451a03,#78350f)', o1: 'bg-amber-500/15', o2: 'bg-orange-500/15' },
+            dark_library: { type: 'photo', name: 'Thư Viện Cổ Điển', img: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#292524,#451a03)', o1: 'bg-amber-400/15', o2: 'bg-stone-500/15' },
+            tokyo_night:  { type: 'photo', name: 'Tokyo Về Đêm',     img: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#1e1b4b,#831843)', o1: 'bg-fuchsia-500/15', o2: 'bg-cyan-500/15' },
+            kyoto_dusk:   { type: 'photo', name: 'Phố Cổ Kyoto',     img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#3b0764,#be123c)', o1: 'bg-rose-400/15', o2: 'bg-amber-400/15' },
+            rain_window:  { type: 'photo', name: 'Mưa Qua Cửa Kính', img: 'https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#0f172a,#334155)', o1: 'bg-sky-400/15', o2: 'bg-slate-400/15' },
+            aurora_sky:   { type: 'photo', name: 'Cực Quang Bắc Cực',img: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#022c22,#1e1b4b)', o1: 'bg-emerald-400/20', o2: 'bg-violet-500/15' },
+            alpine_peak:  { type: 'photo', name: 'Đỉnh Núi Mây Mù',  img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#0f172a,#0369a1)', o1: 'bg-sky-300/15', o2: 'bg-indigo-400/15' },
+            ocean_waves:  { type: 'photo', name: 'Biển Chiều Êm Dịu',img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#0c4a6e,#0284c7)', o1: 'bg-cyan-400/15', o2: 'bg-amber-300/15' },
+            study_desk:   { type: 'photo', name: 'Bàn Học Tối Giản', img: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#1e293b,#475569)', o1: 'bg-slate-400/15', o2: 'bg-indigo-400/15' },
+            autumn_path:  { type: 'photo', name: 'Mùa Thu Lá Vàng',  img: 'https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1600&q=80', fallback: 'linear-gradient(135deg,#431407,#9a3412)', o1: 'bg-amber-500/15', o2: 'bg-rose-500/15' },
+            // 8 Màu Gradient tối giản
+            aura:         { type: 'grad',  name: 'Aura Midnight', prev: 'linear-gradient(135deg,#312e81,#7e22ce)', bg: 'radial-gradient(circle at 18% 20%,#4338ca 0%,transparent 50%),radial-gradient(circle at 82% 78%,#7e22ce 0%,transparent 52%),linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#090d1f 100%)', o1: 'bg-indigo-500/25', o2: 'bg-fuchsia-500/20' },
+            sunset:       { type: 'grad',  name: 'Sunset Lo-Fi',  prev: 'linear-gradient(135deg,#be185d,#f59e0b)', bg: 'radial-gradient(circle at 20% 25%,#e11d48 0%,transparent 48%),radial-gradient(circle at 80% 80%,#d97706 0%,transparent 50%),linear-gradient(135deg,#1f1135 0%,#4c1d4b 55%,#271024 100%)', o1: 'bg-rose-500/25', o2: 'bg-amber-400/20' },
+            forest:       { type: 'grad',  name: 'Matcha Forest', prev: 'linear-gradient(135deg,#065f46,#10b981)', bg: 'radial-gradient(circle at 18% 22%,#059669 0%,transparent 50%),radial-gradient(circle at 82% 78%,#0f766e 0%,transparent 50%),linear-gradient(135deg,#041d17 0%,#0b3328 55%,#031510 100%)', o1: 'bg-emerald-400/20', o2: 'bg-teal-500/20' },
+            ocean:        { type: 'grad',  name: 'Ocean Deep',    prev: 'linear-gradient(135deg,#0369a1,#06b6d4)', bg: 'radial-gradient(circle at 20% 20%,#0284c7 0%,transparent 52%),radial-gradient(circle at 80% 80%,#0891b2 0%,transparent 50%),linear-gradient(135deg,#061326 0%,#0c2b4a 55%,#040d1a 100%)', o1: 'bg-sky-400/25', o2: 'bg-cyan-400/20' },
+            sakura:       { type: 'grad',  name: 'Sakura Dusk',   prev: 'linear-gradient(135deg,#db2777,#8b5cf6)', bg: 'radial-gradient(circle at 22% 24%,#ec4899 0%,transparent 48%),radial-gradient(circle at 78% 76%,#8b5cf6 0%,transparent 52%),linear-gradient(135deg,#1e132c 0%,#3b1d4a 55%,#160e24 100%)', o1: 'bg-pink-400/25', o2: 'bg-violet-400/25' },
+            northern:     { type: 'grad',  name: 'Aurora Glow',   prev: 'linear-gradient(135deg,#059669,#6366f1)', bg: 'radial-gradient(circle at 15% 25%,#10b981 0%,transparent 48%),radial-gradient(circle at 85% 75%,#6366f1 0%,transparent 52%),linear-gradient(135deg,#021817 0%,#0f172a 55%,#090b1a 100%)', o1: 'bg-emerald-400/25', o2: 'bg-indigo-500/25' },
+            golden:       { type: 'grad',  name: 'Golden Hour',   prev: 'linear-gradient(135deg,#d97706,#991b1b)', bg: 'radial-gradient(circle at 20% 20%,#f59e0b 0%,transparent 50%),radial-gradient(circle at 80% 85%,#b91c1c 0%,transparent 52%),linear-gradient(135deg,#1c1108 0%,#3b170b 55%,#170a06 100%)', o1: 'bg-amber-400/25', o2: 'bg-red-500/20' },
+            obsidian:     { type: 'grad',  name: 'Minimal Dark',  prev: 'linear-gradient(135deg,#0f172a,#334155)', bg: 'radial-gradient(circle at 50% 0%,#1e293b 0%,transparent 60%),linear-gradient(180deg,#09090b 0%,#111827 100%)', o1: 'bg-slate-500/10', o2: 'bg-slate-400/10' }
         };
         const Q_EN = [
             '"Small daily improvements over time lead to stunning results."',
@@ -1041,15 +922,15 @@
 
         // Dữ liệu đồng bộ
         let habits = [], ankiLogs = {}, focusLogs = {}, savedQuotes = [], focusTodos = [], expenses = [], relapses = [];
-        let ankiGoal = 100, ankiKey = '', expenseBudget = 5000000;
+        let ankiGoal = 100, expenseBudget = 5000000;
 
         // Trạng thái UI từng tab
         let hCat = 'Tất cả', hWeekOff = 0, hSelEmoji = H_EMOJIS[0], hSelColor = 'indigo';
         let hcMode = 'month', hcY = now0.getFullYear(), hcM = now0.getMonth(), hcFilter = 'all';
-        let acMode = 'month', acY = now0.getFullYear(), acM = now0.getMonth();
-        let aImgB64 = null, aImgMime = 'image/jpeg';
-        let fTheme = 'aura', fMode = 'pomo', fPhase = 'work', fDurs = { work: 25, short: 5, long: 15 };
-        let fRemSec = 1500, fElapsed = 0, fRunning = false, fEndTs = null, fTick = null, fFull = false;
+        let fTheme = 'starry_peak', fCustomBg = '', fBgDim = 48;
+        let fMode = 'pomo', fPhase = 'work', fDurs = { work: 25, short: 5, long: 15 };
+        let fRemSec = 1500, fElapsed = 0, fCuSec = 0, fCuStartTs = null;
+        let fRunning = false, fEndTs = null, fTick = null, fFull = false;
         let fTodoCollapsed = false, fActiveTodoId = null, fQOff = 0, fQLastDate = '', fPinnedQ = null;
         let eY = now0.getFullYear(), eM = now0.getMonth(), eFormType = 'expense', eCatFilter = 'all';
         let nrActiveId = null, nrSelEmoji = NR_EMOJIS[0], nrMsgIdx = 0, nrBreatheInt = null;
@@ -1064,6 +945,7 @@
         const fmtVnd = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
         const fmtShortVnd = (n) => { const v = Math.abs(Number(n) || 0); if (v >= 1e6) return (v / 1e6).toFixed(v % 1e6 === 0 ? 0 : 1) + 'tr'; if (v >= 1e3) return Math.round(v / 1e3) + 'k'; return v + 'đ'; };
         const fmtMMSS = (s) => `${pad2(Math.floor(Math.max(0, s) / 60))}:${pad2(Math.max(0, s) % 60)}`;
+        const fmtCountUp = (s) => { const t = Math.max(0, Math.floor(s)), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sc = t % 60; return h > 0 ? `${h}:${pad2(m)}:${pad2(sc)}` : `${pad2(m)}:${pad2(sc)}`; };
 
         const toast = (msg, type = 'info') => {
             const el = document.createElement('div');
@@ -1135,7 +1017,7 @@
 
         // 5. ĐỒNG BỘ FIREBASE + DỰ PHÒNG LOCALSTORAGE
         const saveLocalBackup = () => {
-            try { localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ habits, ankiLogs, focusLogs, savedQuotes, focusTodos, expenses, relapses, ankiGoal, ankiKey, expenseBudget })); } catch {}
+            try { localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ habits, ankiLogs, focusLogs, savedQuotes, focusTodos, expenses, relapses, ankiGoal, expenseBudget })); } catch {}
         };
         const loadLocalBackup = () => {
             try {
@@ -1148,10 +1030,21 @@
                 expenses = (d.expenses || []).map(x => normExp(x));
                 relapses = (d.relapses || []).map(r => normRelapse(r));
                 if (d.ankiGoal > 0) ankiGoal = d.ankiGoal;
-                if (d.ankiKey) ankiKey = d.ankiKey;
                 if (d.expenseBudget > 0) expenseBudget = d.expenseBudget;
                 return true;
             } catch { return false; }
+        };
+        const saveFocusBgLocal = () => {
+            try { localStorage.setItem(FOCUS_BG_KEY, JSON.stringify({ fTheme, fBgDim, fCustomBg })); } catch {}
+        };
+        const loadFocusBgLocal = () => {
+            try {
+                const d = JSON.parse(localStorage.getItem(FOCUS_BG_KEY) || 'null');
+                if (!d) return;
+                if (typeof d.fCustomBg === 'string') fCustomBg = d.fCustomBg;
+                if (Number(d.fBgDim) >= 15 && Number(d.fBgDim) <= 80) fBgDim = Number(d.fBgDim);
+                if (d.fTheme && (F_THEMES[d.fTheme] || (d.fTheme === 'custom' && fCustomBg))) fTheme = d.fTheme;
+            } catch {}
         };
 
         const prefsRef = () => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'settings', 'preferences');
@@ -1209,9 +1102,9 @@
                     await Promise.all(demoHabits().map(h => setDoc(guestDoc('habits', h.id), h)));
                 }
                 if (prefs.theme) applyTheme(prefs.theme === 'dark', false);
-                if (prefs.ankiApiKey) ankiKey = prefs.ankiApiKey;
                 if (prefs.ankiGoal > 0) ankiGoal = prefs.ankiGoal;
                 if (prefs.expenseBudget > 0) expenseBudget = prefs.expenseBudget;
+                if (prefs.focusTheme && F_THEMES[prefs.focusTheme] && fTheme !== 'custom') applyFTheme(prefs.focusTheme, false);
                 if (Array.isArray(prefs.savedQuotes)) savedQuotes = prefs.savedQuotes;
                 if (Array.isArray(prefs.focusTodos)) focusTodos = prefs.focusTodos;
 
@@ -1268,7 +1161,7 @@
             } else {
                 const subCol = (colName, handler) => unsubs.push(onSnapshot(collection(db, 'artifacts', APP_ID, 'users', user.uid, colName), handler, () => setSyncUI('error')));
                 subCol('habits', (s) => { habits = s.docs.map(d => normHabit({ id: d.id, ...d.data() })).sort((a, b) => b.createdAt - a.createdAt); setSyncUI('synced'); updateAccUI(); renderAll(); });
-                subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); renderAnki(); updateBadges(); });
+                subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); updateAccUI(); updateBadges(); });
                 subCol('focus_logs', (s) => { focusLogs = {}; s.docs.forEach(d => { const v = d.data(); const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id; if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) }; }); renderFocusStats(); updateBadges(); });
                 subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); renderExpenses(); updateBadges(); });
                 subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderRelapse(); updateBadges(); });
@@ -1310,10 +1203,9 @@
         // 6. CHUYỂN TAB & BADGES
         function switchTab(tab) {
             activeTab = tab;
-            ['habits', 'anki', 'focus', 'expense', 'relapse'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
+            ['habits', 'focus', 'expense', 'relapse'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
             const actStyle = {
                 habits:  'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
-                anki:    'bg-sky-600 text-white shadow-md shadow-sky-500/25',
                 focus:   'bg-violet-600 text-white shadow-md shadow-violet-500/25',
                 expense: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
                 relapse: 'bg-amber-600 text-white shadow-md shadow-amber-500/25'
@@ -1328,7 +1220,6 @@
             const addBtn = $('header-add-btn');
             const btnMap = {
                 habits:  ['+ Thói quen',   'bg-indigo-600 hover:bg-indigo-700'],
-                anki:    ['+ Nhập thẻ',    'bg-sky-600 hover:bg-sky-700'],
                 focus:   ['⛶ Fullscreen',  'bg-violet-600 hover:bg-violet-700'],
                 expense: ['+ Ghi chi tiêu','bg-emerald-600 hover:bg-emerald-700'],
                 relapse: ['+ No Relapse',  'bg-amber-600 hover:bg-amber-700']
@@ -1342,7 +1233,9 @@
             const tk = todayKey();
             $('badge-habits').textContent = `${habits.filter(h => h.completedDates.includes(tk)).length}/${habits.length}`;
             $('badge-anki').textContent = `${ankiLogs[tk]?.cards || 0}`;
-            $('badge-focus').textContent = fRunning ? fmtMMSS(fRemSec) : `${focusLogs[tk]?.minutes || 0}p`;
+            $('badge-focus').textContent = fRunning
+                ? (fMode === 'countup' ? fmtCountUp(fCuSec) : fmtMMSS(fRemSec))
+                : `${focusLogs[tk]?.minutes || 0}p`;
             const curMonthPrefix = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}`;
             const monthExp = expenses.filter(x => x.type === 'expense' && x.date.startsWith(curMonthPrefix)).reduce((s, x) => s + x.amount, 0);
             $('badge-expense').textContent = fmtShortVnd(monthExp);
@@ -1592,146 +1485,7 @@
             drawPickers(); toggleModal('m-habit', true);
         }
 
-        // 9. TAB 2: ANKI AI
-        function renderAnki() {
-            const tk = todayKey(), tCards = ankiLogs[tk]?.cards || 0, pct = Math.round(tCards / Math.max(1, ankiGoal) * 100);
-            $('a-goal-btn').textContent = `🎯 ${ankiGoal} thẻ/ngày`;
-            $('a-today-cards').textContent = tCards.toLocaleString('vi-VN');
-            $('a-today-goal').textContent = `/ ${ankiGoal}`;
-            $('a-today-pct').textContent = `${pct}%`;
-            $('a-today-bar').style.width = `${Math.min(100, pct)}%`;
-
-            const studied = Object.keys(ankiLogs).filter(k => (ankiLogs[k]?.cards || 0) > 0);
-            $('a-streak').textContent = calcStreak(studied);
-            $('a-best-streak').textContent = `Kỷ lục: ${calcBestStreak(studied)} ngày`;
-            let s7 = 0; for (let i = 0; i < 7; i++) s7 += ankiLogs[fmtKey(addDays(new Date(), -i))]?.cards || 0;
-            $('a-avg7').textContent = Math.round(s7 / 7);
-            $('a-sum7').textContent = `Tổng 7 ngày: ${s7.toLocaleString('vi-VN')}`;
-            let totC = 0, totM = 0; Object.values(ankiLogs).forEach(x => { totC += x.cards || 0; totM += x.minutes || 0; });
-            $('a-total-cards').textContent = totC.toLocaleString('vi-VN');
-            $('a-total-mins').textContent = `${Math.round(totM).toLocaleString('vi-VN')} phút`;
-
-            // Biểu đồ Anki
-            const onC = 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-slate-900 dark:text-white';
-            const offC = 'px-3 py-1.5 rounded-lg text-slate-500';
-            $('ac-mode-month').className = acMode === 'month' ? onC : offC;
-            $('ac-mode-year').className = acMode === 'year' ? onC : offC;
-            const hCls = (c, fut) => fut ? 'bg-slate-100/50 dark:bg-slate-800/30 border border-dashed border-slate-200 dark:border-slate-800 text-slate-300' : !c ? 'bg-slate-100 dark:bg-slate-800 text-slate-400' : c < ankiGoal * 0.4 ? 'bg-sky-200 dark:bg-sky-900 text-sky-900 dark:text-sky-200' : c < ankiGoal ? 'bg-sky-500 text-white' : 'bg-emerald-500 text-white';
-
-            if (acMode === 'month') {
-                const dim = new Date(acY, acM + 1, 0).getDate();
-                $('ac-period').textContent = `Tháng ${acM + 1}, ${acY}`;
-                $('ac-heat-title').textContent = `Lịch ôn Anki Tháng ${acM + 1}/${acY}`;
-                let sum = 0, maxC = ankiGoal, days = [];
-                for (let d = 1; d <= dim; d++) {
-                    const key = `${acY}-${pad2(acM + 1)}-${pad2(d)}`, c = ankiLogs[key]?.cards || 0, fut = key > tk;
-                    if (!fut) { sum += c; if (c > maxC) maxC = c; }
-                    days.push({ d, key, val: c, lbl: String(d), future: fut, today: key === tk, showLbl: d === 1 || d % 5 === 0 || d === dim || key === tk });
-                }
-                $('ac-summary').textContent = `Tổng tháng: ${sum.toLocaleString('vi-VN')} thẻ`;
-                $('ac-hover').innerHTML = `📅 Tháng ${acM + 1}/${acY}: <strong>${sum.toLocaleString('vi-VN')} thẻ</strong>. Đường cam là mục tiêu ${ankiGoal} thẻ/ngày.`;
-                const showD = (it) => $('ac-hover').innerHTML = `🃏 <strong>${fmtVnDate(it.key)}</strong>: <strong>${it.val} thẻ</strong>`;
-                drawBarSVG($('ac-bar-box'), days, { maxVal: Math.ceil(maxC * 1.15 / 10) * 10, goalLine: ankiGoal, barColorFn: it => it.val >= ankiGoal ? '#10b981' : '#0ea5e9', onHover: showD });
-
-                const pad = (new Date(acY, acM, 1).getDay() + 6) % 7;
-                $('ac-heat-box').innerHTML = `<div class="grid grid-cols-7 gap-1.5">${DAYS_VN.map(n => `<div class="text-center text-[10px] font-bold text-slate-400">${n}</div>`).join('')}${'<div></div>'.repeat(pad)}${days.map((it, i) => `<button type="button" data-i="${i}" class="ac-cal ${hCls(it.val, it.future)} ${it.today ? 'ring-2 ring-sky-500' : ''} rounded-xl p-1.5 min-h-[46px] flex flex-col items-center justify-center"><span class="text-xs font-bold">${it.d}</span><span class="text-[10px]">${it.future ? '·' : it.val}</span></button>`).join('')}</div>`;
-                $('ac-heat-box').querySelectorAll('.ac-cal').forEach(b => b.addEventListener('click', () => showD(days[b.dataset.i])));
-            } else {
-                $('ac-period').textContent = `Năm ${acY}`;
-                $('ac-heat-title').textContent = `Anki Review Heatmap 365 ngày — Năm ${acY}`;
-                let ySum = 0, maxM = 100, months = [];
-                for (let m = 0; m < 12; m++) {
-                    const dim = new Date(acY, m + 1, 0).getDate(); let mc = 0, mv = 0;
-                    for (let d = 1; d <= dim; d++) { const k = `${acY}-${pad2(m + 1)}-${pad2(d)}`; if (k <= tk) { mv++; mc += ankiLogs[k]?.cards || 0; } }
-                    ySum += mc; if (mc > maxM) maxM = mc;
-                    months.push({ m, lbl: `T${m + 1}`, val: mc, future: mv === 0, today: acY === now0.getFullYear() && m === now0.getMonth(), showLbl: true });
-                }
-                $('ac-summary').textContent = `Tổng năm: ${ySum.toLocaleString('vi-VN')} thẻ`;
-                drawBarSVG($('ac-bar-box'), months, { maxVal: Math.ceil(maxM * 1.15 / 50) * 50, barColorFn: () => '#0ea5e9', onHover: it => $('ac-hover').innerHTML = `📊 Tháng ${it.m + 1}/${acY}: <strong>${it.val.toLocaleString('vi-VN')} thẻ</strong>`, onClick: it => { acM = it.m; acMode = 'month'; renderAnki(); } });
-
-                const jan1 = new Date(acY, 0, 1), dec31 = new Date(acY, 11, 31), cells = Array((jan1.getDay() + 6) % 7).fill(null);
-                for (let c = new Date(jan1); c <= dec31; c = addDays(c, 1)) { const k = fmtKey(c); cells.push({ k, v: ankiLogs[k]?.cards || 0, fut: k > tk }); }
-                $('ac-heat-box').innerHTML = `<div class="inline-grid grid-flow-col grid-rows-7 gap-1 min-w-max">${cells.map((c, i) => c ? `<button type="button" data-i="${i}" class="ac-yc w-3 h-3 rounded-[3px] ${hCls(c.v, c.fut)}"></button>` : `<span class="w-3 h-3"></span>`).join('')}</div>`;
-                $('ac-heat-box').querySelectorAll('.ac-yc').forEach(b => b.addEventListener('click', () => { const c = cells[b.dataset.i]; $('ac-hover').innerHTML = `🟩 <strong>${fmtVnDate(c.k)}</strong>: ${c.v} thẻ`; }));
-            }
-
-            // Nhật ký
-            const sorted = Object.values(ankiLogs).sort((a, b) => b.date.localeCompare(a.date));
-            $('a-log-count').textContent = `${sorted.length} ngày`;
-            $('a-logs-empty').classList.toggle('hidden', sorted.length > 0);
-            $('a-logs-list').innerHTML = sorted.map(l => `
-                <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold ${l.cards >= ankiGoal ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300'}">${l.cards} thẻ</span>
-                        <div class="min-w-0"><div class="text-xs sm:text-sm font-bold">${fmtVnDate(l.date)} ${l.source === 'ai' ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">✨AI</span>' : ''}</div><div class="text-[11px] text-slate-400 truncate">${[l.minutes ? l.minutes + 'p' : '', l.deck, l.note].filter(Boolean).join(' • ')}</div></div>
-                    </div>
-                    <div class="flex gap-1 shrink-0">
-                        <button type="button" data-ed="${l.date}" class="a-ed p-1.5 rounded-lg text-slate-400 hover:text-sky-600">✏️</button>
-                        <button type="button" data-dl="${l.date}" class="a-dl p-1.5 rounded-lg text-slate-400 hover:text-rose-600">🗑️</button>
-                    </div>
-                </div>
-            `).join('');
-            $('a-logs-list').querySelectorAll('.a-ed').forEach(b => b.addEventListener('click', () => openAnkiModal(ankiLogs[b.dataset.ed])));
-            $('a-logs-list').querySelectorAll('.a-dl').forEach(b => b.addEventListener('click', () => confirmAction('Xóa ngày học Anki?', `Xóa dữ liệu ngày ${fmtVnDate(b.dataset.dl)}?`, () => { delete ankiLogs[b.dataset.dl]; renderAll(); deleteMapItem('ankiLogsMap', 'anki_logs', b.dataset.dl); })));
-        }
-
-        const openAnkiModal = (l = null) => {
-            $('mak-title').textContent = l ? `Sửa ${fmtVnDate(l.date)}` : 'Ghi số thẻ Anki';
-            $('mak-date').value = l ? l.date : todayKey(); $('mak-cards').value = l ? l.cards : '';
-            $('mak-mins').value = l?.minutes || ''; $('mak-deck').value = l?.deck || ''; $('mak-note').value = l?.note || '';
-            toggleModal('m-anki', true);
-        };
-
-        async function handleAnkiImage(file) {
-            if (!file || !file.type.startsWith('image/')) return toast('Vui lòng chọn ảnh hợp lệ.', 'error');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const max = 1400; let w = img.width, h = img.height;
-                    if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
-                    const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const url = c.toDataURL('image/jpeg', 0.88);
-                    aImgB64 = url.split(',')[1]; aImgMime = 'image/jpeg';
-                    $('a-preview-img').src = url; $('a-dropzone').classList.add('hidden'); $('a-preview-wrap').classList.remove('hidden');
-                    scanAnkiAI();
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        async function scanAnkiAI() {
-            if (!aImgB64) return;
-            $('a-loading').classList.remove('hidden'); $('a-idle').classList.add('hidden'); $('a-err').classList.add('hidden'); $('a-ai-form').classList.add('hidden');
-            try {
-                const tk = todayKey(), key = ankiKey.trim();
-                if (!key) throw new Error('Chưa cài Gemini API Key. Bấm "Cài API Key" và dán khóa miễn phí từ aistudio.google.com/apikey.');
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: `Đọc ảnh màn hình Anki (hôm nay ${tk}). Trả về JSON thuần: {"cardsStudied":số nguyên,"studyMinutes":số thực,"date":"YYYY-MM-DD","deckName":"","confidence":"high|medium|low","summary":"1 câu tiếng Việt ngắn"}` }, { inlineData: { mimeType: aImgMime, data: aImgB64 } }] }],
-                        generationConfig: { responseMimeType: 'application/json' }
-                    })
-                });
-                if (!res.ok) throw new Error(`Lỗi máy chủ AI (${res.status}). Kiểm tra lại Gemini API Key.`);
-                const raw = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-                const p = JSON.parse(raw);
-                $('a-ai-cards').value = Math.max(0, Math.round(Number(p.cardsStudied) || 0));
-                $('a-ai-date').value = /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : tk;
-                $('a-ai-mins').value = Number(p.studyMinutes) > 0 ? p.studyMinutes : '';
-                $('a-ai-deck').value = p.deckName || '';
-                $('a-ai-sum').textContent = p.summary || 'Đã phân tích xong ảnh Anki.';
-                $('a-ai-conf').textContent = p.confidence === 'high' ? 'Tin cậy cao' : 'Kiểm tra lại';
-                $('a-ai-form').classList.remove('hidden');
-                toast('✨ AI đã đọc xong ảnh Anki!', 'success');
-            } catch (err) {
-                $('a-err-msg').textContent = err.message || 'Không thể đọc ảnh.';
-                $('a-err').classList.remove('hidden');
-            } finally { $('a-loading').classList.add('hidden'); }
-        }
-
-        // 10. TAB 3: FLOCUS (WEB AUDIO + POMODORO + TO-DO + QUOTES EN/VI)
+        // 10. TAB 3: FLOCUS (WEB AUDIO + POMODORO + ĐẾM TIẾN + 20 HÌNH NỀN + TO-DO + QUOTES EN/VI)
         const SoundBox = (() => {
             let ctx = null; const ch = {}, vol = { rain: 0, brown: 0, fire: 0, lofi: 0 };
             const getC = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume().catch(() => {}); return ctx; };
@@ -1772,13 +1526,53 @@
         })();
 
         const closeFocusPops = () => ['f-pop-sound', 'f-pop-theme', 'f-pop-cfg'].forEach(id => $(id).classList.add('hidden'));
-        const applyFTheme = (k) => {
-            const t = F_THEMES[k] || F_THEMES.aura; fTheme = F_THEMES[k] ? k : 'aura';
-            $('f-stage').style.background = t.bg;
+        const applyFTheme = (k, persist = false) => {
+            const isCustom = k === 'custom' && !!fCustomBg;
+            const t = isCustom
+                ? { type: 'photo', name: 'Ảnh của bạn', img: fCustomBg, fallback: 'linear-gradient(135deg,#0f172a,#1e1b4b)', o1: 'bg-white/10', o2: 'bg-indigo-500/10' }
+                : (F_THEMES[k] || F_THEMES.starry_peak);
+            fTheme = isCustom ? 'custom' : (F_THEMES[k] ? k : 'starry_peak');
+
+            const stage = $('f-stage');
+            const alpha = (fBgDim / 100).toFixed(2);
+            if (t.type === 'photo') {
+                stage.style.backgroundImage = `linear-gradient(180deg, rgba(6,10,22,${alpha}) 0%, rgba(6,10,22,${Math.min(0.88, Number(alpha) + 0.12).toFixed(2)}) 100%), url("${t.img}"), ${t.fallback}`;
+                stage.style.backgroundSize = 'cover';
+                stage.style.backgroundPosition = 'center';
+            } else {
+                stage.style.backgroundImage = t.bg;
+                stage.style.backgroundSize = 'cover';
+                stage.style.backgroundPosition = 'center';
+            }
+
+            $('f-dim-val').textContent = `${fBgDim}%`;
+            $('f-bg-dim').value = fBgDim;
             $('f-orb-1').className = `pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full blur-3xl animate-pulse ${t.o1}`;
             $('f-orb-2').className = `pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full blur-3xl animate-pulse ${t.o2}`;
-            $('f-theme-grid').innerHTML = Object.entries(F_THEMES).map(([id, v]) => `<button type="button" data-ft="${id}" class="ft-opt flex items-center gap-1.5 p-2 rounded-xl border text-left text-[11px] ${id === fTheme ? 'bg-white/20 border-white font-bold' : 'bg-white/5 border-white/10'}"><span class="w-4 h-4 rounded shrink-0" style="background:${v.prev}"></span><span class="truncate">${v.name}</span></button>`).join('');
-            $('f-theme-grid').querySelectorAll('.ft-opt').forEach(b => b.addEventListener('click', () => applyFTheme(b.dataset.ft)));
+
+            const photoEntries = Object.entries(F_THEMES).filter(([, v]) => v.type === 'photo');
+            if (fCustomBg) photoEntries.unshift(['custom', { type: 'photo', name: '🖼️ Ảnh của bạn', img: fCustomBg, fallback: '#1e293b' }]);
+            $('f-theme-grid-photos').innerHTML = photoEntries.map(([id, v]) => `
+                <button type="button" data-ft="${id}" class="ft-opt group relative h-14 rounded-xl overflow-hidden border text-left transition-all ${id === fTheme ? 'border-white ring-2 ring-white/70 scale-[1.02]' : 'border-white/15 hover:border-white/50'}">
+                    <div class="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-110" style="background-image:url('${v.img}'),${v.fallback}"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+                    <span class="relative z-10 h-full flex items-end p-2 text-[11px] font-bold leading-tight text-white drop-shadow">${v.name}</span>
+                </button>
+            `).join('');
+
+            const gradEntries = Object.entries(F_THEMES).filter(([, v]) => v.type === 'grad');
+            $('f-theme-grid-grads').innerHTML = gradEntries.map(([id, v]) => `
+                <button type="button" data-ft="${id}" class="ft-opt flex items-center gap-2 p-2 rounded-xl border text-left text-[11px] transition-all ${id === fTheme ? 'bg-white/20 border-white font-bold' : 'bg-white/5 border-white/10 hover:bg-white/10'}">
+                    <span class="w-5 h-5 rounded-md shrink-0 shadow-sm" style="background:${v.prev}"></span>
+                    <span class="truncate">${v.name}</span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.ft-opt').forEach(b => b.addEventListener('click', () => applyFTheme(b.dataset.ft, true)));
+            if (persist) {
+                saveFocusBgLocal();
+                if (fTheme !== 'custom') saveField({ focusTheme: fTheme }, true);
+            }
         };
 
         const renderFocusTodos = () => {
@@ -1818,20 +1612,31 @@
             const h = new Date().getHours();
             $('f-greeting').textContent = `${h < 12 ? 'Chào buổi sáng' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'}${activeAcc ? ', ' + activeAcc.displayName : ''} ✨`;
             $('f-phases').classList.toggle('hidden', fMode !== 'pomo');
-            $('f-controls').classList.toggle('hidden', fMode !== 'pomo');
+            $('f-controls').classList.toggle('hidden', fMode === 'clock');
             $('f-prog-wrap').classList.toggle('hidden', fMode !== 'pomo');
             $('f-clock-sub').classList.toggle('hidden', fMode === 'pomo');
-            $('f-mode-pomo').className = `px-3 py-1.5 rounded-xl ${fMode === 'pomo' ? 'bg-white text-slate-900' : 'text-white/80'}`;
-            $('f-mode-clock').className = `px-3 py-1.5 rounded-xl ${fMode === 'clock' ? 'bg-white text-slate-900' : 'text-white/80'}`;
+            $('f-mode-pomo').className = `px-2.5 sm:px-3 py-1.5 rounded-xl transition-all ${fMode === 'pomo' ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'}`;
+            $('f-mode-countup').className = `px-2.5 sm:px-3 py-1.5 rounded-xl transition-all ${fMode === 'countup' ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'}`;
+            $('f-mode-clock').className = `px-2.5 sm:px-3 py-1.5 rounded-xl transition-all ${fMode === 'clock' ? 'bg-white text-slate-900' : 'text-white/80 hover:text-white'}`;
             document.querySelectorAll('.f-phase-btn').forEach(b => b.className = `f-phase-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold ${b.dataset.phase === fPhase ? 'bg-white text-slate-900 shadow' : 'bg-white/10 text-white/85 border border-white/15'}`);
 
+            const disp = $('f-display');
             if (fMode === 'clock') {
                 const n = new Date();
-                $('f-display').textContent = `${pad2(n.getHours())}:${pad2(n.getMinutes())}`;
+                disp.className = 'text-7xl sm:text-8xl md:text-9xl font-extrabold tracking-tight tabular-nums leading-none drop-shadow-lg';
+                disp.textContent = `${pad2(n.getHours())}:${pad2(n.getMinutes())}`;
                 $('f-clock-sub').textContent = $('header-date').textContent;
+            } else if (fMode === 'countup') {
+                const txt = fmtCountUp(fCuSec);
+                disp.className = `${fCuSec >= 3600 ? 'text-6xl sm:text-7xl md:text-8xl' : 'text-7xl sm:text-8xl md:text-9xl'} font-extrabold tracking-tight tabular-nums leading-none drop-shadow-lg`;
+                disp.textContent = txt;
+                $('f-clock-sub').textContent = fRunning ? '⏱️ Đang đếm tiến — bấm ✓ khi xong để lưu số phút' : '⏱️ Chế độ bấm giờ đếm tiến tự do (Count-up)';
+                $('f-start-btn').textContent = fRunning ? 'Tạm dừng' : fCuSec > 0 ? 'Tiếp tục' : 'Bắt đầu';
+                document.title = fRunning ? `⏱️ ${txt} HabitFlow` : BASE_TITLE;
             } else {
                 const txt = fmtMMSS(fRemSec);
-                $('f-display').textContent = txt;
+                disp.className = 'text-7xl sm:text-8xl md:text-9xl font-extrabold tracking-tight tabular-nums leading-none drop-shadow-lg';
+                disp.textContent = txt;
                 $('f-prog-bar').style.width = `${Math.max(0, Math.min(100, fRemSec / Math.max(1, fDurs[fPhase] * 60) * 100))}%`;
                 $('f-start-btn').textContent = fRunning ? 'Tạm dừng' : fRemSec < fDurs[fPhase] * 60 && fRemSec > 0 ? 'Tiếp tục' : 'Bắt đầu';
                 document.title = fRunning ? `${txt} ${fPhase === 'work' ? '🎯' : '☕'} HabitFlow` : BASE_TITLE;
@@ -1839,9 +1644,21 @@
             updateBadges();
         };
 
-        const pauseFocus = () => { fRunning = false; clearInterval(fTick); fTick = null; fEndTs = null; document.title = BASE_TITLE; updateFocusClockUI(); };
+        const pauseFocus = () => { fRunning = false; clearInterval(fTick); fTick = null; fEndTs = null; fCuStartTs = null; document.title = BASE_TITLE; updateFocusClockUI(); };
         const setFPhase = (p) => { pauseFocus(); fPhase = p; fRemSec = (fDurs[p] || 25) * 60; fElapsed = 0; updateFocusClockUI(); };
         const finishFocus = async (manual) => {
+            if (fMode === 'countup') {
+                const mins = Math.round(fCuSec / 60);
+                pauseFocus();
+                if (mins < 1) return toast('Cần tập trung ít nhất 1 phút để ghi nhận!');
+                SoundBox.chime();
+                const tk = todayKey(), ex = focusLogs[tk] || { date: tk, minutes: 0, sessions: 0 };
+                focusLogs[tk] = { date: tk, minutes: ex.minutes + mins, sessions: ex.sessions + 1 };
+                fCuSec = 0;
+                renderFocusStats(); updateFocusClockUI();
+                await saveMapItem('focusLogsMap', 'focus_logs', tk, focusLogs[tk]);
+                return toast(`Tuyệt vời! Đã lưu +${mins} phút đếm tiến! 🔥`, 'success');
+            }
             const wasWork = fPhase === 'work', tot = fDurs[fPhase] * 60, elap = manual ? Math.max(fElapsed, tot - fRemSec) : tot;
             pauseFocus();
             if (wasWork) {
@@ -2157,7 +1974,6 @@
         function renderAll() {
             updateBadges();
             renderHabits();
-            renderAnki();
             renderFocusTodos();
             renderFocusStats();
             renderQuotes();
@@ -2172,7 +1988,6 @@
             $('theme-btn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
             $('header-add-btn').addEventListener('click', () => {
                 if (activeTab === 'habits') openHabitModal();
-                else if (activeTab === 'anki') openAnkiModal();
                 else if (activeTab === 'focus') toggleFullscreen();
                 else if (activeTab === 'relapse') openRelapseModal();
                 else { resetExpenseForm(); $('e-amount').focus(); }
@@ -2276,96 +2091,6 @@
                 toggleModal('m-habit', false); renderAll(); saveMapItem('habitsMap', 'habits', item.id, item); toast('Đã lưu thói quen!', 'success');
             });
 
-            // Anki events
-            const openAnkiSet = () => { $('mas-goal').value = ankiGoal; $('mas-key').value = ankiKey; toggleModal('m-anki-set', true); };
-            $('a-goal-btn').addEventListener('click', openAnkiSet);
-            $('a-err-key-btn').addEventListener('click', openAnkiSet);
-            $('a-manual-btn').addEventListener('click', () => openAnkiModal());
-
-            async function syncFromAnkiConnect() {
-                const btn = $('a-sync-btn');
-                btn.disabled = true;
-                btn.textContent = '⏳ Đang kéo...';
-                try {
-                    const res = await fetch('http://127.0.0.1:8765', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ action: 'getNumCardsReviewedToday', version: 6 })
-                    });
-                    if (!res.ok) throw new Error('Không kết nối được AnkiConnect.');
-                    const data = await res.json();
-                    if (data.error) throw new Error(data.error);
-
-                    const cards = Math.max(0, Number(data.result) || 0);
-                    const dt = todayKey();
-                    const prev = ankiLogs[dt];
-                    const log = normAnki({
-                        date: dt,
-                        cards,
-                        minutes: prev?.minutes || 0,
-                        deck: prev?.deck || 'Anki Desktop',
-                        note: 'Đồng bộ từ AnkiConnect',
-                        source: 'ai'
-                    }, dt);
-                    ankiLogs[dt] = log;
-                    renderAll();
-                    await saveMapItem('ankiLogsMap', 'anki_logs', dt, log);
-                    toast(`✅ Đã đồng bộ ${cards} thẻ từ Anki!`, 'success');
-                } catch (err) {
-                    toast('Hãy mở Anki Desktop (đã cài AnkiConnect & thêm link web vào CORS).', 'error');
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = '🔄 Sync Anki';
-                }
-            }
-            $('a-sync-btn').addEventListener('click', syncFromAnkiConnect);
-
-            $('a-err-manual-btn').addEventListener('click', () => openAnkiModal());
-            $('mak-close').addEventListener('click', () => toggleModal('m-anki', false));
-            $('mak-cancel').addEventListener('click', () => toggleModal('m-anki', false));
-            $('mas-close').addEventListener('click', () => toggleModal('m-anki-set', false));
-            $('mas-cancel').addEventListener('click', () => toggleModal('m-anki-set', false));
-
-            $('a-dropzone').addEventListener('click', () => $('a-file').click());
-            $('a-dropzone').addEventListener('dragover', (e) => { e.preventDefault(); $('a-dropzone').classList.add('border-sky-500'); });
-            $('a-dropzone').addEventListener('dragleave', () => $('a-dropzone').classList.remove('border-sky-500'));
-            $('a-dropzone').addEventListener('drop', (e) => { e.preventDefault(); $('a-dropzone').classList.remove('border-sky-500'); handleAnkiImage(e.dataTransfer.files[0]); });
-            $('a-file').addEventListener('change', (e) => { handleAnkiImage(e.target.files[0]); e.target.value = ''; });
-            $('a-change-img').addEventListener('click', () => $('a-file').click());
-            $('a-rescan-btn').addEventListener('click', scanAnkiAI);
-            $('a-retry-btn').addEventListener('click', scanAnkiAI);
-            document.addEventListener('paste', (e) => { if (activeTab === 'anki') { const it = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/')); if (it) handleAnkiImage(it.getAsFile()); } });
-
-            $('a-ai-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const dt = $('a-ai-date').value, cards = Number($('a-ai-cards').value) || 0, mins = Number($('a-ai-mins').value) || 0, deck = $('a-ai-deck').value.trim(), mode = document.querySelector('input[name="a-save-mode"]:checked').value;
-                const ex = ankiLogs[dt];
-                const log = normAnki(mode === 'add' && ex ? { date: dt, cards: ex.cards + cards, minutes: (ex.minutes || 0) + mins, deck: deck || ex.deck, note: $('a-ai-sum').textContent, source: 'ai' } : { date: dt, cards, minutes: mins, deck, note: $('a-ai-sum').textContent, source: 'ai' }, dt);
-                ankiLogs[dt] = log; renderAll(); saveMapItem('ankiLogsMap', 'anki_logs', dt, log); toast(`Đã lưu ${log.cards} thẻ!`, 'success');
-            });
-            $('mak-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const dt = $('mak-date').value, log = normAnki({ date: dt, cards: $('mak-cards').value, minutes: $('mak-mins').value, deck: $('mak-deck').value, note: $('mak-note').value, source: 'manual' }, dt);
-                ankiLogs[dt] = log; toggleModal('m-anki', false); renderAll(); saveMapItem('ankiLogsMap', 'anki_logs', dt, log); toast('Đã lưu ngày học Anki!', 'success');
-            });
-            $('mas-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                ankiGoal = Math.max(1, Number($('mas-goal').value) || 100); ankiKey = $('mas-key').value.trim();
-                toggleModal('m-anki-set', false); renderAnki();
-                await saveField({ ankiApiKey: ankiKey, ankiGoal }, true);
-                if (activeAcc) await saveField({ ankiGoal });
-                toast('Đã lưu cài đặt Anki!', 'success');
-            });
-            $('ac-mode-month').addEventListener('click', () => { acMode = 'month'; renderAnki(); });
-            $('ac-mode-year').addEventListener('click', () => { acMode = 'year'; renderAnki(); });
-            $('ac-prev').addEventListener('click', () => { if (acMode === 'month') { if (--acM < 0) { acM = 11; acY--; } } else acY--; renderAnki(); });
-            $('ac-next').addEventListener('click', () => { if (acMode === 'month') { if (++acM > 11) { acM = 0; acY++; } } else acY++; renderAnki(); });
-            $('ac-period').addEventListener('click', () => { acY = now0.getFullYear(); acM = now0.getMonth(); renderAnki(); });
-            $('a-demo-btn').addEventListener('click', () => {
-                [0, -1, -2, -3].forEach((o, i) => { const k = fmtKey(addDays(new Date(), o)), l = normAnki({ date: k, cards: [95, 130, 110, 70][i], minutes: 20, deck: 'IELTS Core', source: 'ai' }, k); ankiLogs[k] = l; saveMapItem('ankiLogsMap', 'anki_logs', k, l); });
-                renderAll(); toast('Đã nạp dữ liệu mẫu Anki!');
-            });
-
             // Flocus events
             const toggleFullscreen = () => {
                 fFull = !fFull; const st = $('f-stage');
@@ -2385,21 +2110,58 @@
                 fDurs = { work: Math.max(1, Number($('f-cfg-work').value) || 25), short: Math.max(1, Number($('f-cfg-short').value) || 5), long: Math.max(1, Number($('f-cfg-long').value) || 15) };
                 setFPhase(fPhase); closeFocusPops(); toast('Đã cập nhật thời lượng Pomodoro!', 'success');
             });
-            $('f-mode-pomo').addEventListener('click', () => { fMode = 'pomo'; updateFocusClockUI(); });
-            $('f-mode-clock').addEventListener('click', () => { fMode = 'clock'; updateFocusClockUI(); });
+            $('f-bg-dim').addEventListener('input', (e) => {
+                fBgDim = Number(e.target.value) || 48;
+                applyFTheme(fTheme, true);
+            });
+            $('f-bg-upload').addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (!file || !file.type.startsWith('image/')) return toast('Vui lòng chọn tệp hình ảnh hợp lệ.', 'error');
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const max = 1600; let w = img.width, h = img.height;
+                        if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+                        const c = document.createElement('canvas'); c.width = w; c.height = h;
+                        c.getContext('2d').drawImage(img, 0, 0, w, h);
+                        fCustomBg = c.toDataURL('image/jpeg', 0.82);
+                        applyFTheme('custom', true);
+                        toast('🖼️ Đã đặt ảnh nền riêng của bạn!', 'success');
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+            $('f-mode-pomo').addEventListener('click', () => { pauseFocus(); fMode = 'pomo'; updateFocusClockUI(); });
+            $('f-mode-countup').addEventListener('click', () => { pauseFocus(); fMode = 'countup'; updateFocusClockUI(); });
+            $('f-mode-clock').addEventListener('click', () => { pauseFocus(); fMode = 'clock'; updateFocusClockUI(); });
             document.querySelectorAll('.f-phase-btn').forEach(b => b.addEventListener('click', () => setFPhase(b.dataset.phase)));
             $('f-start-btn').addEventListener('click', () => {
                 if (fRunning) return pauseFocus();
-                fRunning = true; fEndTs = Date.now() + fRemSec * 1000;
+                fRunning = true;
                 clearInterval(fTick);
-                fTick = setInterval(() => {
-                    const prev = fRemSec; fRemSec = Math.max(0, Math.ceil((fEndTs - Date.now()) / 1000));
-                    if (fPhase === 'work' && prev > fRemSec) fElapsed += (prev - fRemSec);
-                    updateFocusClockUI(); if (fRemSec <= 0) finishFocus(false);
-                }, 250);
+                if (fMode === 'countup') {
+                    fCuStartTs = Date.now() - fCuSec * 1000;
+                    fTick = setInterval(() => {
+                        fCuSec = Math.max(0, Math.floor((Date.now() - fCuStartTs) / 1000));
+                        updateFocusClockUI();
+                    }, 250);
+                } else {
+                    fEndTs = Date.now() + fRemSec * 1000;
+                    fTick = setInterval(() => {
+                        const prev = fRemSec; fRemSec = Math.max(0, Math.ceil((fEndTs - Date.now()) / 1000));
+                        if (fPhase === 'work' && prev > fRemSec) fElapsed += (prev - fRemSec);
+                        updateFocusClockUI(); if (fRemSec <= 0) finishFocus(false);
+                    }, 250);
+                }
                 updateFocusClockUI();
             });
-            $('f-reset-btn').addEventListener('click', () => setFPhase(fPhase));
+            $('f-reset-btn').addEventListener('click', () => {
+                if (fMode === 'countup') { pauseFocus(); fCuSec = 0; updateFocusClockUI(); }
+                else setFPhase(fPhase);
+            });
             $('f-finish-btn').addEventListener('click', () => finishFocus(true));
             $('f-todo-form').addEventListener('submit', (e) => {
                 e.preventDefault(); const t = $('f-todo-input').value.trim(); if (!t) return;
@@ -2542,7 +2304,7 @@
             }));
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { ['m-habit','m-account','m-anki','m-anki-set','m-budget','m-relapse','m-relapse-reset','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
+                if (e.key === 'Escape') { ['m-habit','m-account','m-budget','m-relapse','m-relapse-reset','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
             });
             setInterval(() => {
                 if (fMode === 'clock' || todayKey() !== fQLastDate) { updateFocusClockUI(); renderQuotes(); }
@@ -2554,7 +2316,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             $('header-date').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             applyTheme(matchMedia('(prefers-color-scheme:dark)').matches, false);
-            applyFTheme('aura');
+            loadFocusBgLocal();
+            applyFTheme(fTheme, false);
             resetExpenseForm();
             bindEvents();
             switchTab('habits');
