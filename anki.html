@@ -267,23 +267,6 @@
                                 <div id="forest-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5"></div>
                                 <p id="forest-empty-hint" class="hidden text-center text-xs text-emerald-100/70 py-14">Chưa có cây nào trong kỳ này. Hãy ôn thẻ Anki để gieo mầm cây đầu tiên nhé! 🌱</p>
                             </div>
-
-                            <!-- Khung Các Deck đã học hôm nay -->
-                            <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/10 p-4 space-y-3">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="flex items-center flex-wrap gap-2">
-                                        <span class="text-sm font-extrabold">📚 Các Deck đã học hôm nay</span>
-                                        <span id="today-decks-count" class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">0 deck</span>
-                                        <span id="forest-autosync-pill" class="px-2 py-0.5 rounded-full bg-indigo-500/35 border border-indigo-300/40 text-[10px] font-bold text-indigo-100">⚡ Tự đẩy sang Rep</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <button id="btn-sync-decks" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/30 hover:bg-emerald-500/45 border border-emerald-300/35 text-[11px] font-bold transition-all">🔄 Kéo Anki</button>
-                                        <button id="btn-goto-deck-cal" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/30 hover:bg-amber-500/45 border border-amber-300/35 text-[11px] font-bold transition-all">📅 Xem Lịch</button>
-                                    </div>
-                                </div>
-                                <div id="today-decks-list" class="flex flex-wrap gap-2"></div>
-                                <p id="today-decks-empty" class="text-xs text-emerald-100/65">Chưa có dữ liệu Deck hôm nay. Bấm <strong>🔄 Kéo Anki</strong> khi đang mở Anki Desktop hoặc thêm trong <strong>📅 Lịch Deck</strong>.</p>
-                            </div>
                         </div>
 
                         <!-- Cột phải: Chậu ươm 4 giai đoạn + Bộ sưu tập 10 loài cây -->
@@ -1505,22 +1488,6 @@
                 toast(`🌿 Đã chọn giống cây ${getSpecies(b.dataset.sp).name}!`, 'success');
             }));
 
-            // Các Deck đã học hôm nay
-            const todayLog = ankiLogs[tk];
-            const deckEntries = Object.entries(todayLog?.decks || {}).sort((a, b) => b[1] - a[1]);
-            $('today-decks-count').textContent = `${deckEntries.length} deck`;
-            $('forest-autosync-pill').classList.toggle('hidden', ankiRepetition.autoSyncRep === false);
-            $('today-decks-empty').classList.toggle('hidden', deckEntries.length > 0);
-            $('today-decks-list').innerHTML = deckEntries.map(([name, cnt], idx) => `
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs">
-                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${DECK_COLORS[idx % DECK_COLORS.length]}"></span>
-                    <span class="font-bold max-w-[180px] truncate">${esc(name)}</span>
-                    <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/30 text-emerald-100 font-extrabold text-[11px]">${cnt}</span>
-                    <button type="button" data-rdeck="${esc(name)}" title="Đưa vào bảng Repetition" class="add-deck-rep px-1.5 py-0.5 rounded-md bg-indigo-500/40 hover:bg-indigo-500/70 text-[10px] font-bold">+ Rep</button>
-                </div>
-            `).join('');
-            $('today-decks-list').querySelectorAll('.add-deck-rep').forEach(b => b.addEventListener('click', () => addDeckToRepetition(b.dataset.rdeck)));
-
             // KPI cây & badge
             $('kpi-trees-total').textContent = trees.length;
             $('kpi-trees-sub').textContent = `${carry}/${cpt} thẻ cho cây kế tiếp`;
@@ -1963,9 +1930,8 @@
 
         async function syncFromAnkiConnect(silent = false) {
             const topBtn = $('btn-sync-top');
-            const deckBtn = $('btn-sync-decks');
             if (!silent) {
-                topBtn.disabled = true; deckBtn.disabled = true;
+                topBtn.disabled = true;
                 topBtn.innerHTML = '<span>⏳</span><span class="hidden sm:inline">Đang kéo...</span>';
             }
             try {
@@ -2021,7 +1987,7 @@
                 if (!silent) toast('Hãy mở Anki Desktop (đã cài AnkiConnect & thêm link web vào CORS).', 'error');
             } finally {
                 if (!silent) {
-                    topBtn.disabled = false; deckBtn.disabled = false;
+                    topBtn.disabled = false;
                     topBtn.innerHTML = '<span>🔄</span><span class="hidden sm:inline">Sync Anki</span>';
                 }
             }
@@ -2174,8 +2140,6 @@
             document.querySelectorAll('.subtab-btn').forEach(b => b.addEventListener('click', () => switchSubtab(b.dataset.subtab)));
             $('btn-theme').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
             $('btn-sync-top').addEventListener('click', () => syncFromAnkiConnect(false));
-            $('btn-sync-decks').addEventListener('click', () => syncFromAnkiConnect(false));
-            $('btn-goto-deck-cal').addEventListener('click', () => { calSelectedDate = todayKey(); switchSubtab('calendar'); });
             $('btn-manual-top').addEventListener('click', () => openManualModal());
             $('btn-settings').addEventListener('click', openSettingsModal);
             $('btn-forest-demo').addEventListener('click', loadDemoData);
