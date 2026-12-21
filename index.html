@@ -65,32 +65,190 @@
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
 
-        <!-- Thanh chuyển 5 không gian lớn (Heading Navigation) -->
+        <!-- Thanh chuyển 6 không gian lớn (Heading Navigation) -->
         <nav aria-label="Chuyển đổi mục chính" class="w-full">
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                <button type="button" data-tab="habits" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
-                    <span>✅</span><span>Thói quen</span>
-                    <span id="badge-habits" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0/0</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <button type="button" data-tab="dashboard" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>🏠</span><span>Hôm nay</span>
+                    <span id="badge-dash" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0đ</span>
                 </button>
-                <a href="anki.html" title="Mở trang Anki riêng (anki.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-sky-950/60 hover:text-sky-600 dark:hover:text-sky-400 transition-all">
+                <button type="button" data-tab="habits" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>✅</span><span>Thói quen</span>
+                    <span id="badge-habits" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0/0</span>
+                </button>
+                <a href="anki.html" title="Mở trang AnkiForest riêng (anki.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-sky-950/60 hover:text-sky-600 dark:hover:text-sky-400 transition-all">
                     <span>⭐</span><span>Anki</span>
-                    <span id="badge-anki" class="hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400">0</span>
+                    <span id="badge-anki" class="hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400">0</span>
                     <span class="text-[10px] opacity-60">↗</span>
                 </a>
-                <button type="button" data-tab="focus" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
+                <button type="button" data-tab="focus" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>🎧</span><span>Tập trung</span>
-                    <span id="badge-focus" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
+                    <span id="badge-focus" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
                 </button>
-                <button type="button" data-tab="expense" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
+                <button type="button" data-tab="expense" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>💰</span><span>Chi tiêu</span>
-                    <span id="badge-expense" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0đ</span>
+                    <span id="badge-expense" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0đ</span>
                 </button>
-                <button type="button" data-tab="relapse" class="nav-tab col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all">
+                <button type="button" data-tab="relapse" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>🛡️</span><span>No Relapse</span>
-                    <span id="badge-relapse" class="nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0n</span>
+                    <span id="badge-relapse" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0n</span>
                 </button>
             </div>
         </nav>
+
+        <!-- ==================== TAB 0: DASHBOARD TỔNG QUAN HÔM NAY ==================== -->
+        <section id="view-dashboard" class="space-y-5">
+            <!-- Hero Card: Chào hỏi + Điểm Kỷ Luật hôm nay (0-100đ) -->
+            <div class="relative overflow-hidden rounded-3xl text-white shadow-xl border border-indigo-500/20 p-5 sm:p-7"
+                style="background: radial-gradient(circle at 12% 20%, rgba(99, 102, 241, 0.42) 0%, transparent 48%), radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.30) 0%, transparent 50%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0b1120 100%);">
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-3.5 max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-indigo-100">
+                            <span>✨ Tổng quan kỷ luật cá nhân</span>
+                            <span>•</span>
+                            <span id="d-score-rank" class="text-amber-300">Khởi động</span>
+                        </div>
+                        <div>
+                            <h2 id="d-greeting" class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-snug">Chào ngày mới!</h2>
+                            <p id="d-status-msg" class="text-xs sm:text-sm text-indigo-100/80 mt-1.5 leading-relaxed">Bắt đầu tick thói quen đầu tiên hoặc ôn vài thẻ Anki để ghi điểm hôm nay nhé.</p>
+                        </div>
+                        <!-- Thanh phân bổ 4 nguồn điểm -->
+                        <div id="d-score-breakdown" class="flex flex-wrap gap-1.5 text-[11px] font-semibold"></div>
+                        <!-- Lối tắt hành động nhanh -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <button id="d-go-focus" type="button" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 text-xs font-extrabold shadow-sm transition-all active:scale-95">🎧 Tập trung ngay</button>
+                            <a href="anki.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/35 text-emerald-100 text-xs font-bold transition-all active:scale-95">🌲 Vào AnkiForest ↗</a>
+                            <button id="d-add-habit" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all active:scale-95">+ Thói quen</button>
+                        </div>
+                    </div>
+
+                    <!-- Vòng tròn Điểm Kỷ Luật hôm nay -->
+                    <div class="flex items-center justify-center shrink-0">
+                        <div class="relative w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+                            <svg viewBox="0 0 110 110" class="w-full h-full -rotate-90 drop-shadow-lg">
+                                <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="9"/>
+                                <circle id="d-score-ring" cx="55" cy="55" r="46" fill="none" stroke="url(#dashGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" class="transition-all duration-700"/>
+                                <defs>
+                                    <linearGradient id="dashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="50%" stop-color="#818cf8"/>
+                                        <stop offset="100%" stop-color="#34d399"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span id="d-score-num" class="text-3xl sm:text-4xl font-black tabular-nums leading-none">0</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200/80 mt-1">Điểm / 100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Thẻ Tóm Tắt Toàn Hệ Sinh Thái (Bấm vào để đi thẳng tới mục tương ứng) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                <!-- Thẻ 1: Thói quen -->
+                <button type="button" data-dnav="habits" class="d-nav-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Thói quen</span><span class="text-base">✅</span></div>
+                    <div>
+                        <div id="d-val-habits" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-habits" class="h-full rounded-full bg-indigo-500 transition-all" style="width:0%"></div></div>
+                        <p id="d-sub-habits" class="text-[11px] text-slate-400 mt-1.5 truncate">0% hôm nay</p>
+                    </div>
+                </button>
+
+                <!-- Thẻ 2: AnkiForest -->
+                <a href="anki.html" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">AnkiForest ↗</span><span class="text-base">🌲</span></div>
+                    <div>
+                        <div class="flex items-baseline gap-1"><span id="d-val-anki" class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400">0</span><span id="d-goal-anki" class="text-[11px] text-slate-400">/100</span></div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-anki" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all" style="width:0%"></div></div>
+                        <p id="d-sub-anki" class="text-[11px] text-slate-400 mt-1.5 truncate">🔥 0 ngày streak</p>
+                    </div>
+                </a>
+
+                <!-- Thẻ 3: Tập trung -->
+                <button type="button" data-dnav="focus" class="d-nav-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Tập trung</span><span class="text-base">🎧</span></div>
+                    <div>
+                        <div id="d-val-focus" class="text-xl sm:text-2xl font-extrabold text-violet-600 dark:text-violet-400">0 phút</div>
+                        <p id="d-sub-focus" class="text-[11px] text-slate-400 mt-2 truncate">0 phiên • 🔥 0 ngày</p>
+                    </div>
+                </button>
+
+                <!-- Thẻ 4: Chi tiêu -->
+                <button type="button" data-dnav="expense" class="d-nav-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Chi hôm nay</span><span class="text-base">💰</span></div>
+                    <div>
+                        <div id="d-val-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 truncate">0đ</div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-expense" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+                        <p id="d-sub-expense" class="text-[11px] text-slate-400 mt-1.5 truncate">0% ngân sách tháng</p>
+                    </div>
+                </button>
+
+                <!-- Thẻ 5: No Relapse -->
+                <button type="button" data-dnav="relapse" class="d-nav-card col-span-2 md:col-span-1 text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">No Relapse</span><span class="text-base">🛡️</span></div>
+                    <div>
+                        <div id="d-nr-timer" class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums truncate">Chưa tạo</div>
+                        <p id="d-sub-relapse" class="text-[11px] text-slate-400 mt-2 truncate">Bấm để thiết lập</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Khu vực hành động nhanh 2 cột: Tick thói quen (trái) + Ghi chi tiêu & Nhiệm vụ (phải) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Cột trái: Checklist Thói quen hôm nay (1 chạm cực tiện trên cả điện thoại) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold">✅ Check-in nhanh hôm nay</h3>
+                            <p id="d-habits-hint" class="text-xs text-slate-500 dark:text-slate-400">Chạm trực tiếp vào từng thẻ để đánh dấu hoàn thành</p>
+                        </div>
+                        <button type="button" data-dnav="habits" class="d-nav-card px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-bold shrink-0">Lịch tuần →</button>
+                    </div>
+                    <div id="d-habits-list" class="space-y-2"></div>
+                    <div id="d-habits-empty" class="hidden py-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+                        <p class="text-xs font-bold text-slate-500">Bạn chưa có thói quen nào</p>
+                        <button id="d-empty-add-habit" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">+ Tạo thói quen đầu tiên</button>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ghi chi tiêu siêu tốc + Nhiệm vụ Tập trung + Quote -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Ghi chi tiêu nhanh ngay tại Dashboard -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold">⚡ Ghi nhanh khoản chi</h3>
+                            <button type="button" data-dnav="expense" class="d-nav-card text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Chi tiết →</button>
+                        </div>
+                        <form id="d-qexp-form" class="space-y-2.5">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input id="d-qexp-amt" type="number" min="1000" step="1000" required placeholder="Số tiền (vd: 35000)" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <select id="d-qexp-cat" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"></select>
+                            </div>
+                            <div class="flex gap-2">
+                                <input id="d-qexp-note" type="text" maxlength="70" placeholder="Ghi chú (vd: Cơm trưa, Cà phê...)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0 active:scale-95">Lưu chi</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Nhiệm vụ tập trung & Câu nói trong ngày -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold">🎯 Nhiệm vụ phiên Tập trung</h3>
+                            <button type="button" data-dnav="focus" class="d-nav-card text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline">Mở Flocus →</button>
+                        </div>
+                        <div id="d-focus-todos" class="space-y-1.5"></div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">💬 Cảm hứng hôm nay</span>
+                            <p id="d-quote-text" class="text-xs italic text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- ==================== TAB 1: THÓI QUEN ==================== -->
         <section id="view-habits" class="space-y-5">
@@ -918,7 +1076,7 @@
         const now0 = new Date();
         let db = null, auth = null, user = null, cloudOk = false;
         let activeAcc = null, bannerClosed = false, unsubs = [];
-        let activeTab = 'habits', confirmCb = null;
+        let activeTab = 'dashboard', confirmCb = null;
 
         // Dữ liệu đồng bộ
         let habits = [], ankiLogs = {}, focusLogs = {}, savedQuotes = [], focusTodos = [], expenses = [], relapses = [];
@@ -1161,10 +1319,10 @@
             } else {
                 const subCol = (colName, handler) => unsubs.push(onSnapshot(collection(db, 'artifacts', APP_ID, 'users', user.uid, colName), handler, () => setSyncUI('error')));
                 subCol('habits', (s) => { habits = s.docs.map(d => normHabit({ id: d.id, ...d.data() })).sort((a, b) => b.createdAt - a.createdAt); setSyncUI('synced'); updateAccUI(); renderAll(); });
-                subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); updateAccUI(); updateBadges(); });
-                subCol('focus_logs', (s) => { focusLogs = {}; s.docs.forEach(d => { const v = d.data(); const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id; if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) }; }); renderFocusStats(); updateBadges(); });
-                subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); renderExpenses(); updateBadges(); });
-                subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderRelapse(); updateBadges(); });
+                subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); updateAccUI(); renderDashboard(); updateBadges(); });
+                subCol('focus_logs', (s) => { focusLogs = {}; s.docs.forEach(d => { const v = d.data(); const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id; if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) }; }); renderFocusStats(); renderDashboard(); updateBadges(); });
+                subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); renderExpenses(); renderDashboard(); updateBadges(); });
+                subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderRelapse(); renderDashboard(); updateBadges(); });
             }
         }
 
@@ -1203,34 +1361,167 @@
         // 6. CHUYỂN TAB & BADGES
         function switchTab(tab) {
             activeTab = tab;
-            ['habits', 'focus', 'expense', 'relapse'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
+            ['dashboard', 'habits', 'focus', 'expense', 'relapse'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
             const actStyle = {
-                habits:  'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
-                focus:   'bg-violet-600 text-white shadow-md shadow-violet-500/25',
-                expense: 'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
-                relapse: 'bg-amber-600 text-white shadow-md shadow-amber-500/25'
+                dashboard: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25',
+                habits:    'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
+                focus:     'bg-violet-600 text-white shadow-md shadow-violet-500/25',
+                expense:   'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
+                relapse:   'bg-amber-600 text-white shadow-md shadow-amber-500/25'
             };
             document.querySelectorAll('.nav-tab').forEach(b => {
                 const t = b.dataset.tab, on = t === tab;
-                const spanCls = t === 'relapse' ? 'col-span-2 sm:col-span-1' : '';
-                b.className = `nav-tab ${spanCls} flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm md:text-base font-extrabold transition-all ${on ? actStyle[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.className = `nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${on ? actStyle[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
                 const badge = b.querySelector('.nav-badge');
-                if (badge) badge.className = `nav-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold ${on ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+                if (badge) badge.className = `nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold ${on ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
             });
             const addBtn = $('header-add-btn');
             const btnMap = {
-                habits:  ['+ Thói quen',   'bg-indigo-600 hover:bg-indigo-700'],
-                focus:   ['⛶ Fullscreen',  'bg-violet-600 hover:bg-violet-700'],
-                expense: ['+ Ghi chi tiêu','bg-emerald-600 hover:bg-emerald-700'],
-                relapse: ['+ No Relapse',  'bg-amber-600 hover:bg-amber-700']
+                dashboard: ['+ Thói quen',    'bg-indigo-600 hover:bg-indigo-700'],
+                habits:    ['+ Thói quen',    'bg-indigo-600 hover:bg-indigo-700'],
+                focus:     ['⛶ Fullscreen',   'bg-violet-600 hover:bg-violet-700'],
+                expense:   ['+ Ghi chi tiêu', 'bg-emerald-600 hover:bg-emerald-700'],
+                relapse:   ['+ No Relapse',   'bg-amber-600 hover:bg-amber-700']
             };
             addBtn.textContent = btnMap[tab][0];
             addBtn.className = `px-3 sm:px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 ${btnMap[tab][1]}`;
             renderAll();
         }
 
+        function computeDisciplineScore() {
+            const tk = todayKey();
+            const hTot = habits.length;
+            const hDone = habits.filter(h => h.completedDates.includes(tk)).length;
+            const hScore = hTot > 0 ? Math.round((hDone / hTot) * 40) : 0;
+
+            const aCards = ankiLogs[tk]?.cards || 0;
+            const aScore = Math.min(25, Math.round((aCards / Math.max(1, ankiGoal)) * 25));
+
+            const fMins = focusLogs[tk]?.minutes || 0;
+            const fScore = Math.min(20, Math.round((fMins / 25) * 20));
+
+            const curMonthPrefix = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}`;
+            const monthExp = expenses.filter(x => x.type === 'expense' && x.date.startsWith(curMonthPrefix)).reduce((s, x) => s + x.amount, 0);
+            const inBudget = expenseBudget <= 0 || monthExp <= expenseBudget;
+            const activeNr = relapses.find(r => r.id === nrActiveId) || relapses[0];
+            const nrCleanToday = !activeNr || !activeNr.history.some(h => fmtKey(new Date(h.endTs || 0)) === tk);
+            const bonusScore = (inBudget ? 7 : 0) + (nrCleanToday ? 8 : 0);
+
+            return {
+                total: Math.min(100, hScore + aScore + fScore + bonusScore),
+                hScore, aScore, fScore, bonusScore,
+                hDone, hTot, aCards, fMins, monthExp
+            };
+        }
+
+        function renderDashboard() {
+            const tk = todayKey();
+            const hr = new Date().getHours();
+            const s = computeDisciplineScore();
+
+            // 1. Hero Chào hỏi & Điểm Kỷ Luật
+            const greetPrefix = hr < 12 ? 'Chào buổi sáng' : hr < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
+            $('d-greeting').textContent = `${greetPrefix}${activeAcc ? ', ' + activeAcc.displayName : ''}!`;
+
+            const rank = s.total >= 90 ? '👑 Xuất sắc' : s.total >= 70 ? '🔥 Rất kỷ luật' : s.total >= 40 ? '⚡ Đang vào guồng' : '🌱 Khởi động';
+            $('d-score-rank').textContent = rank;
+            $('d-score-num').textContent = s.total;
+            $('d-score-ring').style.strokeDashoffset = (289 * (1 - s.total / 100)).toFixed(1);
+
+            const missing = [];
+            if (s.hTot > s.hDone) missing.push(`còn ${s.hTot - s.hDone} thói quen`);
+            if (s.aCards < ankiGoal) missing.push(`thiếu ${ankiGoal - s.aCards} thẻ Anki`);
+            if (s.fMins < 25) missing.push(`chưa đủ 25p tập trung`);
+            $('d-status-msg').textContent = missing.length
+                ? `Hôm nay bạn ${missing.join(', ')}. Hoàn thành thêm để chạm mốc 100đ kỷ luật nhé!`
+                : '🎉 Tuyệt đỉnh! Bạn đã hoàn thành trọn vẹn mọi mục tiêu kỷ luật trong ngày hôm nay!';
+
+            $('d-score-breakdown').innerHTML = [
+                { icon: '✅', lbl: `Thói quen ${s.hScore}/40`, ok: s.hScore >= 40 },
+                { icon: '⭐', lbl: `Anki ${s.aScore}/25`, ok: s.aScore >= 25 },
+                { icon: '🎧', lbl: `Tập trung ${s.fScore}/20`, ok: s.fScore >= 20 },
+                { icon: '🛡️', lbl: `Kiểm soát ${s.bonusScore}/15`, ok: s.bonusScore >= 15 }
+            ].map(p => `<span class="px-2.5 py-1 rounded-full border ${p.ok ? 'bg-emerald-500/25 border-emerald-300/40 text-emerald-100' : 'bg-white/10 border-white/15 text-white/80'}">${p.icon} ${p.lbl}</span>`).join('');
+
+            // 2. 5 Thẻ tóm tắt hệ sinh thái
+            const hPct = s.hTot ? Math.round((s.hDone / s.hTot) * 100) : 0;
+            $('d-val-habits').textContent = `${s.hDone}/${s.hTot}`;
+            $('d-bar-habits').style.width = `${hPct}%`;
+            $('d-sub-habits').textContent = `${hPct}% hoàn thành hôm nay`;
+
+            const aPct = Math.min(100, Math.round((s.aCards / Math.max(1, ankiGoal)) * 100));
+            const aStreak = calcStreak(Object.keys(ankiLogs).filter(k => (ankiLogs[k]?.cards || 0) > 0));
+            $('d-val-anki').textContent = s.aCards.toLocaleString('vi-VN');
+            $('d-goal-anki').textContent = `/ ${ankiGoal}`;
+            $('d-bar-anki').style.width = `${aPct}%`;
+            $('d-sub-anki').textContent = `🔥 ${aStreak} ngày streak • ${aPct}%`;
+
+            const fToday = focusLogs[tk] || { minutes: 0, sessions: 0 };
+            const fStreak = calcStreak(Object.keys(focusLogs).filter(k => (focusLogs[k]?.minutes || 0) > 0));
+            $('d-val-focus').textContent = `${fToday.minutes} phút`;
+            $('d-sub-focus').textContent = `${fToday.sessions} phiên • 🔥 ${fStreak} ngày`;
+
+            const todayExp = expenses.filter(x => x.type === 'expense' && x.date === tk).reduce((sum, x) => sum + x.amount, 0);
+            const bPct = expenseBudget > 0 ? Math.round((s.monthExp / expenseBudget) * 100) : 0;
+            $('d-val-expense').textContent = fmtVnd(todayExp);
+            $('d-bar-expense').style.width = `${Math.min(100, bPct)}%`;
+            $('d-bar-expense').className = `h-full rounded-full transition-all ${bPct >= 100 ? 'bg-rose-500' : bPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500'}`;
+            $('d-sub-expense').textContent = `${bPct}% ngân sách (${fmtShortVnd(s.monthExp)})`;
+
+            const activeNr = getActiveRelapse();
+            if (activeNr) {
+                const sec = Math.max(0, Math.floor((Date.now() - activeNr.startTs) / 1000));
+                $('d-nr-timer').textContent = fmtDurVN(sec);
+                $('d-sub-relapse').textContent = `${activeNr.emoji} ${activeNr.name}`;
+            } else {
+                $('d-nr-timer').textContent = 'Chưa tạo';
+                $('d-sub-relapse').textContent = 'Bấm để bắt đầu';
+            }
+
+            // 3. Checklist Thói quen hôm nay (1 chạm)
+            $('d-habits-empty').classList.toggle('hidden', habits.length > 0);
+            $('d-habits-hint').textContent = habits.length
+                ? `Đã xong ${s.hDone}/${s.hTot} thói quen hôm nay — chạm để đánh dấu ngay`
+                : 'Tạo thói quen mới để bắt đầu theo dõi mỗi ngày';
+            const orderedHabits = [...habits].sort((a, b) => Number(a.completedDates.includes(tk)) - Number(b.completedDates.includes(tk)));
+            $('d-habits-list').innerHTML = orderedHabits.map(h => {
+                const chk = h.completedDates.includes(tk);
+                const th = H_COLORS[h.color] || H_COLORS.indigo;
+                const st = calcStreak(h.completedDates);
+                return `<button type="button" data-dhid="${esc(h.id)}" class="d-hchk w-full flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-all active:scale-[0.99] ${chk ? 'border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 opacity-75' : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-300 dark:hover:border-indigo-700'}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-xl border-2 flex items-center justify-center text-sm font-black shrink-0 transition-all ${chk ? 'text-white border-transparent' : 'border-slate-300 dark:border-slate-600 text-transparent'}" style="${chk ? `background:${th.hex}` : ''}">✓</span>
+                        <span class="text-xl shrink-0">${esc(h.emoji)}</span>
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold truncate ${chk ? 'line-through text-slate-400' : ''}">${esc(h.name)}</div>
+                            <div class="text-[11px] text-slate-400 truncate">${esc(h.category)} • 🔥 ${st} ngày</div>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${chk ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${chk ? 'Xong' : 'Chưa'}</span>
+                </button>`;
+            }).join('');
+            $('d-habits-list').querySelectorAll('.d-hchk').forEach(b => b.addEventListener('click', () => {
+                const h = habits.find(x => x.id === b.dataset.dhid); if (!h) return;
+                const i = h.completedDates.indexOf(tk);
+                if (i >= 0) h.completedDates.splice(i, 1); else h.completedDates.push(tk);
+                renderAll(); saveMapItem('habitsMap', 'habits', h.id, h);
+            }));
+
+            // 4. Danh mục chi nhanh + Nhiệm vụ Tập trung + Câu nói
+            const qCat = $('d-qexp-cat');
+            if (qCat && !qCat.options.length) {
+                qCat.innerHTML = EXP_CATS.expense.map(c => `<option value="${esc(c.id)}">${c.icon} ${esc(c.id)}</option>`).join('');
+            }
+            const pendingTodos = focusTodos.filter(t => !t.done).slice(0, 4);
+            $('d-focus-todos').innerHTML = pendingTodos.length
+                ? pendingTodos.map(t => `<div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-violet-500 shrink-0"></span><span class="truncate">${esc(t.text)}</span></div>`).join('')
+                : '<p class="text-xs text-slate-400 py-2">Chưa có nhiệm vụ đang chờ. Bấm "Mở Flocus" để lên kế hoạch phiên học!</p>';
+            $('d-quote-text').textContent = getCurQuote().text;
+        }
+
         function updateBadges() {
             const tk = todayKey();
+            $('badge-dash').textContent = `${computeDisciplineScore().total}đ`;
             $('badge-habits').textContent = `${habits.filter(h => h.completedDates.includes(tk)).length}/${habits.length}`;
             $('badge-anki').textContent = `${ankiLogs[tk]?.cards || 0}`;
             $('badge-focus').textContent = fRunning
@@ -1883,6 +2174,7 @@
             $('nr-kpi-best').textContent = fmtDurVN(best);
             $('nr-kpi-ms').textContent = `${unlocked}/${NR_MILESTONES.length}`;
             $('badge-relapse').textContent = d > 0 ? `${d}n` : `${Math.floor(sec / 3600)}g`;
+            if ($('d-nr-timer')) $('d-nr-timer').textContent = fmtDurVN(sec);
         }
 
         function renderRelapse() {
@@ -1973,6 +2265,7 @@
 
         function renderAll() {
             updateBadges();
+            renderDashboard();
             renderHabits();
             renderFocusTodos();
             renderFocusStats();
@@ -1985,9 +2278,34 @@
         // 13. GẮN TOÀN BỘ SỰ KIỆN
         function bindEvents() {
             document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+            document.querySelectorAll('.d-nav-card').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.dnav)));
+            $('d-go-focus').addEventListener('click', () => switchTab('focus'));
+            $('d-add-habit').addEventListener('click', () => openHabitModal());
+            $('d-empty-add-habit').addEventListener('click', () => openHabitModal());
+            $('d-qexp-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amt = Number($('d-qexp-amt').value) || 0;
+                if (amt <= 0) return;
+                const tx = normExp({
+                    id: 'tx_' + Date.now(),
+                    type: 'expense',
+                    amount: amt,
+                    category: $('d-qexp-cat').value || 'Ăn uống',
+                    date: todayKey(),
+                    note: $('d-qexp-note').value.trim(),
+                    createdAt: Date.now()
+                });
+                expenses.unshift(tx);
+                expenses.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                $('d-qexp-amt').value = '';
+                $('d-qexp-note').value = '';
+                renderAll();
+                saveMapItem('expensesMap', 'expenses', tx.id, tx);
+                toast(`💸 Đã ghi chi tiêu ${fmtVnd(tx.amount)}!`, 'success');
+            });
             $('theme-btn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
             $('header-add-btn').addEventListener('click', () => {
-                if (activeTab === 'habits') openHabitModal();
+                if (activeTab === 'habits' || activeTab === 'dashboard') openHabitModal();
                 else if (activeTab === 'focus') toggleFullscreen();
                 else if (activeTab === 'relapse') openRelapseModal();
                 else { resetExpenseForm(); $('e-amount').focus(); }
@@ -2320,7 +2638,7 @@
             applyFTheme(fTheme, false);
             resetExpenseForm();
             bindEvents();
-            switchTab('habits');
+            switchTab('dashboard');
             initCloud();
         });
     </script>
