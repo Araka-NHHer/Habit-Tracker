@@ -17,6 +17,100 @@
     <style>
         .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        /* ==================== HỆ THỐNG ANIMATION HABITFLOW ==================== */
+        @keyframes viewEnter {
+            0% { opacity: 0; transform: translateY(14px) scale(0.992); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes cardPop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes auroraDriftA {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate(28px, 18px) scale(1.16); opacity: 0.85; }
+        }
+        @keyframes auroraDriftB {
+            0%, 100% { transform: translate(0, 0) scale(1.06); opacity: 0.45; }
+            50% { transform: translate(-24px, -20px) scale(0.94); opacity: 0.8; }
+        }
+        @keyframes floatSpark {
+            0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+            25% { opacity: 0.85; }
+            75% { opacity: 0.65; }
+            100% { transform: translateY(-54px) translateX(14px) scale(1.15); opacity: 0; }
+        }
+        @keyframes checkBounce {
+            0% { transform: scale(0.75); }
+            50% { transform: scale(1.16); }
+            100% { transform: scale(1); }
+        }
+        @keyframes barSheen {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(220%); }
+        }
+        @keyframes toastSlideIn {
+            0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes flameWiggle {
+            0%, 100% { transform: rotate(-4deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.12); }
+        }
+
+        /* Chuyển cảnh mượt khi đổi tab */
+        .view-animate {
+            animation: viewEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        /* Hiệu ứng nổi thẻ khi di chuột */
+        .card-lift {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -10px rgba(99, 102, 241, 0.22);
+        }
+        /* Ánh sáng cực quang chuyển động */
+        .aurora-orb-a { animation: auroraDriftA 9s ease-in-out infinite; }
+        .aurora-orb-b { animation: auroraDriftB 11s ease-in-out infinite; }
+        .hero-spark { animation: floatSpark 5.5s ease-in-out infinite; }
+        .check-pop { animation: checkBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .flame-anim { display: inline-block; animation: flameWiggle 1.9s ease-in-out infinite; transform-origin: bottom center; }
+
+        /* Ánh sáng chạy lướt trên thanh tiến độ */
+        .bar-shimmer { position: relative; overflow: hidden; }
+        .bar-shimmer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+            animation: barSheen 2.4s ease-in-out infinite;
+        }
+
+        /* Hộp thoại & thông báo bật lên có độ nảy */
+        #m-habit:not(.hidden) > div,
+        #m-account:not(.hidden) > div,
+        #m-budget:not(.hidden) > div,
+        #m-relapse:not(.hidden) > div,
+        #m-relapse-reset:not(.hidden) > div,
+        #m-confirm:not(.hidden) > div {
+            animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .toast-enter { animation: toastSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* Tôn trọng cài đặt giảm chuyển động của hệ điều hành */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300">
@@ -101,6 +195,10 @@
             <!-- Hero Card: Chào hỏi + Điểm Kỷ Luật hôm nay (0-100đ) -->
             <div class="relative overflow-hidden rounded-3xl text-white shadow-xl border border-indigo-500/20 p-5 sm:p-7"
                 style="background: radial-gradient(circle at 12% 20%, rgba(99, 102, 241, 0.42) 0%, transparent 48%), radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.30) 0%, transparent 50%), linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0b1120 100%);">
+                <!-- Luồng sáng cực quang & hạt lơ lửng -->
+                <div class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full bg-indigo-500/30 blur-3xl aurora-orb-a"></div>
+                <div class="pointer-events-none absolute -bottom-24 -right-12 w-72 h-72 rounded-full bg-emerald-400/25 blur-3xl aurora-orb-b"></div>
+                <div id="d-particles" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
                 <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="space-y-3.5 max-w-xl">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-indigo-100">
@@ -148,27 +246,27 @@
             <!-- 5 Thẻ Tóm Tắt Toàn Hệ Sinh Thái (Bấm vào để đi thẳng tới mục tương ứng) -->
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                 <!-- Thẻ 1: Thói quen -->
-                <button type="button" data-dnav="habits" class="d-nav-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                <button type="button" data-dnav="habits" class="d-nav-card card-lift text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Thói quen</span><span class="text-base">✅</span></div>
                     <div>
                         <div id="d-val-habits" class="text-xl sm:text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-habits" class="h-full rounded-full bg-indigo-500 transition-all" style="width:0%"></div></div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-habits" class="bar-shimmer h-full rounded-full bg-indigo-500 transition-all duration-500" style="width:0%"></div></div>
                         <p id="d-sub-habits" class="text-[11px] text-slate-400 mt-1.5 truncate">0% hôm nay</p>
                     </div>
                 </button>
 
                 <!-- Thẻ 2: AnkiForest -->
-                <a href="anki.html" class="text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                <a href="anki.html" class="card-lift text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">AnkiForest ↗</span><span class="text-base">🌲</span></div>
                     <div>
                         <div class="flex items-baseline gap-1"><span id="d-val-anki" class="text-xl sm:text-2xl font-extrabold text-sky-600 dark:text-sky-400">0</span><span id="d-goal-anki" class="text-[11px] text-slate-400">/100</span></div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-anki" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all" style="width:0%"></div></div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-anki" class="bar-shimmer h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-500" style="width:0%"></div></div>
                         <p id="d-sub-anki" class="text-[11px] text-slate-400 mt-1.5 truncate">🔥 0 ngày streak</p>
                     </div>
                 </a>
 
                 <!-- Thẻ 3: Tập trung -->
-                <button type="button" data-dnav="focus" class="d-nav-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                <button type="button" data-dnav="focus" class="d-nav-card card-lift text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Tập trung</span><span class="text-base">🎧</span></div>
                     <div>
                         <div id="d-val-focus" class="text-xl sm:text-2xl font-extrabold text-violet-600 dark:text-violet-400">0 phút</div>
@@ -177,17 +275,17 @@
                 </button>
 
                 <!-- Thẻ 4: Chi tiêu -->
-                <button type="button" data-dnav="expense" class="d-nav-card text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                <button type="button" data-dnav="expense" class="d-nav-card card-lift text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Chi hôm nay</span><span class="text-base">💰</span></div>
                     <div>
                         <div id="d-val-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 truncate">0đ</div>
-                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-expense" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-expense" class="bar-shimmer h-full rounded-full bg-emerald-500 transition-all duration-500" style="width:0%"></div></div>
                         <p id="d-sub-expense" class="text-[11px] text-slate-400 mt-1.5 truncate">0% ngân sách tháng</p>
                     </div>
                 </button>
 
                 <!-- Thẻ 5: No Relapse -->
-                <button type="button" data-dnav="relapse" class="d-nav-card col-span-2 md:col-span-1 text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                <button type="button" data-dnav="relapse" class="d-nav-card card-lift col-span-2 md:col-span-1 text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
                     <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">No Relapse</span><span class="text-base">🛡️</span></div>
                     <div>
                         <div id="d-nr-timer" class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums truncate">Chưa tạo</div>
@@ -268,27 +366,35 @@
                 </div>
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                     <div class="flex justify-between items-center mb-2"><span class="text-[11px] font-bold uppercase text-slate-500">Tuần đang xem</span><span>📊</span></div>
-                    <div><div id="h-week-rate" class="text-2xl sm:text-3xl font-extrabold">0%</div><p class="text-xs text-slate-400 mt-1">Tỷ lệ hoàn thành</p></div>
+                    <div><div class="text-2xl sm:text-3xl font-extrabold"><span id="h-week-rate">0%</span></div><p class="text-xs text-slate-400 mt-1">Tỷ lệ hoàn thành</p></div>
                 </div>
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between items-center mb-2"><span class="text-[11px] font-bold uppercase text-slate-500">Tổng tích lũy</span><span>✨</span></div>
-                    <div><div class="text-2xl sm:text-3xl font-extrabold"><span id="h-total-checks">0</span> <span class="text-xs font-normal text-slate-400">lần</span></div><p class="text-xs text-slate-400 mt-1">Tất cả thói quen</p></div>
+                    <div class="flex justify-between items-center mb-2"><span class="text-[11px] font-bold uppercase text-slate-500">Tổng check-in</span><span>✨</span></div>
+                    <div><div class="text-2xl sm:text-3xl font-extrabold"><span id="h-total-checks">0</span></div><p class="text-xs text-slate-400 mt-1">Tất cả thời gian</p></div>
                 </div>
             </div>
 
-            <!-- Thanh lọc danh mục & chuyển tuần -->
-            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Thanh lọc danh mục & chuyển tuần / tháng / năm -->
+            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div id="h-cat-filters" class="flex flex-wrap items-center gap-1.5"></div>
-                <div class="flex items-center justify-end gap-2">
-                    <button id="h-prev-week" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">◀</button>
-                    <button id="h-week-label" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold min-w-[145px]">Tuần này</button>
-                    <button id="h-next-week" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">▶</button>
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+                    <!-- Bộ chuyển chế độ xem Tuần / Tháng / Năm -->
+                    <div class="inline-grid grid-cols-3 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                        <button id="h-view-week" type="button" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-indigo-600 dark:text-indigo-400">Tuần</button>
+                        <button id="h-view-month" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-500">Tháng</button>
+                        <button id="h-view-year" type="button" class="px-2.5 py-1.5 rounded-lg text-slate-500">Năm</button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button id="h-prev-week" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">◀</button>
+                        <button id="h-week-label" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold min-w-[140px]">Tuần này</button>
+                        <button id="h-next-week" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">▶</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Danh sách thói quen theo tuần -->
+            <!-- Danh sách thói quen (Hỗ trợ xem theo Tuần / Tháng / Năm) -->
             <div class="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-                <div class="min-w-[660px] space-y-2.5">
+                <div id="h-table-wrap" class="min-w-[660px] space-y-2.5">
                     <div id="h-week-header" class="grid grid-cols-[minmax(220px,1.5fr)_repeat(7,48px)_64px] items-center gap-2 px-4 text-[11px] font-bold uppercase text-slate-400"></div>
                     <div id="h-list" class="space-y-2.5"></div>
                     <div id="h-empty" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
@@ -655,6 +761,8 @@
                 <!-- Thẻ Đồng hồ Đếm Tiến (Count-Up Hero Card) -->
                 <div class="relative overflow-hidden rounded-3xl text-white shadow-xl border border-white/10 p-5 sm:p-8 space-y-6"
                     style="background: radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.32) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.28) 0%, transparent 52%), linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #090d16 100%);">
+                    <div class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-amber-400/20 blur-3xl aurora-orb-a"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl aurora-orb-b"></div>
 
                     <!-- Tiêu đề mục tiêu & nút Sửa / Xóa -->
                     <div class="relative z-10 flex flex-wrap items-start justify-between gap-3">
@@ -721,10 +829,13 @@
                             <button id="nr-sos-close" type="button" class="text-xs px-2 py-0.5 rounded bg-white/10">Đóng</button>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                            <div class="sm:col-span-5 flex flex-col items-center justify-center p-3 rounded-xl bg-black/25 border border-white/10 text-center space-y-1.5">
-                                <div id="nr-breathe-cue" class="text-base font-extrabold text-amber-300">Hít sâu (4s)</div>
-                                <div id="nr-breathe-sec" class="text-3xl font-black tabular-nums">4</div>
-                                <button id="nr-breathe-btn" type="button" class="px-3 py-1 rounded-lg bg-white text-slate-900 text-[11px] font-extrabold">Bắt đầu hít thở</button>
+                            <div class="sm:col-span-5 flex flex-col items-center justify-center p-3 rounded-xl bg-black/25 border border-white/10 text-center space-y-2">
+                                <div id="nr-breathe-ring" class="w-20 h-20 rounded-full border-2 border-amber-300/60 bg-amber-400/15 flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out shadow-inner">
+                                    <div id="nr-breathe-sec" class="text-2xl font-black tabular-nums leading-none">4</div>
+                                    <div class="text-[9px] uppercase tracking-wider text-amber-200/80 font-bold mt-0.5">giây</div>
+                                </div>
+                                <div id="nr-breathe-cue" class="text-xs sm:text-sm font-extrabold text-amber-300">Hít sâu (4s)</div>
+                                <button id="nr-breathe-btn" type="button" class="px-3 py-1 rounded-lg bg-white text-slate-900 text-[11px] font-extrabold active:scale-95">Bắt đầu hít thở</button>
                             </div>
                             <ul class="sm:col-span-7 text-xs text-white/90 space-y-1.5 list-disc pl-4">
                                 <li>Đặt điện thoại xuống, đứng dậy uống ngay 1 ly nước mát.</li>
@@ -946,6 +1057,8 @@
     </div>
 
     <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+    <!-- Canvas vẽ hiệu ứng pháo giấy & tia sáng lấp lánh -->
+    <canvas id="fx-canvas" class="fixed inset-0 z-[60] pointer-events-none"></canvas>
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script type="module">
@@ -1083,7 +1196,7 @@
         let ankiGoal = 100, expenseBudget = 5000000;
 
         // Trạng thái UI từng tab
-        let hCat = 'Tất cả', hWeekOff = 0, hSelEmoji = H_EMOJIS[0], hSelColor = 'indigo';
+        let hCat = 'Tất cả', hViewMode = 'week', hWeekOff = 0, hMonthOff = 0, hYearOff = 0, hSelEmoji = H_EMOJIS[0], hSelColor = 'indigo';
         let hcMode = 'month', hcY = now0.getFullYear(), hcM = now0.getMonth(), hcFilter = 'all';
         let fTheme = 'starry_peak', fCustomBg = '', fBgDim = 48;
         let fMode = 'pomo', fPhase = 'work', fDurs = { work: 25, short: 5, long: 15 };
@@ -1092,8 +1205,9 @@
         let fTodoCollapsed = false, fActiveTodoId = null, fQOff = 0, fQLastDate = '', fPinnedQ = null;
         let eY = now0.getFullYear(), eM = now0.getMonth(), eFormType = 'expense', eCatFilter = 'all';
         let nrActiveId = null, nrSelEmoji = NR_EMOJIS[0], nrMsgIdx = 0, nrBreatheInt = null;
+        let lastDisplayedScore = 0;
 
-        // 4. TIỆN ÍCH CHUNG (NGÀY, TIỀN TỆ, BẢO MẬT, TOAST)
+        // 4. TIỆN ÍCH CHUNG (NGÀY, TIỀN TỆ, BẢO MẬT, TOAST & HIỆU ỨNG FX)
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
         const pad2 = (n) => String(n).padStart(2, '0');
         const fmtKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -1108,20 +1222,162 @@
         const toast = (msg, type = 'info') => {
             const el = document.createElement('div');
             const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
-            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all ${cls}`;
+            el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${cls}`;
             el.textContent = msg;
             $('toast-box').appendChild(el);
-            setTimeout(() => el.remove(), 3000);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px) scale(0.96)';
+                setTimeout(() => el.remove(), 280);
+            }, 2900);
         };
 
-        const toggleModal = (id, open) => { const el = $(id); el.classList.toggle('hidden', !open); el.classList.toggle('flex', open); };
-        const confirmAction = (title, msg, cb) => { $('mc-title').textContent = title; $('mc-msg').textContent = msg; confirmCb = cb; toggleModal('m-confirm', true); };
+        // Động cơ hiệu ứng Canvas nhẹ (Pháo giấy ăn mừng & tia sáng khi bấm tick)
+        const FX = (() => {
+            const canvas = $('fx-canvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let particles = [], raf = null;
+            const palette = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#38bdf8', '#a855f7'];
+            const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        async function sha256(str) {
-            if (crypto?.subtle) {
-                const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-                return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+            const resize = () => {
+                if (!canvas) return;
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            const loop = () => {
+                if (!ctx || !particles.length) { raf = null; if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.g;
+                    p.vx *= 0.985;
+                    p.rot += p.vr;
+                    p.life -= p.decay;
+                    if (p.life <= 0) { particles.splice(i, 1); continue; }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    if (p.shape === 'dot') {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+                    }
+                    ctx.restore();
+                }
+                raf = requestAnimationFrame(loop);
+            };
+
+            const kick = () => { if (!raf && particles.length) raf = requestAnimationFrame(loop); };
+
+            // Tia sáng nổ nhẹ ngay tại điểm vừa bấm tick
+            const sparkles = (x, y, color = '#6366f1') => {
+                if (!ctx || reduced()) return;
+                resize();
+                for (let i = 0; i < 16; i++) {
+                    const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+                    const spd = 2.2 + Math.random() * 3.8;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 1.2,
+                        g: 0.14,
+                        size: 4 + Math.random() * 4,
+                        rot: Math.random() * 6,
+                        vr: (Math.random() - 0.5) * 0.25,
+                        color: i % 3 === 0 ? '#fde047' : color,
+                        shape: i % 2 === 0 ? 'dot' : 'rect',
+                        life: 1,
+                        decay: 0.032 + Math.random() * 0.02
+                    });
+                }
+                kick();
+            };
+
+            // Pháo giấy ăn mừng toàn màn hình
+            const confetti = () => {
+                if (!ctx || reduced()) return;
+                resize();
+                const cx = window.innerWidth / 2, cy = Math.min(260, window.innerHeight * 0.32);
+                for (let i = 0; i < 65; i++) {
+                    const ang = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+                    const spd = 4.5 + Math.random() * 7.5;
+                    particles.push({
+                        x: cx + (Math.random() - 0.5) * 120,
+                        y: cy + (Math.random() - 0.5) * 30,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 2,
+                        g: 0.19,
+                        size: 7 + Math.random() * 6,
+                        rot: Math.random() * 6,
+                        vr: (Math.random() - 0.5) * 0.28,
+                        color: palette[i % palette.length],
+                        shape: i % 4 === 0 ? 'dot' : 'rect',
+                        life: 1,
+                        decay: 0.011 + Math.random() * 0.008
+                    });
+                }
+                kick();
+            };
+
+            return { sparkles, confetti };
+        })();
+
+        // Cuộn số mượt cho Điểm Kỷ Luật
+        function animateNumber(el, fromVal, toVal, dur = 480) {
+            if (!el) return;
+            if (fromVal === toVal || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                el.textContent = toVal;
+                return;
             }
+            const start = performance.now();
+            const step = (now) => {
+                const p = Math.min(1, (now - start) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(fromVal + (toVal - fromVal) * eased);
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+
+        // Tạo các hạt ánh sáng lơ lửng trong Hero Dashboard
+        function spawnDashboardParticles() {
+            const box = $('d-particles');
+            if (!box) return;
+            box.innerHTML = Array.from({ length: 12 }, (_, i) => {
+                const left = (i * 23 + 9) % 92, top = 22 + ((i * 31) % 68), dur = 4.5 + (i % 4) * 1.2, del = (i % 5) * 0.85;
+                return `<span class="hero-spark absolute w-1.5 h-1.5 rounded-full bg-indigo-200/80 shadow-[0_0_8px_rgba(165,180,252,0.9)]" style="left:${left}%;top:${top}%;animation-duration:${dur}s;animation-delay:${del}s"></span>`;
+            }).join('');
+        }
+
+        const toggleModal = (id, open) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !open);
+            el.classList.toggle('flex', open);
+        };
+        const confirmAction = (title, msg, cb) => {
+            $('mc-title').textContent = title;
+            $('mc-msg').textContent = msg;
+            confirmCb = cb;
+            toggleModal('m-confirm', true);
+        };
+        async function sha256(str) {
+            try {
+                if (window.crypto?.subtle) {
+                    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch {}
             let h = 2166136261;
             for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
             return (h >>> 0).toString(16).padStart(16, '0');
@@ -1361,7 +1617,16 @@
         // 6. CHUYỂN TAB & BADGES
         function switchTab(tab) {
             activeTab = tab;
-            ['dashboard', 'habits', 'focus', 'expense', 'relapse'].forEach(t => $(`view-${t}`).classList.toggle('hidden', t !== tab));
+            ['dashboard', 'habits', 'focus', 'expense', 'relapse'].forEach(t => {
+                const sec = $(`view-${t}`);
+                const show = t === tab;
+                sec.classList.toggle('hidden', !show);
+                if (show) {
+                    sec.classList.remove('view-animate');
+                    void sec.offsetWidth; // Kích hoạt lại animation chuyển tab mượt
+                    sec.classList.add('view-animate');
+                }
+            });
             const actStyle = {
                 dashboard: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25',
                 habits:    'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
@@ -1425,7 +1690,8 @@
 
             const rank = s.total >= 90 ? '👑 Xuất sắc' : s.total >= 70 ? '🔥 Rất kỷ luật' : s.total >= 40 ? '⚡ Đang vào guồng' : '🌱 Khởi động';
             $('d-score-rank').textContent = rank;
-            $('d-score-num').textContent = s.total;
+            animateNumber($('d-score-num'), lastDisplayedScore, s.total);
+            lastDisplayedScore = s.total;
             $('d-score-ring').style.strokeDashoffset = (289 * (1 - s.total / 100)).toFixed(1);
 
             const missing = [];
@@ -1488,23 +1754,34 @@
                 const chk = h.completedDates.includes(tk);
                 const th = H_COLORS[h.color] || H_COLORS.indigo;
                 const st = calcStreak(h.completedDates);
-                return `<button type="button" data-dhid="${esc(h.id)}" class="d-hchk w-full flex items-center justify-between gap-3 p-3 rounded-xl border text-left transition-all active:scale-[0.99] ${chk ? 'border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/40 dark:bg-emerald-950/20 opacity-75' : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-300 dark:hover:border-indigo-700'}">
+                return `<button type="button" data-dhid="${esc(h.id)}" class="d-hchk w-full flex items-center justify-between gap-3 p-3 rounded-xl border transition-all active:scale-[0.98] ${chk ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70' : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'}">
                     <div class="flex items-center gap-3 min-w-0">
-                        <span class="w-8 h-8 rounded-xl border-2 flex items-center justify-center text-sm font-black shrink-0 transition-all ${chk ? 'text-white border-transparent' : 'border-slate-300 dark:border-slate-600 text-transparent'}" style="${chk ? `background:${th.hex}` : ''}">✓</span>
-                        <span class="text-xl shrink-0">${esc(h.emoji)}</span>
-                        <div class="min-w-0">
-                            <div class="text-xs sm:text-sm font-bold truncate ${chk ? 'line-through text-slate-400' : ''}">${esc(h.name)}</div>
-                            <div class="text-[11px] text-slate-400 truncate">${esc(h.category)} • 🔥 ${st} ngày</div>
+                        <div class="w-9 h-9 rounded-xl ${th.soft} flex items-center justify-center text-base shrink-0">${esc(h.emoji)}</div>
+                        <div class="min-w-0 text-left">
+                            <div class="text-xs sm:text-sm font-bold truncate ${chk ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${esc(h.name)}</div>
+                            <div class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5"><span>${esc(h.category)}</span><span>• <span class="${st > 0 ? 'flame-anim' : ''}">🔥</span> ${st} ngày</span></div>
                         </div>
                     </div>
-                    <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${chk ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${chk ? 'Xong' : 'Chưa'}</span>
+                    <span class="w-7 h-7 rounded-lg border-2 flex items-center justify-center text-xs font-black shrink-0 ${chk ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-600 text-transparent'}">✓</span>
                 </button>`;
             }).join('');
-            $('d-habits-list').querySelectorAll('.d-hchk').forEach(b => b.addEventListener('click', () => {
+            $('d-habits-list').querySelectorAll('.d-hchk').forEach(b => b.addEventListener('click', (ev) => {
                 const h = habits.find(x => x.id === b.dataset.dhid); if (!h) return;
+                const th = H_COLORS[h.color] || H_COLORS.indigo;
                 const i = h.completedDates.indexOf(tk);
-                if (i >= 0) h.completedDates.splice(i, 1); else h.completedDates.push(tk);
+                const nowChecked = i < 0;
+                if (nowChecked) {
+                    h.completedDates.push(tk);
+                    const rect = b.getBoundingClientRect();
+                    FX.sparkles(ev.clientX || (rect.left + 28), ev.clientY || (rect.top + rect.height / 2), th.hex);
+                } else {
+                    h.completedDates.splice(i, 1);
+                }
                 renderAll(); saveMapItem('habitsMap', 'habits', h.id, h);
+                if (nowChecked && habits.length > 0 && habits.every(x => x.completedDates.includes(tk))) {
+                    FX.confetti();
+                    toast('🎉 Xuất sắc! Bạn đã hoàn thành 100% thói quen hôm nay!', 'success');
+                }
             }));
 
             // 4. Danh mục chi nhanh + Nhiệm vụ Tập trung + Câu nói
@@ -1593,10 +1870,12 @@
             $('h-best-streak').textContent = bestSt;
             $('h-total-checks').textContent = totalChk;
 
-            const validW = wd.filter(d => !d.isFuture);
-            let wDone = 0;
-            habits.forEach(h => validW.forEach(d => { if (h.completedDates.includes(d.key)) wDone++; }));
-            $('h-week-rate').textContent = `${validW.length * tot ? Math.round(wDone / (validW.length * tot) * 100) : 0}%`;
+            // Tính nhãn & tỷ lệ kỳ đang xem theo chế độ Tuần / Tháng / Năm
+            const vmOn = 'px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-indigo-600 dark:text-indigo-400';
+            const vmOff = 'px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200';
+            $('h-view-week').className = hViewMode === 'week' ? vmOn : vmOff;
+            $('h-view-month').className = hViewMode === 'month' ? vmOn : vmOff;
+            $('h-view-year').className = hViewMode === 'year' ? vmOn : vmOff;
 
             $('h-cat-filters').innerHTML = H_CATS.map(c => {
                 const cnt = c === 'Tất cả' ? tot : habits.filter(h => h.category === c).length;
@@ -1605,41 +1884,177 @@
             }).join('');
             $('h-cat-filters').querySelectorAll('.h-cat').forEach(b => b.addEventListener('click', () => { hCat = b.dataset.c; renderHabits(); }));
 
-            const range = `${wd[0].day}/${wd[0].mon} - ${wd[6].day}/${wd[6].mon}`;
-            $('h-week-label').textContent = hWeekOff === 0 ? `Tuần này (${range})` : range;
-            $('h-week-header').innerHTML = `<div>Thói quen</div>${wd.map(d => `<div class="text-center py-1 rounded-xl ${d.isToday ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400' : ''}"><div>${d.sn}</div><div class="text-xs font-extrabold">${d.day}</div></div>`).join('')}<div class="text-center">Sửa</div>`;
-
             const list = hCat === 'Tất cả' ? habits : habits.filter(h => h.category === hCat);
             $('h-empty').classList.toggle('hidden', list.length > 0);
-            $('h-list').innerHTML = list.map(h => {
-                const th = H_COLORS[h.color] || H_COLORS.indigo, st = calcStreak(h.completedDates);
-                const cells = wd.map(d => {
-                    const chk = h.completedDates.includes(d.key);
-                    const style = chk ? `background:${th.hex};border-color:${th.hex}` : '';
-                    const cls = chk ? 'text-white shadow-sm' : d.isFuture ? 'border-dashed border-slate-200 dark:border-slate-800 text-slate-300 dark:text-slate-700 cursor-not-allowed' : d.isToday ? 'border-indigo-400 bg-indigo-50/40 dark:bg-indigo-950/30 text-indigo-400' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-300';
-                    return `<div class="flex justify-center"><button type="button" data-hid="${esc(h.id)}" data-dk="${d.key}" data-fut="${d.isFuture ? 1 : 0}" style="${style}" class="h-chk w-10 h-10 rounded-xl border-2 font-extrabold flex items-center justify-center transition-transform active:scale-90 ${cls}">${chk ? '✓' : '•'}</button></div>`;
-                }).join('');
-                return `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm px-4 py-3 grid grid-cols-[minmax(220px,1.5fr)_repeat(7,48px)_64px] items-center gap-2">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl ${th.soft} flex items-center justify-center text-xl shrink-0">${esc(h.emoji)}</div>
-                        <div class="min-w-0"><div class="text-sm font-bold truncate">${esc(h.name)}</div><div class="flex items-center gap-1.5 text-[11px] text-slate-400 truncate"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">${esc(h.category)}</span><span class="text-amber-500 font-bold">🔥 ${st} ngày</span>${h.note ? `<span class="truncate">• ${esc(h.note)}</span>` : ''}</div></div>
-                    </div>
-                    ${cells}
-                    <div class="flex justify-center gap-1">
-                        <button type="button" data-ed="${esc(h.id)}" class="h-ed p-1.5 rounded-lg text-slate-400 hover:text-indigo-600">✏️</button>
-                        <button type="button" data-dl="${esc(h.id)}" class="h-dl p-1.5 rounded-lg text-slate-400 hover:text-rose-600">🗑️</button>
-                    </div>
-                </div>`;
-            }).join('');
+            const tableWrap = $('h-table-wrap');
 
-            $('h-list').querySelectorAll('.h-chk').forEach(b => b.addEventListener('click', () => {
+            if (hViewMode === 'week') {
+                const validW = wd.filter(d => !d.isFuture);
+                let wDone = 0;
+                habits.forEach(h => validW.forEach(d => { if (h.completedDates.includes(d.key)) wDone++; }));
+                $('h-week-rate').textContent = `${validW.length * tot ? Math.round(wDone / (validW.length * tot) * 100) : 0}%`;
+
+                const range = `${wd[0].day}/${wd[0].mon} - ${wd[6].day}/${wd[6].mon}`;
+                $('h-week-label').textContent = hWeekOff === 0 ? `Tuần này (${range})` : range;
+                tableWrap.className = 'min-w-[660px] space-y-2.5';
+                $('h-week-header').className = 'grid grid-cols-[minmax(220px,1.5fr)_repeat(7,48px)_64px] items-center gap-2 px-4 text-[11px] font-bold uppercase text-slate-400';
+                $('h-week-header').innerHTML = `<div>Thói quen</div>${wd.map(d => `<div class="text-center py-1 rounded-xl ${d.isToday ? 'bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400' : ''}"><div>${d.sn}</div><div class="text-xs font-extrabold">${d.day}</div></div>`).join('')}<div class="text-center">Sửa</div>`;
+
+                $('h-list').innerHTML = list.map(h => {
+                    const th = H_COLORS[h.color] || H_COLORS.indigo, st = calcStreak(h.completedDates);
+                    const cells = wd.map(d => {
+                        const chk = h.completedDates.includes(d.key);
+                        const style = chk ? `background:${th.hex};border-color:${th.hex}` : '';
+                        const cls = chk ? 'text-white shadow-sm' : d.isFuture ? 'border-dashed border-slate-200 dark:border-slate-800 text-slate-300 dark:text-slate-700 cursor-not-allowed' : d.isToday ? 'border-indigo-400 bg-indigo-50/40 dark:bg-indigo-950/30 text-indigo-400' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-300';
+                        return `<div class="flex justify-center"><button type="button" data-hid="${esc(h.id)}" data-dk="${d.key}" data-fut="${d.isFuture ? 1 : 0}" style="${style}" class="h-chk w-10 h-10 rounded-xl border-2 font-extrabold flex items-center justify-center transition-transform active:scale-90 ${cls}">${chk ? '✓' : '•'}</button></div>`;
+                    }).join('');
+                    return `<div class="grid grid-cols-[minmax(220px,1.5fr)_repeat(7,48px)_64px] items-center gap-2 bg-white dark:bg-slate-900 rounded-2xl p-3 sm:px-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl ${th.soft} flex items-center justify-center text-lg shrink-0">${esc(h.emoji)}</div>
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold truncate">${esc(h.name)}</div>
+                                <div class="text-[11px] text-slate-400 flex items-center gap-1.5 mt-0.5"><span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">${esc(h.category)}</span><span><span class="${st > 0 ? 'flame-anim' : ''}">🔥</span> ${st} ngày</span></div>
+                            </div>
+                        </div>
+                        ${cells}
+                        <div class="flex justify-center gap-1">
+                            <button type="button" data-ed="${esc(h.id)}" class="h-ed p-1.5 text-slate-400 hover:text-indigo-600">✏️</button>
+                            <button type="button" data-dl="${esc(h.id)}" class="h-dl p-1.5 text-slate-400 hover:text-rose-600">🗑️</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            } else if (hViewMode === 'month') {
+                const targetD = new Date(now0.getFullYear(), now0.getMonth() + hMonthOff, 1);
+                const mY = targetD.getFullYear(), mIdx = targetD.getMonth(), dim = new Date(mY, mIdx + 1, 0).getDate();
+                const mDays = [];
+                for (let d = 1; d <= dim; d++) {
+                    const key = `${mY}-${pad2(mIdx + 1)}-${pad2(d)}`;
+                    mDays.push({ d, key, isToday: key === tk, isFuture: key > tk });
+                }
+                const validM = mDays.filter(d => !d.isFuture);
+                let mDone = 0;
+                habits.forEach(h => validM.forEach(d => { if (h.completedDates.includes(d.key)) mDone++; }));
+                $('h-week-rate').textContent = `${validM.length * tot ? Math.round(mDone / (validM.length * tot) * 100) : 0}%`;
+                $('h-week-label').textContent = `Tháng ${mIdx + 1}/${mY}`;
+
+                tableWrap.className = 'min-w-[820px] space-y-2';
+                $('h-week-header').className = 'hidden';
+                $('h-list').innerHTML = list.map(h => {
+                    const th = H_COLORS[h.color] || H_COLORS.indigo, st = calcStreak(h.completedDates);
+                    const doneCnt = validM.filter(d => h.completedDates.includes(d.key)).length;
+                    const rate = validM.length ? Math.round((doneCnt / validM.length) * 100) : 0;
+                    const sqs = mDays.map(d => {
+                        const chk = h.completedDates.includes(d.key);
+                        const style = chk ? `background:${th.hex};border-color:${th.hex}` : '';
+                        const cls = chk ? 'text-white' : d.isFuture ? 'border-dashed border-slate-200 dark:border-slate-800 text-slate-300 dark:text-slate-700 cursor-not-allowed' : d.isToday ? 'border-indigo-500 ring-1 ring-indigo-400 text-indigo-600 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-400 hover:border-slate-400';
+                        return `<button type="button" title="${fmtVnDate(d.key)}" data-hid="${esc(h.id)}" data-dk="${d.key}" data-fut="${d.isFuture ? 1 : 0}" style="${style}" class="h-chk h-7 rounded-md border text-[10px] font-bold flex items-center justify-center transition-transform active:scale-90 ${cls}">${d.d}</button>`;
+                    }).join('');
+                    return `<div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-9 h-9 rounded-xl ${th.soft} flex items-center justify-center text-base shrink-0">${esc(h.emoji)}</div>
+                                <div class="min-w-0">
+                                    <div class="text-sm font-bold truncate">${esc(h.name)}</div>
+                                    <div class="text-[11px] text-slate-400 flex items-center gap-2"><span class="font-semibold">${esc(h.category)}</span><span>🔥 ${st} ngày</span><span class="font-bold text-slate-600 dark:text-slate-300">${doneCnt}/${validM.length} ngày (${rate}%)</span></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-ed="${esc(h.id)}" class="h-ed p-1.5 text-slate-400 hover:text-indigo-600">✏️</button>
+                                <button type="button" data-dl="${esc(h.id)}" class="h-dl p-1.5 text-slate-400 hover:text-rose-600">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="grid gap-1" style="grid-template-columns: repeat(${dim}, minmax(20px, 1fr))">${sqs}</div>
+                    </div>`;
+                }).join('');
+            } else {
+                // Chế độ xem theo NĂM kiểu HabitBox: Thẻ màu đặc sắc + lưới 7x53 ô vuông trắng sáng
+                const y = now0.getFullYear() + hYearOff;
+                const jan1 = new Date(y, 0, 1), dec31 = new Date(y, 11, 31), startPad = (jan1.getDay() + 6) % 7;
+                const allDays = [];
+                let yValid = 0, yDone = 0;
+                for (let c = new Date(jan1); c <= dec31; c = addDays(c, 1)) {
+                    const key = fmtKey(c), isFuture = key > tk;
+                    if (!isFuture) yValid++;
+                    allDays.push({ key, isFuture, isToday: key === tk });
+                }
+                habits.forEach(h => allDays.forEach(d => { if (!d.isFuture && h.completedDates.includes(d.key)) yDone++; }));
+                $('h-week-rate').textContent = `${yValid * tot ? Math.round(yDone / (yValid * tot) * 100) : 0}%`;
+                $('h-week-label').textContent = `Năm ${y}`;
+
+                tableWrap.className = 'w-full space-y-3.5';
+                $('h-week-header').className = 'hidden';
+                $('h-list').innerHTML = list.map(h => {
+                    const th = H_COLORS[h.color] || H_COLORS.indigo, st = calcStreak(h.completedDates);
+                    const doneCnt = allDays.filter(d => !d.isFuture && h.completedDates.includes(d.key)).length;
+                    const rate = yValid ? Math.round((doneCnt / yValid) * 100) : 0;
+                    const doneToday = h.completedDates.includes(tk);
+                    const cells = '<span class="w-[11px] h-[11px]"></span>'.repeat(startPad) + allDays.map(d => {
+                        const chk = h.completedDates.includes(d.key);
+                        const cls = chk
+                            ? 'bg-white shadow-[0_0_4px_rgba(255,255,255,0.65)]'
+                            : d.isFuture
+                                ? 'bg-black/15'
+                                : 'bg-white/25 hover:bg-white/50';
+                        return `<button type="button" title="${fmtVnDate(d.key)}${chk ? ' ✓' : ''}" data-hid="${esc(h.id)}" data-dk="${d.key}" data-fut="${d.isFuture ? 1 : 0}" class="h-chk w-[11px] h-[11px] rounded-[2.5px] transition-transform hover:scale-125 ${d.isToday ? 'ring-1 ring-white ring-offset-1 ring-offset-transparent' : ''} ${cls}"></button>`;
+                    }).join('');
+                    return `<div class="rounded-2xl p-4 sm:p-5 text-white shadow-lg space-y-3.5 transition-all" style="background: linear-gradient(135deg, ${th.hex} 0%, ${th.hex}dd 100%);">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl shrink-0 shadow-inner">${esc(h.emoji)}</div>
+                                <div class="min-w-0">
+                                    <button type="button" data-focus-hid="${esc(h.id)}" class="h-focus-btn text-left text-base sm:text-lg font-extrabold truncate leading-tight hover:underline block max-w-full">${esc(h.name)}</button>
+                                    <div class="text-[11px] text-white/85 font-semibold flex items-center flex-wrap gap-2 mt-0.5">
+                                        <span>${esc(h.category)}</span>
+                                        <span>• 🔥 ${st} ngày</span>
+                                        <span>• ${doneCnt}/${yValid} ngày (${rate}%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" data-focus-hid="${esc(h.id)}" title="Xem chi tiết cả năm của riêng thói quen này" class="h-focus-btn px-2.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold">📊 Xem riêng</button>
+                                <button type="button" data-ed="${esc(h.id)}" title="Sửa" class="h-ed p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs">✏️</button>
+                                <button type="button" data-dl="${esc(h.id)}" title="Xóa" class="h-dl p-1.5 rounded-lg bg-white/15 hover:bg-rose-500/70 text-xs">🗑️</button>
+                                <button type="button" data-hid="${esc(h.id)}" data-dk="${tk}" data-fut="0" title="${doneToday ? 'Đã hoàn thành hôm nay' : 'Đánh dấu hoàn thành hôm nay'}"
+                                    class="h-chk w-9 h-9 rounded-full border-2 border-white flex items-center justify-center text-sm font-black transition-all active:scale-90 ${doneToday ? 'bg-white text-slate-900 shadow-md' : 'bg-white/10 hover:bg-white/25 text-transparent'}">✓</button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto pb-1">
+                            <div class="inline-grid grid-flow-col grid-rows-7 gap-[4px] min-w-max">${cells}</div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            $('h-list').querySelectorAll('.h-chk').forEach(b => b.addEventListener('click', (ev) => {
                 if (b.dataset.fut === '1') return toast('Chưa đến ngày này!');
                 const h = habits.find(x => x.id === b.dataset.hid); if (!h) return;
+                const th = H_COLORS[h.color] || H_COLORS.indigo;
                 const i = h.completedDates.indexOf(b.dataset.dk);
-                if (i >= 0) h.completedDates.splice(i, 1); else h.completedDates.push(b.dataset.dk);
+                const nowChecked = i < 0;
+                if (nowChecked) {
+                    h.completedDates.push(b.dataset.dk);
+                    const rect = b.getBoundingClientRect();
+                    FX.sparkles(ev.clientX || (rect.left + rect.width / 2), ev.clientY || (rect.top + rect.height / 2), th.hex);
+                } else {
+                    h.completedDates.splice(i, 1);
+                }
                 renderAll(); saveMapItem('habitsMap', 'habits', h.id, h);
+                const freshBtn = $('h-list').querySelector(`.h-chk[data-hid="${CSS.escape(h.id)}"][data-dk="${b.dataset.dk}"]`);
+                if (nowChecked && freshBtn) freshBtn.classList.add('check-pop');
+                if (nowChecked && b.dataset.dk === tk && habits.length > 0 && habits.every(x => x.completedDates.includes(tk))) {
+                    FX.confetti();
+                    toast('🎉 Tuyệt vời! Đã hoàn thành tất cả thói quen hôm nay!', 'success');
+                }
             }));
             $('h-list').querySelectorAll('.h-ed').forEach(b => b.addEventListener('click', () => openHabitModal(habits.find(x => x.id === b.dataset.ed))));
+            $('h-list').querySelectorAll('.h-focus-btn').forEach(b => b.addEventListener('click', () => {
+                hcFilter = b.dataset.focusHid;
+                hcMode = 'year';
+                hcY = now0.getFullYear() + hYearOff;
+                renderHabitCharts();
+                $('hc-period').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                toast('📊 Đang xem biểu đồ & heatmap cả năm của riêng thói quen này!', 'success');
+            }));
             $('h-list').querySelectorAll('.h-dl').forEach(b => b.addEventListener('click', () => {
                 const h = habits.find(x => x.id === b.dataset.dl); if (!h) return;
                 confirmAction('Xóa thói quen?', `Xóa "${h.name}" cùng toàn bộ lịch sử?`, () => {
@@ -1947,6 +2362,7 @@
                 focusLogs[tk] = { date: tk, minutes: ex.minutes + mins, sessions: ex.sessions + 1 };
                 fCuSec = 0;
                 renderFocusStats(); updateFocusClockUI();
+                FX.confetti();
                 await saveMapItem('focusLogsMap', 'focus_logs', tk, focusLogs[tk]);
                 return toast(`Tuyệt vời! Đã lưu +${mins} phút đếm tiến! 🔥`, 'success');
             }
@@ -1959,6 +2375,7 @@
                 const tk = todayKey(), ex = focusLogs[tk] || { date: tk, minutes: 0, sessions: 0 };
                 focusLogs[tk] = { date: tk, minutes: ex.minutes + mins, sessions: ex.sessions + 1 };
                 renderFocusStats();
+                FX.confetti();
                 await saveMapItem('focusLogsMap', 'focus_logs', tk, focusLogs[tk]);
                 toast(`Tuyệt vời! +${mins} phút tập trung! 🔥`, 'success');
                 setFPhase('short');
@@ -2254,6 +2671,7 @@
             if ($('nr-breathe-btn')) $('nr-breathe-btn').textContent = 'Bắt đầu hít thở';
             if ($('nr-breathe-cue')) $('nr-breathe-cue').textContent = 'Hít sâu (4s)';
             if ($('nr-breathe-sec')) $('nr-breathe-sec').textContent = '4';
+            if ($('nr-breathe-ring')) $('nr-breathe-ring').style.transform = 'scale(1)';
         }
 
         // 12. SÁNG / TỐI & RENDER TỔNG
@@ -2388,9 +2806,27 @@
             }));
 
             // Habits events
-            $('h-prev-week').addEventListener('click', () => { hWeekOff--; renderHabits(); });
-            $('h-next-week').addEventListener('click', () => { hWeekOff++; renderHabits(); });
-            $('h-week-label').addEventListener('click', () => { hWeekOff = 0; renderHabits(); });
+            $('h-view-week').addEventListener('click', () => { hViewMode = 'week'; renderHabits(); });
+            $('h-view-month').addEventListener('click', () => { hViewMode = 'month'; renderHabits(); });
+            $('h-view-year').addEventListener('click', () => { hViewMode = 'year'; renderHabits(); });
+            $('h-prev-week').addEventListener('click', () => {
+                if (hViewMode === 'week') hWeekOff--;
+                else if (hViewMode === 'month') hMonthOff--;
+                else hYearOff--;
+                renderHabits();
+            });
+            $('h-next-week').addEventListener('click', () => {
+                if (hViewMode === 'week') hWeekOff++;
+                else if (hViewMode === 'month') hMonthOff++;
+                else hYearOff++;
+                renderHabits();
+            });
+            $('h-week-label').addEventListener('click', () => {
+                if (hViewMode === 'week') hWeekOff = 0;
+                else if (hViewMode === 'month') hMonthOff = 0;
+                else hYearOff = 0;
+                renderHabits();
+            });
             $('h-empty-add').addEventListener('click', () => openHabitModal());
             $('hc-mode-month').addEventListener('click', () => { hcMode = 'month'; renderHabitCharts(); });
             $('hc-mode-year').addEventListener('click', () => { hcMode = 'year'; renderHabitCharts(); });
@@ -2562,13 +2998,23 @@
             $('nr-sos-close').addEventListener('click', () => { $('nr-sos-panel').classList.add('hidden'); stopBreathingGuide(); });
             $('nr-breathe-btn').addEventListener('click', () => {
                 if (nrBreatheInt) return stopBreathingGuide();
-                const steps = ['Hít sâu (4s)', 'Giữ hơi (4s)', 'Thở chậm (4s)', 'Thả lỏng (4s)'];
+                const steps = [
+                    { cue: 'Hít sâu (4s)',  scale: 'scale(1.22)' },
+                    { cue: 'Giữ hơi (4s)',  scale: 'scale(1.22)' },
+                    { cue: 'Thở chậm (4s)', scale: 'scale(0.84)' },
+                    { cue: 'Thả lỏng (4s)', scale: 'scale(0.95)' }
+                ];
                 let stepIdx = 0, secLeft = 4;
                 $('nr-breathe-btn').textContent = 'Dừng lại';
-                $('nr-breathe-cue').textContent = steps[0]; $('nr-breathe-sec').textContent = '4';
+                $('nr-breathe-cue').textContent = steps[0].cue; $('nr-breathe-sec').textContent = '4';
+                if ($('nr-breathe-ring')) $('nr-breathe-ring').style.transform = steps[0].scale;
                 nrBreatheInt = setInterval(() => {
-                    if (--secLeft <= 0) { stepIdx = (stepIdx + 1) % steps.length; secLeft = 4; }
-                    $('nr-breathe-cue').textContent = steps[stepIdx];
+                    if (--secLeft <= 0) {
+                        stepIdx = (stepIdx + 1) % steps.length;
+                        secLeft = 4;
+                        if ($('nr-breathe-ring')) $('nr-breathe-ring').style.transform = steps[stepIdx].scale;
+                    }
+                    $('nr-breathe-cue').textContent = steps[stepIdx].cue;
                     $('nr-breathe-sec').textContent = String(secLeft);
                 }, 1000);
             });
@@ -2636,6 +3082,7 @@
             applyTheme(matchMedia('(prefers-color-scheme:dark)').matches, false);
             loadFocusBgLocal();
             applyFTheme(fTheme, false);
+            spawnDashboardParticles();
             resetExpenseForm();
             bindEvents();
             switchTab('dashboard');
