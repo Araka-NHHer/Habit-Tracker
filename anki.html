@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AnkiForest — Khu Rừng Anki, Lịch Deck & Spaced Repetition</title>
+    <title>AnkiForest — Khu Rừng Anki, Lịch Deck, Repetition & Thành Tựu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
         .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
 
-        /* Hiệu ứng cây đung đưa theo gió */
+        /* Animation dùng chung cho khu rừng & các loài cây nạp từ trees.js */
         @keyframes treeSway {
             0%, 100% { transform: rotate(-2.2deg); }
             50% { transform: rotate(2.4deg); }
@@ -42,28 +42,22 @@
             0%, 100% { opacity: 0.45; transform: scale(0.95); }
             50% { opacity: 0.9; transform: scale(1.08); }
         }
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1) skewX(-2deg); opacity: 0.92; }
+            50% { transform: scaleY(1.08) skewX(2.5deg); opacity: 1; }
+        }
+        @keyframes lanternSwing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
 
-        .tree-sway {
-            transform-box: fill-box;
-            transform-origin: bottom center;
-            animation: treeSway 4.2s ease-in-out infinite;
-        }
-        .sprout-pulse {
-            transform-box: fill-box;
-            transform-origin: bottom center;
-            animation: sproutPulse 2.6s ease-in-out infinite;
-        }
-        .forest-particle {
-            animation: floatParticle 6s ease-in-out infinite;
-        }
-        .tree-pop {
-            animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .aura-pulse {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: auraGlow 2.4s ease-in-out infinite;
-        }
+        .tree-sway { transform-box: fill-box; transform-origin: bottom center; animation: treeSway 4.2s ease-in-out infinite; }
+        .sprout-pulse { transform-box: fill-box; transform-origin: bottom center; animation: sproutPulse 2.6s ease-in-out infinite; }
+        .forest-particle { animation: floatParticle 6s ease-in-out infinite; }
+        .tree-pop { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .aura-pulse { transform-box: fill-box; transform-origin: center; animation: auraGlow 2.4s ease-in-out infinite; }
+        .flame-flicker { transform-box: fill-box; transform-origin: bottom center; animation: flameFlicker 1.6s ease-in-out infinite; }
+        .lantern-swing { transform-box: fill-box; transform-origin: top center; animation: lanternSwing 2.8s ease-in-out infinite; }
 
         /* Gáy lò xo cho Lịch để bàn */
         .spiral-ring {
@@ -132,7 +126,6 @@
 
         <!-- 4 THẺ KPI TỔNG QUAN -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <!-- KPI 1: Thẻ hôm nay -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <div class="flex justify-between items-center mb-1.5">
                     <span class="text-[11px] font-bold uppercase text-slate-500">Hôm nay</span>
@@ -147,7 +140,6 @@
                 </div>
             </div>
 
-            <!-- KPI 2: Khu rừng Anki -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                 <div class="flex justify-between items-center mb-1.5"><span class="text-[11px] font-bold uppercase text-slate-500">Tổng số cây</span><span>🌳</span></div>
                 <div>
@@ -158,7 +150,6 @@
                 </div>
             </div>
 
-            <!-- KPI 3: Chuỗi ngày học -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                 <div class="flex justify-between items-center mb-1.5"><span class="text-[11px] font-bold uppercase text-slate-500">Chuỗi Anki</span><span>🔥</span></div>
                 <div>
@@ -169,7 +160,6 @@
                 </div>
             </div>
 
-            <!-- KPI 4: Lịch Repetition -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
                 <div class="flex justify-between items-center mb-1.5"><span class="text-[11px] font-bold uppercase text-slate-500">Cần ôn hôm nay</span><span>🧠</span></div>
                 <div>
@@ -179,33 +169,36 @@
             </div>
         </section>
 
-        <!-- THANH CHUYỂN 5 KHÔNG GIAN BÊN TRONG ANKI -->
+        <!-- THANH CHUYỂN 6 KHÔNG GIAN BÊN TRONG ANKI -->
         <nav aria-label="Chuyển đổi mục trong AnkiForest" class="w-full">
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <button type="button" data-subtab="forest" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>🌲</span><span>Khu rừng</span>
-                    <span id="tab-badge-forest" class="subtab-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+                    <span id="tab-badge-forest" class="subtab-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
                 </button>
                 <button type="button" data-subtab="calendar" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>📅</span><span>Lịch Deck</span>
-                    <span id="tab-badge-cal" class="subtab-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+                    <span id="tab-badge-cal" class="subtab-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
                 </button>
                 <button type="button" data-subtab="repetition" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>🧠</span><span>Repetition</span>
-                    <span id="tab-badge-rep" class="subtab-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+                    <span id="tab-badge-rep" class="subtab-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
+                </button>
+                <button type="button" data-subtab="achievements" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                    <span>🏆</span><span>Thành tựu</span>
+                    <span id="tab-badge-ach" class="subtab-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold">0</span>
                 </button>
                 <button type="button" data-subtab="charts" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>📈</span><span>Biểu đồ</span>
                 </button>
-                <button type="button" data-subtab="ai" class="subtab-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                <button type="button" data-subtab="ai" class="subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>📸</span><span>AI Quét ảnh</span>
                 </button>
             </div>
         </nav>
 
-        <!-- ==================== SUBTAB 1: KHU RỪNG ANKI FOREST (3D ISOMETRIC) ==================== -->
+        <!-- ==================== SUBTAB 1: KHU RỪNG ANKI FOREST (NẠP CÂY TỪ trees.js) ==================== -->
         <section id="sub-forest" class="space-y-5">
-            <!-- Sân khấu Khu rừng 3D -->
             <div class="relative overflow-hidden rounded-3xl border border-emerald-900/50 shadow-xl text-white"
                 style="background: radial-gradient(circle at 20% 15%, rgba(16,185,129,0.22) 0%, transparent 45%), radial-gradient(circle at 80% 85%, rgba(251,191,36,0.14) 0%, transparent 50%), linear-gradient(160deg, #0d2620 0%, #113028 52%, #091a16 100%);">
 
@@ -216,28 +209,26 @@
                     <!-- Thanh điều khiển trên Khu rừng -->
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div>
-                            <h2 id="forest-stage-title" class="text-lg sm:text-xl font-extrabold tracking-tight flex items-center gap-2">
-                                <span>🏝️ Khu rừng Anki</span>
-                            </h2>
+                            <div class="flex items-center flex-wrap gap-2">
+                                <h2 id="forest-stage-title" class="text-lg sm:text-xl font-extrabold tracking-tight">🏝️ Khu rừng Anki</h2>
+                                <span id="trees-module-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-300/35 text-amber-200">🧩 Chờ gắn trees.js</span>
+                            </div>
                             <p id="forest-stage-sub" class="text-xs text-emerald-100/75 mt-0.5">Mỗi 100 thẻ ôn tập trồng được 1 cây trưởng thành</p>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
-                            <!-- Chọn kỳ xem -->
                             <div class="inline-grid grid-cols-3 p-1 rounded-xl bg-black/30 border border-white/10 text-[11px] font-bold">
                                 <button id="forest-period-month" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950">Tháng</button>
                                 <button id="forest-period-year" type="button" class="px-2.5 py-1 rounded-lg text-white/75">Năm</button>
                                 <button id="forest-period-all" type="button" class="px-2.5 py-1 rounded-lg text-white/75">Tất cả</button>
                             </div>
 
-                            <!-- Lùi / Tiến kỳ -->
                             <div id="forest-nav-wrap" class="flex items-center gap-1">
                                 <button id="forest-prev" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">◀</button>
                                 <button id="forest-period-lbl" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold min-w-[105px] text-center">Tháng này</button>
                                 <button id="forest-next" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">▶</button>
                             </div>
 
-                            <!-- Chuyển Đảo 3D / Ô lưới -->
                             <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-black/30 border border-white/10 text-[11px] font-bold">
                                 <button id="forest-view-iso" type="button" class="px-2.5 py-1 rounded-lg bg-white text-slate-900">🏝️ Đảo 3D</button>
                                 <button id="forest-view-grid" type="button" class="px-2.5 py-1 rounded-lg text-white/75">📋 Ô lưới</button>
@@ -248,39 +239,36 @@
                     <!-- Thanh thông tin cây đang chọn -->
                     <div id="forest-selected-info" class="px-3.5 py-2.5 rounded-2xl bg-black/30 backdrop-blur-md border border-white/10 text-xs text-emerald-50 flex flex-wrap items-center justify-between gap-2">
                         <span>🌱 Bấm vào bất kỳ cây nào trên miếng đất 3D để xem ngày trồng, loài cây & các Deck đã học.</span>
-                        <button id="btn-forest-demo" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/35 text-[11px] font-bold text-emerald-100 transition-all">
-                            ✨ Nạp dữ liệu mẫu xem thử
-                        </button>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="btn-remix-forest" type="button" title="Phân bổ lại loài cây ngẫu nhiên cho từng ngày trong khu rừng hiện tại" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[11px] font-bold text-amber-100 transition-all">
+                                🌈 Random lại rừng cũ
+                            </button>
+                            <button id="btn-forest-demo" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/35 text-[11px] font-bold text-emerald-100 transition-all">
+                                ✨ Nạp mẫu xem thử
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Bố cục 2 cột: Đảo đất 3D (trái) + Chậu ươm & Chọn loài cây (phải) -->
+                    <!-- Bố cục 2 cột: Đảo đất 3D (trái) + Chậu ươm & Bộ sưu tập cây nạp từ trees.js (phải) -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                        <!-- Cột trái: Đảo đất 3D Isometric / Grid -->
                         <div class="lg:col-span-8 space-y-3">
-                            <!-- Chế độ Đảo đất 3D Isometric -->
-                            <div id="forest-iso-wrap" class="rounded-2xl bg-[#102923]/90 border border-emerald-400/15 p-2 sm:p-4 overflow-x-auto flex items-center justify-center min-h-[340px]">
-                                <!-- SVG miếng đất 3D được vẽ bằng JS -->
-                            </div>
+                            <div id="forest-iso-wrap" class="rounded-2xl bg-[#102923]/90 border border-emerald-400/15 p-2 sm:p-4 overflow-x-auto flex items-center justify-center min-h-[340px]"></div>
 
-                            <!-- Chế độ Ô lưới -->
                             <div id="forest-grid-wrap" class="hidden rounded-2xl bg-black/25 border border-white/10 p-4 min-h-[340px]">
                                 <div id="forest-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5"></div>
                                 <p id="forest-empty-hint" class="hidden text-center text-xs text-emerald-100/70 py-14">Chưa có cây nào trong kỳ này. Hãy ôn thẻ Anki để gieo mầm cây đầu tiên nhé! 🌱</p>
                             </div>
                         </div>
 
-                        <!-- Cột phải: Chậu ươm 4 giai đoạn + Bộ sưu tập 10 loài cây -->
                         <div class="lg:col-span-4 space-y-4">
                             <!-- Chậu ươm hiện tại -->
                             <div class="rounded-2xl bg-black/30 backdrop-blur-md border border-white/12 p-4 text-center space-y-3">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="font-bold text-emerald-300">🌱 Chậu ươm hiện tại</span>
-                                    <span id="nursery-species-name" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold">Thông Xanh</span>
+                                <div class="flex items-center justify-between gap-1 text-xs">
+                                    <span id="nursery-mode-lbl" class="font-bold text-emerald-300 truncate">🎲 Cây hôm nay</span>
+                                    <span id="nursery-species-name" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold truncate">Mầm Chờ</span>
                                 </div>
 
-                                <div id="nursery-svg-box" class="w-32 h-32 mx-auto rounded-2xl bg-gradient-to-b from-emerald-500/15 to-black/30 border border-emerald-400/20 flex items-center justify-center">
-                                    <!-- SVG 4 giai đoạn nảy mầm -->
-                                </div>
+                                <div id="nursery-svg-box" class="w-32 h-32 mx-auto rounded-2xl bg-gradient-to-b from-emerald-500/15 to-black/30 border border-emerald-400/20 flex items-center justify-center"></div>
 
                                 <div class="space-y-1.5">
                                     <div class="flex items-center justify-between text-xs font-bold">
@@ -292,15 +280,24 @@
                                     </div>
                                     <p id="nursery-next-tip" class="text-[11px] text-emerald-100/70">Cần thêm 100 thẻ để thu hoạch 1 cây mới!</p>
                                 </div>
+
+                                <button id="btn-reroll-today" type="button" class="w-full py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-amber-200 transition-all active:scale-95">
+                                    🎲 Đổi giống cây random cho hôm nay
+                                </button>
                             </div>
 
-                            <!-- Bộ sưu tập 10 loài cây -->
+                            <!-- Bộ sưu tập loài cây (tự động đọc danh sách từ trees.js) -->
                             <div class="rounded-2xl bg-black/30 backdrop-blur-md border border-white/12 p-4 space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">🌿 Chọn giống cây (10)</span>
-                                    <span class="text-[10px] text-white/60">Mở khóa theo số cây</span>
+                                    <span id="species-total-title" class="text-xs font-extrabold uppercase tracking-wider text-emerald-200">🌿 Bộ sưu tập cây</span>
+                                    <span id="species-unlocked-lbl" class="text-[10px] font-bold text-amber-300">0/0 đã mở</span>
                                 </div>
-                                <div id="species-picker" class="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto custom-scroll pr-1"></div>
+                                <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/35 border border-white/10 text-[10px] font-bold">
+                                    <button id="pmode-daily" type="button" class="py-1.5 px-1 rounded-lg transition-all">🎲 Theo ngày</button>
+                                    <button id="pmode-pertree" type="button" class="py-1.5 px-1 rounded-lg transition-all">🌈 Từng cây</button>
+                                    <button id="pmode-manual" type="button" class="py-1.5 px-1 rounded-lg transition-all">📌 Tự chọn</button>
+                                </div>
+                                <div id="species-picker" class="grid grid-cols-2 gap-2 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
                             </div>
                         </div>
                     </div>
@@ -311,15 +308,10 @@
         <!-- ==================== SUBTAB 2: LỊCH DECK ĐỂ BÀN LÒ XO ==================== -->
         <section id="sub-calendar" class="hidden space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <!-- Cột trái: Lịch để bàn lò xo cam–trắng -->
                 <div class="lg:col-span-7">
                     <div class="relative pt-3">
-                        <!-- Hàng khoen lò xo trên đỉnh lịch -->
                         <div id="cal-rings" class="relative z-20 flex items-center justify-around px-6 -mb-3 pointer-events-none"></div>
-
-                        <!-- Tờ lịch để bàn -->
                         <div class="rounded-2xl overflow-hidden shadow-xl border border-orange-200/80 dark:border-slate-700 bg-white dark:bg-slate-900">
-                            <!-- Thanh cam tiêu đề tháng -->
                             <div class="bg-gradient-to-r from-orange-500 via-orange-500 to-amber-500 text-white px-4 sm:px-5 pt-5 pb-3.5 flex items-center justify-between gap-2">
                                 <button id="cal-prev" type="button" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center font-extrabold transition-all">◀</button>
                                 <div class="text-center">
@@ -334,15 +326,12 @@
                                 </div>
                             </div>
 
-                            <!-- Hàng thứ trong tuần -->
                             <div class="grid grid-cols-7 bg-amber-400/90 dark:bg-orange-950/90 text-orange-950 dark:text-amber-200 text-[11px] sm:text-xs font-extrabold text-center py-2 border-b border-orange-200 dark:border-slate-800">
                                 <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div class="text-rose-700 dark:text-rose-400">CN</div>
                             </div>
 
-                            <!-- Lưới ngày -->
                             <div id="cal-grid" class="grid grid-cols-7 divide-x divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900"></div>
 
-                            <!-- Chân đế lịch màu cam -->
                             <div class="h-4 bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 flex items-center justify-end px-4">
                                 <span class="text-[9px] font-black tracking-widest text-white/80 uppercase">ANKIFOREST DESK CALENDAR</span>
                             </div>
@@ -350,7 +339,6 @@
                     </div>
                 </div>
 
-                <!-- Cột phải: Nhật ký chi tiết các Deck trong ngày đang chọn -->
                 <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
                     <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                         <div>
@@ -364,7 +352,6 @@
                         </div>
                     </div>
 
-                    <!-- Danh sách Deck trong ngày -->
                     <div id="cal-deck-list" class="space-y-2.5 max-h-72 overflow-y-auto custom-scroll"></div>
                     <div id="cal-deck-empty" class="hidden py-8 text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 space-y-1">
                         <div class="text-2xl">📭</div>
@@ -372,7 +359,6 @@
                         <p class="text-[11px] text-slate-400">Thêm nhanh Deck ở khung bên dưới hoặc bấm Sync Anki.</p>
                     </div>
 
-                    <!-- Thêm nhanh Deck cho ngày đang chọn -->
                     <form id="cal-quick-deck-form" class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
                         <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">+ Thêm nhanh Deck vào ngày đang chọn</label>
                         <div class="flex gap-2">
@@ -405,7 +391,6 @@
                     </div>
                 </div>
 
-                <!-- Thanh bật/tắt Tự động đồng bộ từ Anki sang Repetition -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200/70 dark:border-indigo-900/60 text-xs">
                     <label class="flex items-center justify-between gap-2 cursor-pointer">
                         <div>
@@ -423,7 +408,6 @@
                     </label>
                 </div>
 
-                <!-- Thanh bộ lọc trạng thái -->
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" data-rfilter="all" class="rep-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold">Tất cả <span id="rcnt-all" class="opacity-70">0</span></button>
                     <button type="button" data-rfilter="overdue" class="rep-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold">🔴 Quá hạn <span id="rcnt-overdue" class="opacity-70">0</span></button>
@@ -432,7 +416,6 @@
                     <button type="button" data-rfilter="mastered" class="rep-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold">🏆 Thành thạo <span id="rcnt-mastered" class="opacity-70">0</span></button>
                 </div>
 
-                <!-- Danh sách các mục Spaced Repetition -->
                 <div id="rep-list" class="space-y-2.5"></div>
                 <div id="rep-empty" class="hidden py-10 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-2">
                     <div class="text-3xl">🧠</div>
@@ -441,7 +424,6 @@
                 </div>
             </div>
 
-            <!-- Khung Cài đặt Thông báo nhắc học (Browser Notification + Chuông) -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -472,71 +454,144 @@
             </div>
         </section>
 
-        <!-- ==================== SUBTAB 4: BIỂU ĐỒ & HEATMAP ==================== -->
+        <!-- ==================== SUBTAB 4: THÀNH TỰU (ACHIEVEMENTS) ==================== -->
+        <section id="sub-achievements" class="hidden space-y-5">
+            <div class="relative overflow-hidden rounded-3xl text-white shadow-xl border border-amber-500/25 p-5 sm:p-7"
+                style="background: radial-gradient(circle at 12% 18%, rgba(245,158,11,0.34) 0%, transparent 48%), radial-gradient(circle at 88% 82%, rgba(168,85,247,0.30) 0%, transparent 52%), linear-gradient(135deg, #111827 0%, #1e1b4b 55%, #0f172a 100%);">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2.5 max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/35 text-xs font-extrabold text-amber-200">
+                            <span id="ach-rank-icon">🌱</span>
+                            <span id="ach-rank-title">Tập Sự Thẻ Nhớ</span>
+                            <span>•</span>
+                            <span id="ach-total-xp" class="text-white">0 XP</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black tracking-tight">🏆 Bảng Vàng Thành Tựu AnkiForest</h2>
+                        <p id="ach-next-hint" class="text-xs sm:text-sm text-indigo-100/80 leading-relaxed">Chinh phục kỷ lục trong ngày (500–1.500 thẻ), huyền thoại 100.000 thẻ dài hạn và bộ sưu tập cây đặc sắc!</p>
+                        <div class="space-y-1 pt-1">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span id="ach-unlock-summary">Đã mở khóa: 0 / 34 thành tựu</span>
+                                <span id="ach-unlock-pct" class="text-amber-300">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                                <div id="ach-overall-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-fuchsia-400 transition-all duration-500" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 shrink-0">
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 text-center min-w-[96px]">
+                            <div class="text-[10px] font-bold uppercase text-amber-200/80">Kỷ lục 1 ngày</div>
+                            <div id="ach-stat-maxday" class="text-xl sm:text-2xl font-black mt-1 tabular-nums">0</div>
+                            <div class="text-[10px] text-white/65">thẻ</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 text-center min-w-[96px]">
+                            <div class="text-[10px] font-bold uppercase text-sky-200/80">Tổng tích lũy</div>
+                            <div id="ach-stat-total" class="text-xl sm:text-2xl font-black mt-1 tabular-nums">0</div>
+                            <div class="text-[10px] text-white/65">thẻ</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3 text-center min-w-[96px]">
+                            <div class="text-[10px] font-bold uppercase text-emerald-200/80">Đa dạng cây</div>
+                            <div id="ach-stat-species" class="text-xl sm:text-2xl font-black mt-1 tabular-nums">0/0</div>
+                            <div class="text-[10px] text-white/65">loài</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-acat="all" class="ach-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold">Tất cả</button>
+                    <button type="button" data-acat="daily" class="ach-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold">⚡ Kỷ lục 1 ngày</button>
+                    <button type="button" data-acat="lifetime" class="ach-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold">🏔️ Dài hạn (100K+)</button>
+                    <button type="button" data-acat="streak" class="ach-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold">🔥 Chuỗi ngày</button>
+                    <button type="button" data-acat="creative" class="ach-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold">✨ Rừng & Sáng tạo</button>
+                </div>
+                <select id="ach-status-filter" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    <option value="all">Hiện tất cả</option>
+                    <option value="unlocked">Chỉ đã mở khóa ✓</option>
+                    <option value="locked">Chỉ đang chinh phục</option>
+                </select>
+            </div>
+
+            <div id="ach-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </section>
+
+        <!-- ==================== SUBTAB 5: BIỂU ĐỒ & HEATMAP ==================== -->
         <section id="sub-charts" class="hidden space-y-5">
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                    <h2 class="text-base font-bold">📈 Biểu đồ số thẻ & Anki Review Heatmap</h2>
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold">📈 Biểu đồ & Anki Review Heatmap</h2>
+                        <p class="text-xs text-slate-500">Theo dõi xu hướng ôn thẻ từng ngày trong tháng hoặc cả năm</p>
+                    </div>
                     <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
                         <button id="ac-mode-month" type="button" class="px-3 py-1.5 rounded-lg">Theo tháng</button>
                         <button id="ac-mode-year" type="button" class="px-3 py-1.5 rounded-lg">Theo năm</button>
                     </div>
                 </div>
+
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <button id="ac-prev" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">◀</button>
-                        <button id="ac-period" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold min-w-[130px]"></button>
-                        <button id="ac-next" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">▶</button>
+                        <button id="ac-prev" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">◀</button>
+                        <button id="ac-period" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold min-w-[130px]">Tháng này</button>
+                        <button id="ac-next" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">▶</button>
                     </div>
-                    <div id="ac-summary" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></div>
+                    <div id="ac-summary" class="text-xs font-extrabold text-sky-600 dark:text-sky-400">Tổng: 0 thẻ</div>
                 </div>
-                <div id="ac-hover" class="px-3 py-2 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 text-xs text-sky-900 dark:text-sky-200"></div>
+
+                <div id="ac-hover" class="px-3 py-2 rounded-xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 text-xs text-sky-900 dark:text-sky-200">
+                    💡 Chạm cột hoặc ô ngày để xem chi tiết số thẻ đã ôn.
+                </div>
+
                 <div id="ac-bar-box" class="rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 overflow-x-auto"></div>
+
                 <div class="space-y-1.5">
-                    <h3 id="ac-heat-title" class="text-xs font-bold text-slate-600 dark:text-slate-300"></h3>
+                    <h3 id="ac-heat-title" class="text-xs font-bold text-slate-600 dark:text-slate-300">Anki Review Heatmap</h3>
                     <div id="ac-heat-box" class="rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 overflow-x-auto"></div>
                 </div>
             </div>
 
-            <!-- Nhật ký các ngày đã học -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold">🧾 Lịch sử học Anki</h3>
+            <!-- Nhật ký các ngày học -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <span id="a-log-count" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0 ngày</span>
-                        <button id="a-demo-btn" type="button" class="text-xs font-bold text-sky-600 hover:underline">Nạp mẫu</button>
+                        <h3 class="text-base font-extrabold">🧾 Lịch sử học theo ngày</h3>
+                        <span id="a-log-count" class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0 ngày</span>
                     </div>
+                    <button id="a-demo-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">✨ Nạp mẫu</button>
                 </div>
-                <div id="a-logs-list" class="space-y-2"></div>
-                <p id="a-logs-empty" class="hidden text-xs text-slate-400 text-center py-6">Chưa có ngày học Anki nào.</p>
+                <div id="a-logs-list" class="space-y-2 max-h-96 overflow-y-auto custom-scroll"></div>
+                <p id="a-logs-empty" class="hidden text-xs text-slate-400 text-center py-8">Chưa có ngày học nào. Bấm 🔄 Sync Anki hoặc + Nhập tay nhé!</p>
             </div>
         </section>
 
-        <!-- ==================== SUBTAB 5: QUÉT ẢNH ANKI BẰNG AI ==================== -->
+        <!-- ==================== SUBTAB 6: AI QUÉT ẢNH ANKI ==================== -->
         <section id="sub-ai" class="hidden space-y-5">
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
                 <div>
-                    <h2 class="text-base font-bold">📸 Quét ảnh màn hình Anki bằng AI Vision</h2>
-                    <p class="text-xs text-slate-500">Chạm chọn ảnh, kéo thả hoặc dán <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px]">Ctrl+V</kbd></p>
+                    <h2 class="text-base sm:text-lg font-extrabold">📸 Quét ảnh màn hình Anki bằng AI</h2>
+                    <p class="text-xs text-slate-500">Kéo thả, chọn ảnh hoặc nhấn <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">Ctrl+V</kbd> để dán ảnh chụp Anki</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                    <div class="lg:col-span-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <div class="lg:col-span-6 flex flex-col">
                         <input id="a-file" type="file" accept="image/*" class="hidden">
-                        <div id="a-dropzone" class="min-h-[210px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/40 hover:border-sky-500 cursor-pointer flex flex-col items-center justify-center p-5 text-center transition-all">
-                            <div class="text-3xl mb-2">📸</div>
-                            <p class="text-sm font-bold">Chọn / Chụp / Dán ảnh màn hình Anki</p>
-                            <p class="text-xs text-slate-500 mt-1">Hỗ trợ Anki Desktop, AnkiDroid, Stats & Review Heatmap</p>
+                        <div id="a-dropzone" role="button" tabindex="0" class="flex-1 min-h-[220px] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/40 hover:border-sky-500 cursor-pointer flex flex-col items-center justify-center p-6 text-center transition-all">
+                            <div class="text-3xl mb-2">📷</div>
+                            <p class="text-sm font-bold">Chạm để chọn / kéo thả ảnh màn hình Anki</p>
+                            <p class="text-xs text-slate-400 mt-1">Hỗ trợ Anki Desktop, AnkiDroid, AnkiMobile hoặc Ctrl + V</p>
                         </div>
-                        <div id="a-preview-wrap" class="hidden rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-100 dark:bg-slate-950 relative">
-                            <img id="a-preview-img" src="" alt="Ảnh Anki" class="w-full h-52 object-contain">
-                            <div id="a-loading" class="hidden absolute inset-0 bg-slate-950/75 backdrop-blur-sm flex flex-col items-center justify-center text-white text-center p-4">
-                                <div class="w-9 h-9 rounded-full border-4 border-sky-400/30 border-t-sky-400 animate-spin mb-2"></div>
-                                <p class="text-xs font-bold">AI đang đọc số thẻ Anki...</p>
+
+                        <div id="a-preview-wrap" class="hidden relative rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-950/20">
+                            <img id="a-preview-img" src="" alt="Ảnh màn hình Anki" class="w-full h-56 object-contain">
+                            <div id="a-loading" class="hidden absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center text-white text-xs font-bold gap-2">
+                                <div class="w-8 h-8 rounded-full border-4 border-sky-400/30 border-t-sky-400 animate-spin"></div>
+                                <span>AI đang đọc số thẻ từ ảnh...</span>
                             </div>
-                            <div class="p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between">
-                                <button id="a-change-img" type="button" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold">Đổi ảnh</button>
-                                <button id="a-rescan-btn" type="button" class="px-3 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">✨ Quét lại</button>
+                            <div class="p-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-between gap-2">
+                                <button id="a-change-img" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Đổi ảnh</button>
+                                <button id="a-rescan-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">✨ Quét lại</button>
                             </div>
                         </div>
                     </div>
@@ -628,11 +683,11 @@
                 </div>
                 <label class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
                     <input id="ms-unlock-all" type="checkbox" class="w-4 h-4 accent-emerald-600">
-                    <span>Mở khóa sẵn toàn bộ 10 loài cây để chọn tự do</span>
+                    <span>Mở khóa sẵn toàn bộ các loài cây trong trees.js</span>
                 </label>
                 <div>
-                    <label class="block text-xs font-semibold mb-1">Gemini API Key (tùy chọn cho tab AI Quét ảnh)</label>
-                    <input id="ms-key" type="password" placeholder="AIza... từ aistudio.google.com/apikey" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    <label class="block text-xs font-semibold mb-1">Gemini API Key (cho tab AI Quét ảnh)</label>
+                    <input id="ms-key" type="password" placeholder="Dán API Key từ aistudio.google.com/apikey" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button id="ms-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
@@ -642,21 +697,21 @@
         </div>
     </div>
 
-    <!-- Modal Thêm / Sửa mục Spaced Repetition -->
+    <!-- Modal Thêm / Sửa chủ đề Repetition -->
     <div id="m-rep" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
         <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
             <div class="flex justify-between items-center"><h3 id="mr-title" class="text-base font-bold">🧠 Thêm chủ đề Spaced Repetition</h3><button id="mr-close" type="button" class="text-slate-400">✕</button></div>
             <form id="mr-form" class="space-y-3">
                 <input id="mr-id" type="hidden">
-                <div><label class="block text-xs font-semibold mb-1">Tên Deck / Chủ đề *</label><input id="mr-name" type="text" required maxlength="80" placeholder="vd: IELTS Writing Task 2, Kanji N3..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"></div>
+                <div><label class="block text-xs font-semibold mb-1">Tên chủ đề / Deck *</label><input id="mr-name" type="text" required maxlength="80" placeholder="vd: IELTS Core Vocab, Kanji N3..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold"></div>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <div><label class="block text-xs font-semibold mb-1">Chu kỳ (ngày, cách dấu phẩy)</label><input id="mr-intervals" type="text" value="1, 3, 7, 14, 30, 90" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Ngày học gần nhất</label><input id="mr-last" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Chu kỳ (ngày, cách dấu phẩy)</label><input id="mr-intervals" type="text" value="1, 3, 7, 14, 30, 90" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Ngày ôn gần nhất</label><input id="mr-last" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></div>
                 </div>
-                <div><label class="block text-xs font-semibold mb-1">Ghi chú</label><input id="mr-note" type="text" maxlength="100" placeholder="Không bắt buộc" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></div>
+                <div><label class="block text-xs font-semibold mb-1">Ghi chú</label><input id="mr-note" type="text" maxlength="100" placeholder="vd: Chương 1-3" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button id="mr-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Lưu lịch ôn</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Lưu chủ đề</button>
                 </div>
             </form>
         </div>
@@ -675,13 +730,17 @@
 
     <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
-    <!-- ==================== JAVASCRIPT ==================== -->
+    <!-- ==================== NẠP MODULE CÂY RỜI (trees.js) ==================== -->
+    <!-- Khi bạn đặt file trees.js cùng thư mục với anki.html, toàn bộ bộ cây mới sẽ tự động hoạt động -->
+    <script src="trees.js"></script>
+
+    <!-- ==================== LOGIC CHÍNH ANKIFOREST ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // 1. CẤU HÌNH FIREBASE (DÙNG CHUNG TÀI KHOẢN & DỮ LIỆU VỚI INDEX.HTML)
+        // 1. CẤU HÌNH FIREBASE & HẰNG SỐ DÙNG CHUNG VỚI HABITFLOW
         const CLOUD_CFG = {
             apiKey: "AIzaSyDdb0OXGLBbi2MWc_VFcdD--TAEyEWHrg4",
             authDomain: "habit-tracker-by-nhher.firebaseapp.com",
@@ -693,205 +752,123 @@
         };
         const APP_ID = 'habitflow-nhher';
         const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
-        const ANKI_EXTRA_KEY = 'ankiforest_extra_v1';
-
-        const $ = (id) => document.getElementById(id);
+        const ANKI_EXTRA_KEY = 'habitflow_anki_extra_v1';
         const DAYS_VN = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-        const DECK_COLORS = ['#f97316', '#0ea5e9', '#10b981', '#8b5cf6', '#ec4899', '#eab308', '#14b8a6', '#6366f1'];
+        const DECK_COLORS = ['#10b981', '#0ea5e9', '#f97316', '#8b5cf6', '#ec4899', '#eab308', '#14b8a6', '#ef4444'];
 
-        // 2. BỘ SƯU TẬP 10 LOÀI CÂY SVG CHO ANKI FOREST
-        const TREE_SPECIES = [
-            { id: 'pine',    name: 'Thông Xanh',     emoji: '🌲', unlockAt: 0,  accent: '#10b981', tag: 'Mặc định' },
-            { id: 'sakura',  name: 'Anh Đào Sakura', emoji: '🌸', unlockAt: 0,  accent: '#f472b6', tag: 'Mặc định' },
-            { id: 'maple',   name: 'Phong Đỏ Thu',   emoji: '🍁', unlockAt: 1,  accent: '#f97316', tag: '1 cây' },
-            { id: 'bamboo',  name: 'Tre Trúc Xanh',  emoji: '🎋', unlockAt: 2,  accent: '#22c55e', tag: '2 cây' },
-            { id: 'orange',  name: 'Cam Vàng Trĩu',  emoji: '🍊', unlockAt: 3,  accent: '#f59e0b', tag: '3 cây' },
-            { id: 'cactus',  name: 'Xương Rồng Hoa', emoji: '🌵', unlockAt: 5,  accent: '#84cc16', tag: '5 cây' },
-            { id: 'palm',    name: 'Dừa Biển Nhiệt', emoji: '🌴', unlockAt: 7,  accent: '#14b8a6', tag: '7 cây' },
-            { id: 'willow',  name: 'Liễu Rủ Bờ Hồ',  emoji: '🌿', unlockAt: 10, accent: '#34d399', tag: '10 cây' },
-            { id: 'crystal', name: 'Cây Pha Lê',     emoji: '💎', unlockAt: 15, accent: '#38bdf8', tag: '15 cây' },
-            { id: 'world',   name: 'Cây Thế Giới',   emoji: '✨', unlockAt: 25, accent: '#a855f7', tag: '25 cây' }
-        ];
-
-        // Trả về các thành phần SVG (tọa độ chuẩn 0..64, gốc cây tại x=32, y=60)
-        function treeInnerSVG(speciesId) {
-            switch (speciesId) {
-                case 'sakura':
-                    return `
-                        <ellipse cx="32" cy="59" rx="12" ry="4" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <path d="M29 59 Q30 46 31 36 L34 36 Q35 46 36 59 Z" fill="#6b3e2e"/>
-                            <path d="M31 44 L22 36 M33 41 L42 34" stroke="#6b3e2e" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="22" cy="30" r="11" fill="#f472b6"/>
-                            <circle cx="42" cy="30" r="10.5" fill="#ec4899"/>
-                            <circle cx="32" cy="21" r="13" fill="#f9a8d4"/>
-                            <circle cx="32" cy="28" r="10" fill="#fbcfe8" opacity="0.85"/>
-                            <circle cx="25" cy="24" r="2" fill="#fff"/>
-                            <circle cx="38" cy="22" r="1.8" fill="#fff"/>
-                            <circle cx="44" cy="33" r="1.6" fill="#fff"/>
-                        </g>`;
-                case 'maple':
-                    return `
-                        <ellipse cx="32" cy="59" rx="12" ry="4" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <rect x="29" y="38" width="6" height="21" rx="2" fill="#5c3a21"/>
-                            <circle cx="21" cy="33" r="10" fill="#ea580c"/>
-                            <circle cx="43" cy="33" r="10" fill="#dc2626"/>
-                            <circle cx="32" cy="20" r="13" fill="#f97316"/>
-                            <circle cx="32" cy="29" r="10.5" fill="#fb923c"/>
-                            <circle cx="28" cy="18" r="3" fill="#fde047" opacity="0.75"/>
-                            <circle cx="39" cy="27" r="2.2" fill="#fef08a" opacity="0.7"/>
-                        </g>`;
-                case 'bamboo':
-                    return `
-                        <ellipse cx="32" cy="59" rx="11" ry="3.5" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <rect x="24" y="20" width="4.2" height="39" rx="2" fill="#16a34a"/>
-                            <rect x="30.5" y="13" width="4.5" height="46" rx="2" fill="#22c55e"/>
-                            <rect x="37" y="23" width="4" height="36" rx="2" fill="#15803d"/>
-                            <path d="M24 34 H28.2 M24 46 H28.2 M30.5 26 H35 M30.5 39 H35 M30.5 50 H35 M37 36 H41 M37 47 H41" stroke="#bbf7d0" stroke-width="1.3"/>
-                            <ellipse cx="20" cy="23" rx="6" ry="2.2" transform="rotate(-24 20 23)" fill="#4ade80"/>
-                            <ellipse cx="44" cy="24" rx="6.5" ry="2.2" transform="rotate(24 44 24)" fill="#4ade80"/>
-                            <ellipse cx="38" cy="14" rx="5.5" ry="2" transform="rotate(-18 38 14)" fill="#86efac"/>
-                            <ellipse cx="26" cy="15" rx="5.5" ry="2" transform="rotate(18 26 15)" fill="#86efac"/>
-                        </g>`;
-                case 'orange':
-                    return `
-                        <ellipse cx="32" cy="59" rx="12" ry="4" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <rect x="29.5" y="38" width="5" height="21" rx="2" fill="#78350f"/>
-                            <circle cx="32" cy="27" r="16" fill="#15803d"/>
-                            <circle cx="24" cy="25" r="9.5" fill="#16a34a"/>
-                            <circle cx="39" cy="28" r="9" fill="#22c55e"/>
-                            <circle cx="24" cy="24" r="3" fill="#f97316"/>
-                            <circle cx="36" cy="20" r="3.2" fill="#fb923c"/>
-                            <circle cx="39" cy="31" r="2.9" fill="#f97316"/>
-                            <circle cx="28" cy="33" r="2.8" fill="#fbbf24"/>
-                        </g>`;
-                case 'cactus':
-                    return `
-                        <ellipse cx="32" cy="59" rx="11" ry="3.5" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <rect x="27" y="18" width="10" height="41" rx="5" fill="#16a34a"/>
-                            <path d="M27 38 H20 Q17 38 17 34 V27" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>
-                            <path d="M37 33 H44 Q47 33 47 29 V23" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/>
-                            <circle cx="32" cy="16" r="4.2" fill="#f43f5e"/>
-                            <circle cx="32" cy="16" r="1.8" fill="#fde047"/>
-                            <circle cx="47" cy="20" r="2.6" fill="#fb7185"/>
-                        </g>`;
-                case 'palm':
-                    return `
-                        <ellipse cx="32" cy="59" rx="12" ry="3.8" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <path d="M30 59 Q26 42 33 22 L37 23 Q32 42 35 59 Z" fill="#92400e"/>
-                            <path d="M35 22 Q20 14 11 25 Q22 23 34 24 Z" fill="#10b981"/>
-                            <path d="M35 22 Q48 13 56 25 Q45 23 35 24 Z" fill="#059669"/>
-                            <path d="M35 22 Q25 8 18 12 Q28 15 34 22 Z" fill="#34d399"/>
-                            <path d="M35 22 Q44 8 51 13 Q42 16 35 22 Z" fill="#22c55e"/>
-                            <circle cx="32" cy="25" r="2.4" fill="#78350f"/>
-                            <circle cx="37" cy="25" r="2.4" fill="#78350f"/>
-                        </g>`;
-                case 'willow':
-                    return `
-                        <ellipse cx="32" cy="59" rx="13" ry="4" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <path d="M29 59 Q30 44 31 30 L35 30 Q35 44 36 59 Z" fill="#57534e"/>
-                            <ellipse cx="32" cy="24" rx="18" ry="12" fill="#10b981"/>
-                            <path d="M18 26 Q16 38 17 48 M23 26 Q22 40 23 50 M28 28 Q28 40 28 47 M37 28 Q37 40 37 48 M42 26 Q43 40 42 50 M47 26 Q49 38 48 47" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                        </g>`;
-                case 'crystal':
-                    return `
-                        <ellipse cx="32" cy="59" rx="12" ry="4" fill="rgba(56,189,248,0.35)"/>
-                        <g class="tree-sway">
-                            <rect x="29.5" y="40" width="5" height="19" rx="2" fill="#1e3a8a"/>
-                            <polygon points="32,8 46,28 32,44 18,28" fill="#38bdf8"/>
-                            <polygon points="32,8 46,28 32,30" fill="#7dd3fc"/>
-                            <polygon points="32,8 18,28 32,30" fill="#0284c7"/>
-                            <polygon points="20,26 27,36 20,44 13,36" fill="#818cf8" opacity="0.9"/>
-                            <polygon points="44,26 51,36 44,44 37,36" fill="#67e8f9" opacity="0.9"/>
-                            <circle cx="32" cy="22" r="2.5" fill="#fff" class="aura-pulse"/>
-                        </g>`;
-                case 'world':
-                    return `
-                        <ellipse cx="32" cy="59" rx="14" ry="4.5" fill="rgba(168,85,247,0.38)"/>
-                        <circle cx="32" cy="26" r="20" fill="rgba(192,132,252,0.22)" class="aura-pulse"/>
-                        <g class="tree-sway">
-                            <path d="M27 59 Q30 46 29 34 L35 34 Q34 46 37 59 Z" fill="#fbbf24"/>
-                            <circle cx="21" cy="30" r="10.5" fill="#7c3aed"/>
-                            <circle cx="43" cy="30" r="10.5" fill="#2563eb"/>
-                            <circle cx="32" cy="19" r="13.5" fill="#a855f7"/>
-                            <circle cx="32" cy="27" r="9.5" fill="#e879f9"/>
-                            <circle cx="24" cy="22" r="2" fill="#fef08a"/>
-                            <circle cx="39" cy="20" r="2" fill="#fef08a"/>
-                            <circle cx="32" cy="12" r="2.5" fill="#fff"/>
-                        </g>`;
-                case 'pine':
-                default:
-                    return `
-                        <ellipse cx="32" cy="59" rx="11.5" ry="3.8" fill="rgba(0,0,0,0.28)"/>
-                        <g class="tree-sway">
-                            <rect x="29.5" y="46" width="5" height="13" rx="1.5" fill="#78350f"/>
-                            <polygon points="32,24 14,48 50,48" fill="#047857"/>
-                            <polygon points="32,16 17,37 47,37" fill="#059669"/>
-                            <polygon points="32,8 21,26 43,26" fill="#10b981"/>
-                            <polygon points="32,8 27,17 37,17" fill="#34d399" opacity="0.7"/>
-                        </g>`;
-            }
-        }
-
-        function sproutInnerSVG(ratio) {
-            if (ratio < 0.25) {
-                return `
-                    <ellipse cx="32" cy="56" rx="14" ry="4.5" fill="#78350f"/>
-                    <g class="sprout-pulse">
-                        <ellipse cx="32" cy="49" rx="6" ry="8" fill="#d97706"/>
-                        <path d="M32 42 Q34 38 37 38" stroke="#84cc16" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                    </g>`;
-            }
-            if (ratio < 0.5) {
-                return `
-                    <ellipse cx="32" cy="56" rx="14" ry="4.5" fill="#78350f"/>
-                    <g class="sprout-pulse">
-                        <path d="M32 54 V36" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
-                        <ellipse cx="24" cy="36" rx="7" ry="4" transform="rotate(-25 24 36)" fill="#4ade80"/>
-                        <ellipse cx="40" cy="35" rx="7" ry="4" transform="rotate(25 40 35)" fill="#22c55e"/>
-                    </g>`;
-            }
-            if (ratio < 0.75) {
-                return `
-                    <ellipse cx="32" cy="56" rx="14" ry="4.5" fill="#78350f"/>
-                    <g class="sprout-pulse">
-                        <path d="M32 54 V26" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
-                        <ellipse cx="23" cy="39" rx="7.5" ry="4" transform="rotate(-25 23 39)" fill="#22c55e"/>
-                        <ellipse cx="41" cy="38" rx="7.5" ry="4" transform="rotate(25 41 38)" fill="#16a34a"/>
-                        <ellipse cx="25" cy="27" rx="7" ry="4" transform="rotate(-28 25 27)" fill="#4ade80"/>
-                        <ellipse cx="39" cy="27" rx="7" ry="4" transform="rotate(28 39 27)" fill="#86efac"/>
-                    </g>`;
-            }
-            return `
-                <ellipse cx="32" cy="56" rx="15" ry="4.8" fill="#78350f"/>
-                <circle cx="32" cy="26" r="16" fill="rgba(52,211,153,0.22)" class="aura-pulse"/>
+        // 2. CẦU NỐI TỚI FILE trees.js (CÓ DỰ PHÒNG MẦM CHỜ NẾU CHƯA TẠO trees.js)
+        // Khi có file trees.js định nghĩa window.AnkiTrees, anki.html sẽ tự dùng toàn bộ cây mới ở đó.
+        const FALLBACK_TREE_ENGINE = {
+            isFallback: true,
+            TREE_SPECIES: [
+                { id: 'placeholder', name: 'Mầm Chờ trees.js', emoji: '🌱', unlockAt: 0, rarity: 'common', accent: '#10b981' }
+            ],
+            RARITY_BADGE: {
+                common:    { label: 'Phổ thông',   cls: 'text-emerald-200/80' },
+                rare:      { label: 'Hiếm',        cls: 'text-sky-300' },
+                epic:      { label: 'Sử thi',      cls: 'text-fuchsia-300' },
+                legendary: { label: 'Huyền thoại', cls: 'text-amber-300' },
+                mythic:    { label: 'Thần thoại',  cls: 'text-violet-200' }
+            },
+            treeInnerSVG: () => `
+                <ellipse cx="32" cy="59" rx="11" ry="3.6" fill="rgba(0,0,0,0.28)"/>
+                <g class="tree-sway">
+                    <rect x="29.5" y="42" width="5" height="17" rx="2" fill="#78350f"/>
+                    <circle cx="32" cy="30" r="13" fill="#10b981"/>
+                    <circle cx="27" cy="26" r="4" fill="#6ee7b7" opacity="0.65"/>
+                </g>`,
+            sproutInnerSVG: (ratio) => `
+                <ellipse cx="32" cy="56" rx="13" ry="4.2" fill="#78350f"/>
                 <g class="sprout-pulse">
-                    <rect x="29.5" y="40" width="5" height="16" rx="2" fill="#78350f"/>
-                    <circle cx="32" cy="29" r="13" fill="#10b981"/>
-                    <circle cx="24" cy="31" r="8" fill="#34d399"/>
-                    <circle cx="40" cy="31" r="8" fill="#059669"/>
-                    <circle cx="32" cy="18" r="3.5" fill="#fde047"/>
-                </g>`;
-        }
+                    <path d="M32 54 V${ratio >= 0.5 ? 28 : 38}" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+                    <ellipse cx="25" cy="${ratio >= 0.5 ? 32 : 40}" rx="6.5" ry="3.6" transform="rotate(-24 25 ${ratio >= 0.5 ? 32 : 40})" fill="#4ade80"/>
+                    <ellipse cx="39" cy="${ratio >= 0.5 ? 31 : 39}" rx="6.5" ry="3.6" transform="rotate(24 39 ${ratio >= 0.5 ? 31 : 39})" fill="#22c55e"/>
+                </g>`
+        };
 
+        const getTreeEngine = () => (window.AnkiTrees && Array.isArray(window.AnkiTrees.TREE_SPECIES) && window.AnkiTrees.TREE_SPECIES.length)
+            ? window.AnkiTrees
+            : FALLBACK_TREE_ENGINE;
+
+        const getSpeciesList = () => getTreeEngine().TREE_SPECIES;
+        const getRarityBadge = (r) => (getTreeEngine().RARITY_BADGE || FALLBACK_TREE_ENGINE.RARITY_BADGE)[r] || FALLBACK_TREE_ENGINE.RARITY_BADGE.common;
+        const getSpecies = (id) => {
+            const list = getSpeciesList();
+            return list.find(s => s.id === id) || list[0];
+        };
+        const treeInnerSVG = (speciesId) => {
+            const eng = getTreeEngine();
+            return typeof eng.treeInnerSVG === 'function' ? eng.treeInnerSVG(speciesId) : FALLBACK_TREE_ENGINE.treeInnerSVG(speciesId);
+        };
+        const sproutInnerSVG = (ratio) => {
+            const eng = getTreeEngine();
+            return typeof eng.sproutInnerSVG === 'function' ? eng.sproutInnerSVG(ratio) : FALLBACK_TREE_ENGINE.sproutInnerSVG(ratio);
+        };
         const treeFullSVG = (speciesId, cls = 'w-14 h-14') => `<svg viewBox="0 0 64 64" class="${cls} overflow-visible">${treeInnerSVG(speciesId)}</svg>`;
         const sproutFullSVG = (ratio, cls = 'w-24 h-24') => `<svg viewBox="0 0 64 64" class="${cls} overflow-visible">${sproutInnerSVG(ratio)}</svg>`;
 
-        // 3. TRẠNG THÁI ỨNG DỤNG
+        // 3. HỆ THỐNG 34 THÀNH TỰU (THEO NGÀY, DÀI HẠN 100K+, CHUỖI NGÀY & SÁNG TẠO)
+        const ACHIEVEMENTS = [
+            // ⚡ Kỷ lục trong 1 ngày
+            { id: 'd100',  cat: 'daily', tier: 'bronze',  xp: 25,  icon: '⚡', title: 'Khởi Động 100',        desc: 'Đạt mốc 100 thẻ Anki trong cùng 1 ngày',            unit: 'thẻ', target: 100,  val: s => s.maxDayCards },
+            { id: 'd200',  cat: 'daily', tier: 'bronze',  xp: 40,  icon: '🚀', title: 'Tăng Tốc 200',         desc: 'Ôn tập 200 thẻ trong 1 ngày đầy năng lượng',        unit: 'thẻ', target: 200,  val: s => s.maxDayCards },
+            { id: 'd300',  cat: 'daily', tier: 'silver',  xp: 60,  icon: '💥', title: 'Bùng Nổ 300',          desc: 'Cán mốc 300 thẻ chỉ trong 1 ngày',                  unit: 'thẻ', target: 300,  val: s => s.maxDayCards },
+            { id: 'd500',  cat: 'daily', tier: 'gold',    xp: 120, icon: '⚔️', title: 'Chiến Binh 500',       desc: 'Chinh phục 500 thẻ trong 1 ngày — siêu tập trung!', unit: 'thẻ', target: 500,  val: s => s.maxDayCards },
+            { id: 'd600',  cat: 'daily', tier: 'gold',    xp: 150, icon: '⚙️', title: 'Cỗ Máy 600 Thẻ',       desc: 'Đạt 600 thẻ trong 1 ngày không hề nao núng',        unit: 'thẻ', target: 600,  val: s => s.maxDayCards },
+            { id: 'd700',  cat: 'daily', tier: 'diamond', xp: 200, icon: '🦸', title: 'Siêu Nhân 700 Thẻ',    desc: 'Vượt ngưỡng 700 thẻ chỉ trong 24 giờ',              unit: 'thẻ', target: 700,  val: s => s.maxDayCards },
+            { id: 'd1000', cat: 'daily', tier: 'mythic',  xp: 350, icon: '👑', title: 'Huyền Thoại 1K/Ngày',  desc: 'Ôn đủ 1.000 thẻ trong 1 ngày — đẳng cấp bậc thầy!', unit: 'thẻ', target: 1000, val: s => s.maxDayCards },
+            { id: 'd1500', cat: 'daily', tier: 'mythic',  xp: 500, icon: '🌌', title: 'Phá Vỡ Giới Hạn 1.5K', desc: 'Kỳ tích 1.500 thẻ trong 1 ngày duy nhất',           unit: 'thẻ', target: 1500, val: s => s.maxDayCards },
+
+            // 🏔️ Dài hạn (Tích lũy lên tới 250.000 thẻ)
+            { id: 'l500',    cat: 'lifetime', tier: 'bronze',  xp: 30,   icon: '📖', title: 'Tân Binh Tri Thức',         desc: 'Tích lũy tổng cộng 500 thẻ Anki',                  unit: 'thẻ', target: 500,    val: s => s.totalCards },
+            { id: 'l1000',   cat: 'lifetime', tier: 'bronze',  xp: 50,   icon: '🥉', title: 'Nghìn Thẻ Đầu Tiên',        desc: 'Cán mốc 1.000 thẻ ghi nhớ bền vững',               unit: 'thẻ', target: 1000,   val: s => s.totalCards },
+            { id: 'l5000',   cat: 'lifetime', tier: 'silver',  xp: 100,  icon: '🥈', title: 'Học Giả Chăm Chỉ',          desc: 'Tích lũy 5.000 thẻ qua nhiều tuần rèn luyện',      unit: 'thẻ', target: 5000,   val: s => s.totalCards },
+            { id: 'l10000',  cat: 'lifetime', tier: 'gold',    xp: 180,  icon: '🥇', title: 'Vạn Thẻ Nhập Môn',          desc: 'Chạm mốc 10.000 thẻ — kho từ vựng khổng lồ!',      unit: 'thẻ', target: 10000,  val: s => s.totalCards },
+            { id: 'l25000',  cat: 'lifetime', tier: 'diamond', xp: 300,  icon: '💎', title: 'Bậc Thầy Trí Nhớ',          desc: 'Tích lũy 25.000 thẻ ghi nhớ sâu',                  unit: 'thẻ', target: 25000,  val: s => s.totalCards },
+            { id: 'l50000',  cat: 'lifetime', tier: 'diamond', xp: 500,  icon: '🔱', title: 'Đại Sư 50.000 Thẻ',         desc: 'Đi nửa chặng đường tới huyền thoại 100K',          unit: 'thẻ', target: 50000,  val: s => s.totalCards },
+            { id: 'l100000', cat: 'lifetime', tier: 'mythic',  xp: 1000, icon: '👑', title: 'Truyền Thuyết 100.000 Thẻ', desc: 'Kỳ tích vĩ đại: 100.000 lượt ôn Anki tích lũy!',   unit: 'thẻ', target: 100000, val: s => s.totalCards },
+            { id: 'l250000', cat: 'lifetime', tier: 'mythic',  xp: 2000, icon: '🌠', title: 'Bất Tử Tri Thức 250K',      desc: 'Chạm ngưỡng 250.000 thẻ — bộ não siêu phàm',       unit: 'thẻ', target: 250000, val: s => s.totalCards },
+
+            // 🔥 Chuỗi ngày bền bỉ
+            { id: 's3',   cat: 'streak', tier: 'bronze',  xp: 20,   icon: '🌱', title: 'Nảy Mầm 3 Ngày',       desc: 'Duy trì học Anki 3 ngày liên tiếp',          unit: 'ngày', target: 3,   val: s => s.bestStreak },
+            { id: 's7',   cat: 'streak', tier: 'bronze',  xp: 50,   icon: '🔥', title: 'Tuần Lễ Vàng',         desc: 'Giữ vững ngọn lửa Anki đủ 7 ngày liền',      unit: 'ngày', target: 7,   val: s => s.bestStreak },
+            { id: 's14',  cat: 'streak', tier: 'silver',  xp: 90,   icon: '⚡', title: 'Nửa Tháng Không Nghỉ', desc: '14 ngày liên tục không bỏ quên Anki',        unit: 'ngày', target: 14,  val: s => s.bestStreak },
+            { id: 's30',  cat: 'streak', tier: 'gold',    xp: 180,  icon: '🛡️', title: 'Chiến Binh 30 Ngày',   desc: 'Trọn 1 tháng duy trì kỷ luật thép',          unit: 'ngày', target: 30,  val: s => s.bestStreak },
+            { id: 's60',  cat: 'streak', tier: 'diamond', xp: 300,  icon: '🏔️', title: 'Vững Như Bàn Thạch',   desc: '60 ngày liên tiếp rèn trí nhớ không ngừng',  unit: 'ngày', target: 60,  val: s => s.bestStreak },
+            { id: 's100', cat: 'streak', tier: 'mythic',  xp: 500,  icon: '💯', title: 'Bách Nhật Kiên Trì',   desc: '100 ngày streak — thói quen khắc vào máu!',  unit: 'ngày', target: 100, val: s => s.bestStreak },
+            { id: 's365', cat: 'streak', tier: 'mythic',  xp: 1200, icon: '👑', title: 'Đế Vương 365 Ngày',    desc: 'Trọn 1 năm 365 ngày không đứt mạch Anki!',   unit: 'ngày', target: 365, val: s => s.bestStreak },
+
+            // ✨ Sáng tạo, Khu rừng & Deck
+            { id: 'c_tree1',   cat: 'creative', tier: 'bronze',  xp: 20,  icon: '🌳', title: 'Mầm Sống Đầu Tiên',     desc: 'Trồng thành công cây đầu tiên vào AnkiForest',      unit: 'cây',  target: 1,    val: s => s.totalTrees },
+            { id: 'c_tree10',  cat: 'creative', tier: 'silver',  xp: 70,  icon: '🏞️', title: 'Khu Vườn Xanh Mát',     desc: 'Sở hữu ít nhất 10 cây trưởng thành trên đảo 3D',    unit: 'cây',  target: 10,   val: s => s.totalTrees },
+            { id: 'c_tree50',  cat: 'creative', tier: 'gold',    xp: 200, icon: '🌲', title: 'Đại Ngàn Rực Rỡ',       desc: 'Phủ xanh khu rừng với 50 cây trưởng thành',         unit: 'cây',  target: 50,   val: s => s.totalTrees },
+            { id: 'c_tree150', cat: 'creative', tier: 'mythic',  xp: 450, icon: '🌍', title: 'Kiến Tạo Hệ Sinh Thái', desc: 'Trồng được 150 cây — rừng nguyên sinh đồ sộ!',      unit: 'cây',  target: 150,  val: s => s.totalTrees },
+            { id: 'c_bio5',    cat: 'creative', tier: 'silver',  xp: 80,  icon: '🦋', title: 'Đa Dạng Sinh Học',      desc: 'Có ít nhất 5 loài cây khác nhau mọc trong rừng',    unit: 'loài', target: 5,    val: s => s.uniqueSpecies },
+            { id: 'c_bio12',   cat: 'creative', tier: 'diamond', xp: 240, icon: '🌺', title: 'Vườn Bách Thảo',        desc: 'Sưu tầm 12 loài cây khác nhau trên hòn đảo của bạn',unit: 'loài', target: 12,   val: s => s.uniqueSpecies },
+            { id: 'c_deck5',   cat: 'creative', tier: 'silver',  xp: 90,  icon: '🧩', title: 'Bậc Thầy Đa Nhiệm',     desc: 'Ôn từ 5 bộ thẻ (Deck) khác nhau trong cùng 1 ngày', unit: 'deck', target: 5,    val: s => s.maxDecksInDay },
+            { id: 'c_focusdk', cat: 'creative', tier: 'gold',    xp: 130, icon: '🎯', title: 'Độc Cô Cầu Bại',        desc: 'Cày sâu ≥ 300 thẻ của cùng 1 Deck trong 1 ngày',    unit: 'thẻ',  target: 300,  val: s => s.maxSingleDeckInDay },
+            { id: 'c_weekend', cat: 'creative', tier: 'bronze',  xp: 45,  icon: '☀️', title: 'Chiến Binh Cuối Tuần',  desc: 'Học đủ cả Thứ 7 và Chủ Nhật trong cùng 1 tuần',     unit: 'tuần', target: 1,    val: s => s.fullWeekends },
+            { id: 'c_rep3',    cat: 'creative', tier: 'gold',    xp: 120, icon: '🧠', title: 'Não Bộ Siêu Việt',      desc: 'Đạt trạng thái Thành thạo ≥ 3 chủ đề Repetition',   unit: 'mục',  target: 3,    val: s => s.masteredReps },
+            { id: 'c_hours20', cat: 'creative', tier: 'diamond', xp: 220, icon: '⏳', title: '20 Giờ Tĩnh Lặng',      desc: 'Tích lũy tổng thời gian ôn Anki đạt 1.200 phút',    unit: 'phút', target: 1200, val: s => s.totalMinutes }
+        ];
+
+        // 4. TRẠNG THÁI ỨNG DỤNG & TIỆN ÍCH
+        const $ = (id) => document.getElementById(id);
         const now0 = new Date();
         let db = null, auth = null, user = null, cloudOk = false;
         let activeAcc = null, unsubs = [], confirmCb = null;
 
-        // Dữ liệu đồng bộ từ Firebase
-        let ankiLogs = {}; // { 'YYYY-MM-DD': { date, cards, minutes, deck, decks: { deckName: count }, note, source } }
+        let ankiLogs = {};
         let ankiGoal = 100, ankiKey = '';
-        let ankiForest = { cardsPerTree: 100, selectedSpecies: 'pine', unlockAll: false, speciesLog: [] };
+        let ankiForest = {
+            cardsPerTree: 100,
+            selectedSpecies: '',
+            plantMode: 'daily_random', // 'daily_random' | 'per_tree_random' | 'manual'
+            dailyOverrides: {},
+            unlockAll: false,
+            speciesLog: [],
+            unlockedAchs: []
+        };
         let ankiRepetition = {
             items: [],
             autoSyncRep: true,
@@ -899,53 +876,72 @@
             notify: { enabled: false, time: '20:00', notifyGoal: true, notifyRep: true, lastNotifiedDate: '' }
         };
 
-        // Trạng thái giao diện
         let activeSubtab = 'forest';
         let forestPeriod = 'month', fY = now0.getFullYear(), fM = now0.getMonth();
         let forestViewMode = 'iso', selectedTreeIdx = -1, lastTreeCount = -1;
         let calY = now0.getFullYear(), calM = now0.getMonth(), calSelectedDate = '';
         let repFilter = 'all';
+        let achCatFilter = 'all', achInitDone = false;
         let acMode = 'month', acY = now0.getFullYear(), acM = now0.getMonth();
         let aImgB64 = null, aImgMime = 'image/jpeg';
 
-        // 4. TIỆN ÍCH CHUNG
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
         const pad2 = (n) => String(n).padStart(2, '0');
         const fmtKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
         const todayKey = () => fmtKey(new Date());
-        const parseDateKey = (k) => { const p = String(k || '').split('-').map(Number); return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : new Date(); };
         const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-        const diffDays = (k1, k2) => Math.round((parseDateKey(k2) - parseDateKey(k1)) / 86400000);
-        const fmtVnDate = (k) => { const p = String(k || '').split('-').map(Number); if (p.length !== 3) return k; const d = new Date(p[0], p[1] - 1, p[2]); return `${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}, ${pad2(p[2])}/${pad2(p[1])}/${p[0]}`; };
-        const getSpecies = (id) => TREE_SPECIES.find(s => s.id === id) || TREE_SPECIES[0];
+        const parseDateKey = (k) => {
+            const p = String(k || '').split('-').map(Number);
+            return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : new Date();
+        };
+        const diffDays = (fromKey, toKey) => Math.round((parseDateKey(toKey) - parseDateKey(fromKey)) / 86400000);
+        const fmtVnDate = (k) => {
+            const p = String(k || '').split('-').map(Number);
+            if (p.length !== 3) return k;
+            const d = new Date(p[0], p[1] - 1, p[2]);
+            return `${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}, ${pad2(p[2])}/${pad2(p[1])}/${p[0]}`;
+        };
 
+        const toggleModal = (id, open) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !open);
+            el.classList.toggle('flex', open);
+        };
+        const confirmAction = (title, msg, cb) => {
+            $('mc-title').textContent = title;
+            $('mc-msg').textContent = msg;
+            confirmCb = cb;
+            toggleModal('m-confirm', true);
+        };
         const toast = (msg, type = 'info') => {
             const el = document.createElement('div');
             const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
-            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all ${cls}`;
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${cls}`;
             el.textContent = msg;
             $('toast-box').appendChild(el);
-            setTimeout(() => el.remove(), 3400);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 3000);
         };
-
-        const toggleModal = (id, open) => { const el = $(id); el.classList.toggle('hidden', !open); el.classList.toggle('flex', open); };
-        const confirmAction = (title, msg, cb) => { $('mc-title').textContent = title; $('mc-msg').textContent = msg; confirmCb = cb; toggleModal('m-confirm', true); };
-
         const playChime = () => {
             try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-                    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.11;
-                    o.type = 'sine'; o.frequency.value = f;
+                const c = new (window.AudioContext || window.webkitAudioContext)();
+                [523.25, 659.25, 783.99].forEach((f, i) => {
+                    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * 0.12;
+                    o.frequency.value = f;
                     g.gain.setValueAtTime(0.001, t);
-                    g.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
+                    g.gain.exponentialRampToValueAtTime(0.12, t + 0.03);
                     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
-                    o.connect(g); g.connect(ctx.destination);
+                    o.connect(g); g.connect(c.destination);
                     o.start(t); o.stop(t + 0.95);
                 });
             } catch {}
         };
 
+        const hashStr = (str) => {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+            return h >>> 0;
+        };
         const calcStreak = (dates) => {
             const s = new Set(dates);
             let cur = new Date();
@@ -1074,7 +1070,6 @@
                         notify: { ...ankiRepetition.notify, ...(prefs.ankiRepetition.notify || {}) }
                     };
                 }
-
                 if (prefs.activeAccountKey) {
                     const aSnap = await getDoc(accRef(prefs.activeAccountKey));
                     if (aSnap.exists()) {
@@ -1162,13 +1157,52 @@
             } catch (e) { console.error(e); setSyncUI('error'); }
         }
 
-        // 6. TÍNH TOÁN CÂY FOREST (TÍCH LŨY LIÊN TỤC KHÔNG MẤT THẺ LẺ)
+        // 6. LOGIC TRỒNG CÂY & AUTO-RANDOM (ĐỌC DANH SÁCH LOÀI TỪ trees.js)
+        function getUnlockedPool(treeCount) {
+            const all = getSpeciesList();
+            const list = all.filter(s => ankiForest.unlockAll || treeCount >= (s.unlockAt || 0));
+            return list.length ? list : [all[0]];
+        }
+
+        function pickSeededSpecies(seedKey, pool, avoidId = '') {
+            if (!pool.length) return getSpeciesList()[0].id;
+            if (pool.length === 1) return pool[0].id;
+            const filtered = avoidId ? pool.filter(s => s.id !== avoidId) : pool;
+            const src = filtered.length ? filtered : pool;
+            return src[hashStr(seedKey) % src.length].id;
+        }
+
+        function getSpeciesForPlanting(dateKey, treeIdx, unlockedRefCount) {
+            const all = getSpeciesList();
+            const mode = ankiForest.plantMode || 'daily_random';
+            const pool = getUnlockedPool(unlockedRefCount);
+            if (mode === 'manual') {
+                const chosen = ankiForest.selectedSpecies;
+                return all.some(s => s.id === chosen) ? chosen : pool[0].id;
+            }
+            if (mode === 'per_tree_random') {
+                const salt = ankiForest.dailyOverrides?.[dateKey] || '';
+                return pickSeededSpecies(`tree:${dateKey}:${treeIdx}:${salt}`, pool);
+            }
+            const ov = ankiForest.dailyOverrides?.[dateKey];
+            if (ov && all.some(s => s.id === ov)) return ov;
+            const prevKey = fmtKey(addDays(parseDateKey(dateKey), -1));
+            const prevOv = ankiForest.dailyOverrides?.[prevKey];
+            const prevSp = (prevOv && all.some(s => s.id === prevOv)) ? prevOv : pickSeededSpecies(`day:${prevKey}`, pool);
+            return pickSeededSpecies(`day:${dateKey}`, pool, prevSp);
+        }
+
         function computeForestState() {
             const cpt = Math.max(20, Number(ankiForest.cardsPerTree) || 100);
             const sortedLogs = Object.values(ankiLogs).filter(l => l.cards > 0).sort((a, b) => a.date.localeCompare(b.date));
+            const totalCards = sortedLogs.reduce((s, l) => s + l.cards, 0);
+            const estTotalTrees = Math.floor(totalCards / cpt);
+            const allSpecies = getSpeciesList();
             const trees = [];
             let carry = 0;
             let carryDecks = new Set();
+            if (!Array.isArray(ankiForest.speciesLog)) ankiForest.speciesLog = [];
+            let logUpdated = false;
 
             sortedLogs.forEach(log => {
                 carry += log.cards;
@@ -1178,11 +1212,18 @@
 
                 while (carry >= cpt) {
                     const idx = trees.length;
-                    const chosenSpecies = ankiForest.speciesLog?.[idx] || ankiForest.selectedSpecies || 'pine';
+                    let chosenSpecies = ankiForest.speciesLog[idx];
+                    if (!chosenSpecies || !allSpecies.some(s => s.id === chosenSpecies)) {
+                        chosenSpecies = getSpeciesForPlanting(log.date, idx, Math.max(idx, estTotalTrees));
+                        if (!getTreeEngine().isFallback) {
+                            ankiForest.speciesLog[idx] = chosenSpecies;
+                            logUpdated = true;
+                        }
+                    }
                     trees.push({
                         index: idx,
                         date: log.date,
-                        species: TREE_SPECIES.some(s => s.id === chosenSpecies) ? chosenSpecies : 'pine',
+                        species: chosenSpecies,
                         decks: [...carryDecks].slice(0, 4),
                         cardsPerTree: cpt
                     });
@@ -1191,31 +1232,23 @@
                 }
             });
 
-            // Đồng bộ speciesLog khi có cây mới nảy nở
-            if (!Array.isArray(ankiForest.speciesLog)) ankiForest.speciesLog = [];
-            if (trees.length > ankiForest.speciesLog.length) {
-                while (ankiForest.speciesLog.length < trees.length) {
-                    ankiForest.speciesLog.push(ankiForest.selectedSpecies || 'pine');
-                }
-            }
+            if (logUpdated) saveLocalAll();
 
-            // Thông báo + phát chuông khi vừa thu hoạch thêm cây mới
             if (lastTreeCount >= 0 && trees.length > lastTreeCount) {
                 playChime();
                 const diff = trees.length - lastTreeCount;
-                toast(`🎉 Chúc mừng! Bạn vừa trồng thêm ${diff} cây mới vào AnkiForest! 🌲`, 'success');
+                const newest = getSpecies(trees[trees.length - 1]?.species);
+                toast(`🎉 Chúc mừng! Bạn vừa trồng thêm ${diff} cây ${newest.emoji} ${newest.name} vào AnkiForest!`, 'success');
             }
             lastTreeCount = trees.length;
-
-            return { trees, carry, cpt, totalCards: sortedLogs.reduce((s, l) => s + l.cards, 0) };
+            return { trees, carry, cpt, totalCards };
         }
 
-        // 7. VẼ ĐẢO ĐẤT CỎ 3D ISOMETRIC (RỘNG & DÀI CHO CẢ THÁNG)
+        // 7. VẼ ĐẢO ĐẤT CỎ 3D ISOMETRIC (SỬ DỤNG HÀM VẼ CÂY TỪ trees.js)
         function renderIsometricIsland(filteredTrees, carry, cpt, showSprout) {
             const wrap = $('forest-iso-wrap');
             const totalItems = filteredTrees.length + (showSprout ? 1 : 0);
 
-            // Mặc định 8x7 = 56 ô đất (rộng & dài cho cả tháng), tự mở rộng nếu nhiều cây hơn
             let cols = 8, rows = 7;
             if (totalItems > 56) { cols = 10; rows = 9; }
             if (totalItems > 90) { cols = 12; rows = 11; }
@@ -1226,43 +1259,31 @@
             const th = tw * 0.5;
             const depth = cols <= 8 ? 30 : 24;
 
-            // Đỉnh tọa độ chuẩn của lưới (u ∈ [0..cols], v ∈ [0..rows])
-            const minX = -rows * tw;
-            const maxX = cols * tw;
-            const maxY = (cols + rows) * th;
+            const minX = -rows * tw, maxX = cols * tw, maxY = (cols + rows) * th;
             const padX = 36, padTop = 70, padBot = depth + 26;
-            const originX = -minX + padX;
-            const originY = padTop;
-            const W = (maxX - minX) + padX * 2;
-            const H = maxY + padTop + padBot;
+            const originX = -minX + padX, originY = padTop;
+            const W = (maxX - minX) + padX * 2, H = maxY + padTop + padBot;
             const pt = (u, v) => ({ x: originX + (u - v) * tw, y: originY + (u + v) * th });
 
-            // Trộn danh sách ô theo thứ tự giả ngẫu nhiên ổn định để cây mọc tự nhiên trên bãi cỏ
             const slotOrder = [];
             for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) slotOrder.push({ c, r });
-            slotOrder.sort((a, b) => {
-                const ha = ((a.c * 37 + a.r * 73 + 19) * 2654435761) >>> 0;
-                const hb = ((b.c * 37 + b.r * 73 + 19) * 2654435761) >>> 0;
-                return ha - hb;
-            });
+            slotOrder.sort((a, b) => (((a.c * 37 + a.r * 73 + 19) * 2654435761) >>> 0) - (((b.c * 37 + b.r * 73 + 19) * 2654435761) >>> 0));
 
             const occMap = new Map();
             const displayTrees = filteredTrees.slice(0, totalSlots - (showSprout ? 1 : 0));
             displayTrees.forEach((tr, i) => {
                 const slot = slotOrder[i];
-                occMap.set(`${slot.c},${slot.r}`, { type: 'tree', tree: tr, localIdx: i });
+                occMap.set(`${slot.c},${slot.r}`, { type: 'tree', tree: tr });
             });
             if (showSprout && displayTrees.length < totalSlots) {
                 const spSlot = slotOrder[displayTrees.length];
                 occMap.set(`${spSlot.c},${spSlot.r}`, { type: 'sprout', ratio: carry / Math.max(1, cpt) });
             }
 
-            // Vẽ nền đất 3D (2 mặt hông nâu đậm/nhạt + sỏi + rìa cỏ rủ)
             const pW = pt(0, rows), pS = pt(cols, rows), pE = pt(cols, 0);
             const soilLeft = `<polygon points="${pW.x},${pW.y} ${pS.x},${pS.y} ${pS.x},${pS.y + depth} ${pW.x},${pW.y + depth}" fill="#7c5333"/>`;
             const soilRight = `<polygon points="${pS.x},${pS.y} ${pE.x},${pE.y} ${pE.x},${pE.y + depth} ${pS.x},${pS.y + depth}" fill="#593920"/>`;
 
-            // Sỏi đá trên 2 mặt đất
             let pebbles = '';
             for (let i = 0; i < cols; i++) {
                 const t = (i + 0.5) / cols;
@@ -1275,26 +1296,20 @@
                 pebbles += `<ellipse cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" rx="${(tw * 0.17).toFixed(1)}" ry="${(th * 0.15).toFixed(1)}" fill="#462b17" opacity="0.75"/>`;
             }
 
-            // Rìa cỏ rủ răng cưa dọc mép trước
             let grassL = `M ${pW.x} ${pW.y} L ${pS.x} ${pS.y}`;
-            const stepsL = cols * 2;
-            for (let i = stepsL; i >= 0; i--) {
-                const t = i / stepsL;
-                const gx = pW.x + (pS.x - pW.x) * t, gy = pW.y + (pS.y - pW.y) * t + (i % 2 === 0 ? 7 : 12);
-                grassL += ` L ${gx.toFixed(1)} ${gy.toFixed(1)}`;
+            for (let i = cols * 2; i >= 0; i--) {
+                const t = i / (cols * 2);
+                grassL += ` L ${(pW.x + (pS.x - pW.x) * t).toFixed(1)} ${(pW.y + (pS.y - pW.y) * t + (i % 2 === 0 ? 7 : 12)).toFixed(1)}`;
             }
             grassL += ' Z';
 
             let grassR = `M ${pS.x} ${pS.y} L ${pE.x} ${pE.y}`;
-            const stepsR = rows * 2;
-            for (let j = stepsR; j >= 0; j--) {
-                const t = j / stepsR;
-                const gx = pS.x + (pE.x - pS.x) * t, gy = pS.y + (pE.y - pS.y) * t + (j % 2 === 0 ? 7 : 12);
-                grassR += ` L ${gx.toFixed(1)} ${gy.toFixed(1)}`;
+            for (let j = rows * 2; j >= 0; j--) {
+                const t = j / (rows * 2);
+                grassR += ` L ${(pS.x + (pE.x - pS.x) * t).toFixed(1)} ${(pS.y + (pE.y - pS.y) * t + (j % 2 === 0 ? 7 : 12)).toFixed(1)}`;
             }
             grassR += ' Z';
 
-            // Vẽ các ô cỏ ca-rô
             let tilesSvg = '';
             for (let r = 0; r < rows; r++) {
                 for (let c = 0; c < cols; c++) {
@@ -1306,7 +1321,6 @@
                 }
             }
 
-            // Vẽ bụi cỏ nhỏ + cây theo thứ tự painter's algorithm (từ sau ra trước: c + r tăng dần)
             const drawOrder = [];
             for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) drawOrder.push({ c, r });
             drawOrder.sort((a, b) => (a.c + a.r) - (b.c + b.r));
@@ -1318,49 +1332,24 @@
                 const ctr = pt(c + 0.5, r + 0.5);
                 const occ = occMap.get(`${c},${r}`);
                 if (!occ) {
-                    // Rải vài cụm cỏ & hoa li ti tự nhiên trên ô trống
                     const h = (c * 19 + r * 31) % 17;
                     if (h === 1 || h === 9) {
-                        objectsSvg += `<g transform="translate(${ctr.x.toFixed(1)},${ctr.y.toFixed(1)})" opacity="0.85">
-                            <path d="M-4,1 L-6,-4 M0,1 L0,-5 M4,1 L6,-3" stroke="#5fa132" stroke-width="1.5" stroke-linecap="round"/>
-                        </g>`;
+                        objectsSvg += `<g transform="translate(${ctr.x.toFixed(1)},${ctr.y.toFixed(1)})" opacity="0.85"><path d="M-4,1 L-6,-4 M0,1 L0,-5 M4,1 L6,-3" stroke="#5fa132" stroke-width="1.5" stroke-linecap="round"/></g>`;
                     } else if (h === 5) {
-                        objectsSvg += `<g transform="translate(${ctr.x.toFixed(1)},${ctr.y.toFixed(1)})">
-                            <circle cx="-3" cy="-1" r="1.8" fill="#fef9c3"/>
-                            <circle cx="3" cy="1" r="1.5" fill="#fff"/>
-                        </g>`;
+                        objectsSvg += `<g transform="translate(${ctr.x.toFixed(1)},${ctr.y.toFixed(1)})"><circle cx="-3" cy="-1" r="1.8" fill="#fef9c3"/><circle cx="3" cy="1" r="1.5" fill="#fff"/></g>`;
                     }
                     return;
                 }
-
                 if (occ.type === 'sprout') {
                     const s = treeScale * 0.78;
-                    const tx = ctr.x - 32 * s, ty = ctr.y - 54 * s;
-                    objectsSvg += `<g class="iso-sprout cursor-pointer" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${s.toFixed(2)})">
-                        ${sproutInnerSVG(occ.ratio)}
-                    </g>`;
+                    objectsSvg += `<g class="iso-sprout cursor-pointer" transform="translate(${(ctr.x - 32 * s).toFixed(1)},${(ctr.y - 54 * s).toFixed(1)}) scale(${s.toFixed(2)})">${sproutInnerSVG(occ.ratio)}</g>`;
                 } else {
-                    const tr = occ.tree;
-                    const s = treeScale;
-                    const tx = ctr.x - 32 * s, ty = ctr.y - 57 * s;
-                    const delay = ((tr.index % 7) * 0.35).toFixed(2);
-                    objectsSvg += `<g class="iso-tree cursor-pointer" data-tidx="${tr.index}" style="animation-delay:${delay}s" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) scale(${s.toFixed(2)})">
-                        ${treeInnerSVG(tr.species)}
-                    </g>`;
+                    const tr = occ.tree, s = treeScale, delay = ((tr.index % 7) * 0.35).toFixed(2);
+                    objectsSvg += `<g class="iso-tree cursor-pointer" data-tidx="${tr.index}" style="animation-delay:${delay}s" transform="translate(${(ctr.x - 32 * s).toFixed(1)},${(ctr.y - 57 * s).toFixed(1)}) scale(${s.toFixed(2)})">${treeInnerSVG(tr.species)}</g>`;
                 }
             });
 
-            wrap.innerHTML = `
-                <svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" class="w-full max-w-[680px] h-auto select-none drop-shadow-2xl">
-                    ${soilLeft}
-                    ${soilRight}
-                    ${pebbles}
-                    <path d="${grassL}" fill="#7cc043"/>
-                    <path d="${grassR}" fill="#68a836"/>
-                    ${tilesSvg}
-                    ${objectsSvg}
-                </svg>
-            `;
+            wrap.innerHTML = `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" class="w-full max-w-[680px] h-auto select-none drop-shadow-2xl">${soilLeft}${soilRight}${pebbles}<path d="${grassL}" fill="#7cc043"/><path d="${grassR}" fill="#68a836"/>${tilesSvg}${objectsSvg}</svg>`;
 
             wrap.querySelectorAll('.iso-tree').forEach(el => {
                 el.addEventListener('click', () => {
@@ -1389,10 +1378,21 @@
         }
 
         function renderForest() {
+            const eng = getTreeEngine();
+            const allSpecies = getSpeciesList();
             const { trees, carry, cpt } = computeForestState();
             const tk = todayKey();
 
-            // Lọc cây theo Tháng / Năm / Tất cả
+            // Hiển thị trạng thái đã gắn trees.js hay chưa
+            const modBadge = $('trees-module-badge');
+            if (eng.isFallback) {
+                modBadge.textContent = '🧩 Sẵn sàng gắn trees.js';
+                modBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-300/35 text-amber-200';
+            } else {
+                modBadge.textContent = `🌿 trees.js (${allSpecies.length} loài)`;
+                modBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 border border-emerald-300/35 text-emerald-200';
+            }
+
             let filtered = trees;
             if (forestPeriod === 'month') {
                 const pref = `${fY}-${pad2(fM + 1)}`;
@@ -1409,7 +1409,6 @@
             $('forest-nav-wrap').classList.toggle('hidden', forestPeriod === 'all');
             $('forest-stage-sub').textContent = `Hiển thị ${filtered.length} cây • Mỗi ${cpt} thẻ = 1 cây trưởng thành`;
 
-            // Cập nhật nút chế độ
             const pOn = 'px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950';
             const pOff = 'px-2.5 py-1 rounded-lg text-white/75 hover:text-white';
             $('forest-period-month').className = forestPeriod === 'month' ? pOn : pOff;
@@ -1437,21 +1436,22 @@
                     const sp = getSpecies(tr.species), sel = tr.index === selectedTreeIdx;
                     return `<button type="button" data-tidx="${tr.index}" class="f-grid-tree tree-pop p-2.5 rounded-2xl border text-center transition-all hover:scale-105 ${sel ? 'bg-emerald-500/25 border-amber-300 ring-2 ring-amber-300/60' : 'bg-white/5 border-white/10 hover:bg-white/10'}">
                         <div class="flex justify-center">${treeFullSVG(tr.species, 'w-14 h-14')}</div>
-                        <div class="text-[11px] font-bold truncate mt-1">${sp.name}</div>
+                        <div class="text-[11px] font-bold truncate mt-1">${esc(sp.name)}</div>
                         <div class="text-[10px] text-emerald-200/70">${tr.date.slice(5).split('-').reverse().join('/')}</div>
                     </button>`;
                 }).join('');
                 if (showSprout) {
-                    html += `<div class="p-2.5 rounded-2xl border border-dashed border-emerald-400/50 bg-emerald-500/10 text-center">
-                        <div class="flex justify-center">${sproutFullSVG(carry / cpt, 'w-14 h-14')}</div>
-                        <div class="text-[11px] font-bold text-amber-300 mt-1">Đang lớn</div>
-                        <div class="text-[10px] text-emerald-200">${carry}/${cpt} thẻ</div>
+                    html += `<div class="p-2.5 rounded-2xl border border-dashed border-emerald-400/40 bg-emerald-500/10 text-center">
+                        <div class="flex justify-center">${sproutFullSVG(carry / Math.max(1, cpt), 'w-14 h-14')}</div>
+                        <div class="text-[11px] font-bold text-amber-300 mt-1">Đang nảy mầm</div>
+                        <div class="text-[10px] text-emerald-100/70">${carry}/${cpt} thẻ</div>
                     </div>`;
                 }
                 $('forest-grid').innerHTML = html;
                 $('forest-grid').querySelectorAll('.f-grid-tree').forEach(b => b.addEventListener('click', () => {
-                    selectedTreeIdx = Number(b.dataset.tidx);
-                    const tr = filtered.find(t => t.index === selectedTreeIdx);
+                    const idx = Number(b.dataset.tidx);
+                    selectedTreeIdx = idx;
+                    const tr = filtered.find(t => t.index === idx);
                     if (tr) showTreeDetail(tr);
                     renderForest();
                 }));
@@ -1460,35 +1460,59 @@
             // Chậu ươm 4 giai đoạn
             const ratio = carry / Math.max(1, cpt);
             const pct = Math.min(100, Math.round(ratio * 100));
-            const curSp = getSpecies(ankiForest.selectedSpecies);
+            const mode = ankiForest.plantMode || 'daily_random';
+            const todaySpeciesId = getSpeciesForPlanting(tk, trees.length, trees.length);
+            const curSp = getSpecies(todaySpeciesId);
+
+            $('nursery-mode-lbl').textContent = mode === 'daily_random' ? '🎲 Cây hôm nay' : mode === 'per_tree_random' ? '🌈 Cây kế tiếp' : '📌 Đang tự chọn';
             $('nursery-species-name').textContent = `${curSp.emoji} ${curSp.name}`;
             $('nursery-svg-box').innerHTML = sproutFullSVG(ratio, 'w-24 h-24');
             $('nursery-stage-name').textContent = ratio < 0.25 ? '🌰 Giai đoạn 1: Hạt giống' : ratio < 0.5 ? '🌱 Giai đoạn 2: Mầm non' : ratio < 0.75 ? '🌿 Giai đoạn 3: Cây con' : '✨ Giai đoạn 4: Sắp nở!';
             $('nursery-progress-text').textContent = `${carry} / ${cpt} thẻ`;
             $('nursery-bar').style.width = `${pct}%`;
-            $('nursery-next-tip').textContent = `Cần thêm ${cpt - carry} thẻ để trồng 1 cây ${curSp.name}!`;
+            $('nursery-next-tip').textContent = `Cần thêm ${cpt - carry} thẻ để nở cây ${curSp.name}!`;
+            $('btn-reroll-today').classList.toggle('hidden', mode === 'manual' || allSpecies.length <= 1);
+            $('btn-reroll-today').textContent = mode === 'per_tree_random' ? '🌈 Lắc lại giống cây kế tiếp' : '🎲 Đổi giống cây random cho hôm nay';
 
-            // Bộ chọn 10 loài cây
-            $('species-picker').innerHTML = TREE_SPECIES.map(sp => {
-                const unlocked = ankiForest.unlockAll || trees.length >= sp.unlockAt;
-                const sel = ankiForest.selectedSpecies === sp.id;
-                return `<button type="button" data-sp="${sp.id}" ${unlocked ? '' : 'data-locked="1"'} class="sp-btn flex items-center gap-2 p-2 rounded-xl border text-left transition-all ${sel ? 'bg-emerald-500/25 border-emerald-300 ring-1 ring-emerald-300' : unlocked ? 'bg-white/5 border-white/10 hover:bg-white/15' : 'bg-black/25 border-white/5 opacity-55'}">
-                    <span class="text-lg shrink-0">${unlocked ? sp.emoji : '🔒'}</span>
-                    <div class="min-w-0">
-                        <div class="text-[11px] font-bold truncate">${sp.name}</div>
-                        <div class="text-[9.5px] text-emerald-200/70">${unlocked ? (sel ? '✓ Đang trồng' : 'Đã mở') : `Cần ${sp.unlockAt} cây`}</div>
-                    </div>
-                </button>`;
-            }).join('');
+            const pmOn = 'py-1.5 px-1 rounded-lg bg-emerald-500 text-slate-950 shadow-sm transition-all';
+            const pmOff = 'py-1.5 px-1 rounded-lg text-white/70 hover:text-white transition-all';
+            $('pmode-daily').className = mode === 'daily_random' ? pmOn : pmOff;
+            $('pmode-pertree').className = mode === 'per_tree_random' ? pmOn : pmOff;
+            $('pmode-manual').className = mode === 'manual' ? pmOn : pmOff;
+
+            // Bộ chọn loài cây từ trees.js
+            const unlockedCount = allSpecies.filter(sp => ankiForest.unlockAll || trees.length >= (sp.unlockAt || 0)).length;
+            $('species-total-title').textContent = `🌿 Bộ sưu tập (${allSpecies.length} loài)`;
+            $('species-unlocked-lbl').textContent = `${unlockedCount}/${allSpecies.length} đã mở`;
+
+            $('species-picker').innerHTML = eng.isFallback
+                ? `<div class="col-span-2 p-3 rounded-xl bg-amber-500/10 border border-dashed border-amber-300/35 text-center space-y-1">
+                        <div class="text-xl">🌱</div>
+                        <div class="text-[11px] font-bold text-amber-200">Đã gỡ bộ cây cũ khỏi anki.html</div>
+                        <div class="text-[10px] text-white/70 leading-relaxed">Tạo tệp <strong>trees.js</strong> cùng thư mục để nạp bộ sưu tập cây mới tại đây!</div>
+                   </div>`
+                : allSpecies.map(sp => {
+                    const unlocked = ankiForest.unlockAll || trees.length >= (sp.unlockAt || 0);
+                    const sel = (mode === 'manual' ? ankiForest.selectedSpecies : todaySpeciesId) === sp.id;
+                    const rb = getRarityBadge(sp.rarity);
+                    return `<button type="button" data-sp="${esc(sp.id)}" ${unlocked ? '' : 'data-locked="1"'} class="sp-btn flex items-center gap-2 p-2 rounded-xl border text-left transition-all ${sel ? 'bg-emerald-500/25 border-emerald-300 ring-1 ring-emerald-300' : unlocked ? 'bg-white/5 border-white/10 hover:bg-white/15' : 'bg-black/25 border-white/5 opacity-55'}">
+                        <span class="text-lg shrink-0">${unlocked ? sp.emoji : '🔒'}</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold truncate">${esc(sp.name)}</div>
+                            <div class="text-[9.5px] ${unlocked ? rb.cls : 'text-white/50'}">${unlocked ? (sel ? (mode === 'manual' ? '✓ Đang cố định' : '🎲 Cây hôm nay') : rb.label) : `Cần ${sp.unlockAt} cây`}</div>
+                        </div>
+                    </button>`;
+                }).join('');
+
             $('species-picker').querySelectorAll('.sp-btn').forEach(b => b.addEventListener('click', () => {
-                if (b.dataset.locked === '1') return toast('Trồng thêm cây hoặc bật "Mở khóa tất cả" trong ⚙️ để dùng loài này!');
+                if (b.dataset.locked === '1') return toast('Trồng thêm cây hoặc bật "Mở khóa sẵn toàn bộ" trong ⚙️ để dùng loài này!');
                 ankiForest.selectedSpecies = b.dataset.sp;
+                ankiForest.plantMode = 'manual';
                 renderForest();
                 saveField({ ankiForest });
-                toast(`🌿 Đã chọn giống cây ${getSpecies(b.dataset.sp).name}!`, 'success');
+                toast(`📌 Đã cố định trồng ${getSpecies(b.dataset.sp).name}!`, 'success');
             }));
 
-            // KPI cây & badge
             $('kpi-trees-total').textContent = trees.length;
             $('kpi-trees-sub').textContent = `${carry}/${cpt} thẻ cho cây kế tiếp`;
             $('tab-badge-forest').textContent = trees.length;
@@ -1499,7 +1523,6 @@
             const tk = todayKey();
             if (!calSelectedDate) calSelectedDate = tk;
 
-            // Vẽ 14 khoen lò xo
             $('cal-rings').innerHTML = Array.from({ length: 14 }, () => '<div class="spiral-ring"></div>').join('');
             $('cal-month-title').textContent = `THÁNG ${calM + 1}, ${calY}`;
 
@@ -1508,9 +1531,7 @@
             let monthCards = 0, monthDays = 0;
 
             let cellsHtml = '';
-            for (let i = 0; i < firstPad; i++) {
-                cellsHtml += '<div class="min-h-[68px] sm:min-h-[78px] bg-slate-50/70 dark:bg-slate-950/40"></div>';
-            }
+            for (let i = 0; i < firstPad; i++) cellsHtml += '<div class="min-h-[68px] sm:min-h-[78px] bg-slate-50/70 dark:bg-slate-950/40"></div>';
 
             for (let d = 1; d <= dim; d++) {
                 const key = `${calY}-${pad2(calM + 1)}-${pad2(d)}`;
@@ -1519,9 +1540,8 @@
                 const decksCount = Object.keys(log?.decks || {}).length || (log?.deck && cards > 0 ? 1 : 0);
                 if (cards > 0) { monthCards += cards; monthDays++; }
 
-                const wd = (firstPad + d - 1) % 7; // 6 = Chủ Nhật
-                const isToday = key === tk;
-                const isSel = key === calSelectedDate;
+                const wd = (firstPad + d - 1) % 7;
+                const isToday = key === tk, isSel = key === calSelectedDate;
                 const dots = Array.from({ length: Math.min(4, decksCount) }, (_, idx) =>
                     `<span class="w-1.5 h-1.5 rounded-full" style="background:${DECK_COLORS[idx % DECK_COLORS.length]}"></span>`
                 ).join('');
@@ -1548,13 +1568,10 @@
                 renderDeskCalendar();
             }));
 
-            // Cột phải: Chi tiết ngày đang chọn
             const selLog = ankiLogs[calSelectedDate];
             $('cal-sel-date-lbl').textContent = `${fmtVnDate(calSelectedDate)}${calSelectedDate === tk ? ' (Hôm nay)' : ''}`;
             let deckList = Object.entries(selLog?.decks || {}).sort((a, b) => b[1] - a[1]);
-            if (!deckList.length && selLog?.cards > 0) {
-                deckList = [[selLog.deck || 'Anki Desktop', selLog.cards]];
-            }
+            if (!deckList.length && selLog?.cards > 0) deckList = [[selLog.deck || 'Anki Desktop', selLog.cards]];
             const totalSelCards = selLog?.cards || deckList.reduce((s, [, c]) => s + c, 0);
             $('cal-sel-summary').textContent = `${totalSelCards.toLocaleString('vi-VN')} thẻ • ${deckList.length} Deck${selLog?.minutes ? ` • ${selLog.minutes} phút` : ''}`;
 
@@ -1599,19 +1616,13 @@
             const tk = todayKey();
             ankiRepetition.items.unshift(normRepItem({
                 id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-                name,
-                intervals: [1, 3, 7, 14, 30, 90],
-                step: 0,
-                lastDate: tk,
-                nextDate: fmtKey(addDays(new Date(), 1)),
-                note: 'Thêm từ Sync Anki'
+                name, intervals: [1, 3, 7, 14, 30, 90], step: 0,
+                lastDate: tk, nextDate: fmtKey(addDays(new Date(), 1)), note: 'Thêm từ Lịch Deck'
             }));
-            renderAll();
-            saveField({ ankiRepetition });
+            renderAll(); saveField({ ankiRepetition });
             toast(`🧠 Đã thêm "${name}" vào lịch Repetition!`, 'success');
         }
 
-        // Tự động đẩy Deck vừa học sang bảng Spaced Repetition (chống cộng trùng cùng ngày)
         function autoSyncDecksToRepetition(deckMap, dateKey = todayKey()) {
             if (ankiRepetition.autoSyncRep === false) return { added: 0, advanced: 0, touched: 0 };
             const names = Object.keys(deckMap || {}).map(s => String(s || '').trim()).filter(s => s && s !== 'Anki Desktop');
@@ -1625,24 +1636,16 @@
                 if (!existing) {
                     ankiRepetition.items.unshift(normRepItem({
                         id: `rep_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
-                        name,
-                        intervals: [1, 3, 7, 14, 30, 90],
-                        step: 0,
-                        lastDate: dateKey,
-                        nextDate: fmtKey(addDays(baseDate, 1)),
-                        note: '⚡ Tự đồng bộ từ Anki'
+                        name, intervals: [1, 3, 7, 14, 30, 90], step: 0,
+                        lastDate: dateKey, nextDate: fmtKey(addDays(baseDate, 1)), note: '⚡ Tự đồng bộ từ Anki'
                     }));
                     added++;
                 } else if (existing.lastDate !== dateKey && !existing.mastered) {
                     if (existing.nextDate <= dateKey) {
                         existing.lastDate = dateKey;
                         existing.step = Math.min(existing.intervals.length, existing.step + 1);
-                        if (existing.step >= existing.intervals.length) {
-                            existing.mastered = true;
-                            existing.nextDate = dateKey;
-                        } else {
-                            existing.nextDate = fmtKey(addDays(baseDate, existing.intervals[existing.step]));
-                        }
+                        if (existing.step >= existing.intervals.length) { existing.mastered = true; existing.nextDate = dateKey; }
+                        else existing.nextDate = fmtKey(addDays(baseDate, existing.intervals[existing.step]));
                         advanced++;
                     } else if (dateKey > existing.lastDate) {
                         existing.lastDate = dateKey;
@@ -1650,7 +1653,6 @@
                     }
                 }
             });
-
             return { added, advanced, touched };
         }
 
@@ -1677,8 +1679,7 @@
 
             $('rep-empty').classList.toggle('hidden', list.length > 0);
             $('rep-list').innerHTML = list.map(it => {
-                const st = getRepStatus(it);
-                const dDiff = diffDays(tk, it.nextDate);
+                const st = getRepStatus(it), dDiff = diffDays(tk, it.nextDate);
                 const badgeMap = {
                     overdue:  `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold">🔴 Trễ ${Math.abs(dDiff)} ngày</span>`,
                     today:    `<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[11px] font-extrabold">🟡 Cần ôn hôm nay</span>`,
@@ -1693,18 +1694,13 @@
 
                 return `<div class="p-3.5 sm:p-4 rounded-2xl border ${st === 'overdue' ? 'border-rose-300 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/20' : st === 'today' ? 'border-amber-300 dark:border-amber-900 bg-amber-50/40 dark:bg-amber-950/20' : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30'} flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div class="space-y-1.5 min-w-0">
-                        <div class="flex items-center flex-wrap gap-2">
-                            <span class="text-sm font-extrabold truncate">${esc(it.name)}</span>
-                            ${badgeMap[st]}
-                        </div>
+                        <div class="flex items-center flex-wrap gap-2"><span class="text-sm font-extrabold truncate">${esc(it.name)}</span>${badgeMap[st]}</div>
                         <div class="flex items-center flex-wrap gap-1">${stepsHtml}</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                            Ôn gần nhất: <strong>${fmtVnDate(it.lastDate)}</strong> ${!it.mastered ? `• Lịch tới: <strong>${fmtVnDate(it.nextDate)}</strong>` : ''} ${it.note ? `• ${esc(it.note)}` : ''}
-                        </div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Ôn gần nhất: <strong>${fmtVnDate(it.lastDate)}</strong> ${!it.mastered ? `• Lịch tới: <strong>${fmtVnDate(it.nextDate)}</strong>` : ''} ${it.note ? `• ${esc(it.note)}` : ''}</div>
                     </div>
                     <div class="flex items-center flex-wrap gap-1.5 shrink-0">
                         ${!it.mastered ? `<button type="button" data-rdone="${esc(it.id)}" class="rep-done px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold active:scale-95">✓ Đã ôn</button>` : ''}
-                        <button type="button" data-rreset="${esc(it.id)}" title="Học lại từ mốc 1 ngày" class="rep-reset px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">↻</button>
+                        <button type="button" data-rreset="${esc(it.id)}" title="Học lại từ mốc đầu" class="rep-reset px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">↻</button>
                         <button type="button" data-redit="${esc(it.id)}" class="rep-edit px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">✏️</button>
                         <button type="button" data-rdel="${esc(it.id)}" class="rep-del px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold hover:text-rose-600">🗑️</button>
                     </div>
@@ -1773,11 +1769,7 @@
         function fireNotification(title, body) {
             playChime();
             toast(`🔔 ${title}: ${body}`, 'info');
-            try {
-                if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-                    new Notification(title, { body });
-                }
-            } catch {}
+            try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') new Notification(title, { body }); } catch {}
         }
 
         function checkScheduledReminder() {
@@ -1786,8 +1778,7 @@
             const tk = todayKey();
             if (n.lastNotifiedDate === tk) return;
             const now = new Date();
-            const curHHMM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-            if (curHHMM < (n.time || '20:00')) return;
+            if (`${pad2(now.getHours())}:${pad2(now.getMinutes())}` < (n.time || '20:00')) return;
 
             const parts = [];
             const todayCards = ankiLogs[tk]?.cards || 0;
@@ -1802,9 +1793,152 @@
             }
         }
 
-        // 10. BIỂU ĐỒ SVG & NHẬT KÝ
+        // 10. HỆ THỐNG THÀNH TỰU (ACHIEVEMENTS)
+        function computeAchievementStats() {
+            const logs = Object.values(ankiLogs);
+            let maxDayCards = 0, totalCards = 0, totalMinutes = 0, maxDecksInDay = 0, maxSingleDeckInDay = 0;
+            const studiedDates = [], satSet = new Set();
+
+            logs.forEach(l => {
+                const c = l.cards || 0;
+                totalCards += c;
+                totalMinutes += l.minutes || 0;
+                if (c > maxDayCards) maxDayCards = c;
+                if (c > 0) {
+                    studiedDates.push(l.date);
+                    if (parseDateKey(l.date).getDay() === 6) satSet.add(l.date);
+                }
+                const deckEntries = Object.entries(l.decks || {});
+                const deckCnt = deckEntries.length || (l.deck && c > 0 ? 1 : 0);
+                if (deckCnt > maxDecksInDay) maxDecksInDay = deckCnt;
+                deckEntries.forEach(([, cnt]) => { if (cnt > maxSingleDeckInDay) maxSingleDeckInDay = cnt; });
+                if (!deckEntries.length && l.deck && c > maxSingleDeckInDay) maxSingleDeckInDay = c;
+            });
+
+            const studiedSet = new Set(studiedDates);
+            let fullWeekends = 0;
+            satSet.forEach(satKey => {
+                if (studiedSet.has(fmtKey(addDays(parseDateKey(satKey), 1)))) fullWeekends++;
+            });
+
+            const { trees } = computeForestState();
+            const uniqueSpecies = new Set(trees.map(t => t.species)).size;
+            const masteredReps = ankiRepetition.items.filter(i => i.mastered || i.step >= i.intervals.length).length;
+
+            return {
+                maxDayCards, totalCards, totalMinutes: Math.round(totalMinutes),
+                bestStreak: calcBestStreak(studiedDates), totalTrees: trees.length,
+                uniqueSpecies, maxDecksInDay, maxSingleDeckInDay, fullWeekends, masteredReps
+            };
+        }
+
+        function renderAchievements() {
+            const stats = computeAchievementStats();
+            const prevUnlocked = new Set(Array.isArray(ankiForest.unlockedAchs) ? ankiForest.unlockedAchs : []);
+            const newlyUnlocked = [];
+            let unlockedCount = 0, totalXP = 0;
+
+            const evaluated = ACHIEVEMENTS.map(a => {
+                const cur = Math.max(0, Number(a.val(stats)) || 0);
+                const done = cur >= a.target;
+                const pct = Math.min(100, Math.round((cur / Math.max(1, a.target)) * 100));
+                if (done) {
+                    unlockedCount++;
+                    totalXP += a.xp;
+                    if (!prevUnlocked.has(a.id)) newlyUnlocked.push(a);
+                }
+                return { ...a, cur, done, pct };
+            });
+
+            if (newlyUnlocked.length) {
+                ankiForest.unlockedAchs = [...new Set([...prevUnlocked, ...newlyUnlocked.map(a => a.id)])];
+                saveLocalAll();
+                if (achInitDone) {
+                    playChime();
+                    const top = newlyUnlocked[0];
+                    toast(`🏆 Mở khóa thành tựu: ${top.icon} ${top.title} (+${top.xp} XP)${newlyUnlocked.length > 1 ? ` & ${newlyUnlocked.length - 1} mốc khác!` : '!'}`, 'success');
+                    saveField({ ankiForest });
+                }
+            }
+            achInitDone = true;
+
+            const ranks = [
+                { min: 0,    icon: '🌱', title: 'Tập Sự Thẻ Nhớ' },
+                { min: 150,  icon: '📘', title: 'Học Giả Chăm Chỉ' },
+                { min: 450,  icon: '⚡', title: 'Chiến Binh Trí Nhớ' },
+                { min: 900,  icon: '💎', title: 'Kiến Trúc Sư Anki' },
+                { min: 1800, icon: '🔥', title: 'Đại Hiền Triết' },
+                { min: 3500, icon: '👑', title: 'Huyền Thoại AnkiForest' }
+            ];
+            let curRank = ranks[0];
+            ranks.forEach(r => { if (totalXP >= r.min) curRank = r; });
+
+            const pctAll = Math.round((unlockedCount / ACHIEVEMENTS.length) * 100);
+            $('ach-rank-icon').textContent = curRank.icon;
+            $('ach-rank-title').textContent = curRank.title;
+            $('ach-total-xp').textContent = `${totalXP.toLocaleString('vi-VN')} XP`;
+            $('ach-unlock-summary').textContent = `Đã mở khóa: ${unlockedCount} / ${ACHIEVEMENTS.length} thành tựu`;
+            $('ach-unlock-pct').textContent = `${pctAll}%`;
+            $('ach-overall-bar').style.width = `${pctAll}%`;
+            $('tab-badge-ach').textContent = `${unlockedCount}/${ACHIEVEMENTS.length}`;
+
+            $('ach-stat-maxday').textContent = stats.maxDayCards.toLocaleString('vi-VN');
+            $('ach-stat-total').textContent = stats.totalCards >= 1000 ? (stats.totalCards / 1000).toFixed(1) + 'k' : stats.totalCards;
+            $('ach-stat-species').textContent = `${stats.uniqueSpecies}/${getSpeciesList().length}`;
+
+            const nextClosest = evaluated.filter(a => !a.done).sort((a, b) => b.pct - a.pct)[0];
+            $('ach-next-hint').textContent = nextClosest
+                ? `🎯 Sắp mở khóa: ${nextClosest.icon} ${nextClosest.title} (${nextClosest.cur.toLocaleString('vi-VN')}/${nextClosest.target.toLocaleString('vi-VN')} ${nextClosest.unit} — ${nextClosest.pct}%)`
+                : '👑 Không thể tin nổi! Bạn đã chinh phục toàn bộ thành tựu của AnkiForest!';
+
+            document.querySelectorAll('.ach-cat-btn').forEach(b => {
+                const on = b.dataset.acat === achCatFilter;
+                b.className = `ach-cat-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${on ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}`;
+            });
+
+            const stFilter = $('ach-status-filter').value;
+            const visible = evaluated.filter(a =>
+                (achCatFilter === 'all' || a.cat === achCatFilter) &&
+                (stFilter === 'all' || (stFilter === 'unlocked' ? a.done : !a.done))
+            );
+
+            const tierStyles = {
+                bronze:  { ring: 'border-amber-600/40 bg-amber-50/40 dark:bg-amber-950/20', bar: 'bg-amber-500', badge: 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300', lbl: 'Đồng' },
+                silver:  { ring: 'border-slate-400/50 bg-slate-50/80 dark:bg-slate-800/40', bar: 'bg-sky-500', badge: 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200', lbl: 'Bạc' },
+                gold:    { ring: 'border-amber-400/70 bg-amber-50/70 dark:bg-amber-950/35', bar: 'bg-gradient-to-r from-amber-400 to-orange-500', badge: 'bg-amber-200/80 dark:bg-amber-900 text-amber-800 dark:text-amber-200', lbl: 'Vàng' },
+                diamond: { ring: 'border-sky-400/70 bg-sky-50/60 dark:bg-sky-950/35', bar: 'bg-gradient-to-r from-sky-400 to-indigo-500', badge: 'bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-200', lbl: 'Kim Cương' },
+                mythic:  { ring: 'border-fuchsia-400/70 bg-gradient-to-br from-fuchsia-50/70 to-amber-50/60 dark:from-fuchsia-950/35 dark:to-amber-950/30', bar: 'bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-400', badge: 'bg-fuchsia-100 dark:bg-fuchsia-900 text-fuchsia-700 dark:text-fuchsia-200', lbl: 'Huyền Thoại' }
+            };
+
+            $('ach-grid').innerHTML = visible.length ? visible.map(a => {
+                const ts = tierStyles[a.tier] || tierStyles.bronze;
+                return `<div class="p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${a.done ? ts.ring + ' shadow-sm' : 'border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 opacity-85'}">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${a.done ? 'bg-white/90 dark:bg-slate-800 shadow-sm' : 'bg-slate-100 dark:bg-slate-800 grayscale opacity-65'}">${a.icon}</div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-1.5">
+                                <h3 class="text-xs sm:text-sm font-extrabold truncate">${esc(a.title)}</h3>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${a.done ? 'bg-emerald-500 text-white' : ts.badge}">${a.done ? '✓ Đạt' : ts.lbl}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">${esc(a.desc)}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold">
+                            <span class="tabular-nums text-slate-600 dark:text-slate-300">${Math.min(a.cur, a.target).toLocaleString('vi-VN')} / ${a.target.toLocaleString('vi-VN')} ${a.unit}</span>
+                            <span class="text-amber-600 dark:text-amber-400">+${a.xp} XP</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full ${a.done ? 'bg-emerald-500' : ts.bar} transition-all duration-500" style="width:${a.pct}%"></div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('') : '<p class="col-span-full text-center text-xs text-slate-400 py-10">Không có thành tựu nào khớp bộ lọc này.</p>';
+        }
+
+        // 11. BIỂU ĐỒ SVG, HEATMAP & NHẬT KÝ
         function drawBarSVG(container, items, { maxVal, goalLine = 0, barColorFn, onHover, onClick }) {
-            const W = 700, H = 200, pL = 44, pR = 12, pT = 18, pB = 26, pw = W - pL - pR, ph = H - pT - pB;
+            const W = 700, H = 200, pL = 42, pR = 12, pT = 18, pB = 26, pw = W - pL - pR, ph = H - pT - pB;
             const step = pw / Math.max(1, items.length), bw = Math.max(8, Math.min(28, step * 0.6));
             let grid = '';
             [0, 0.5, 1].forEach(r => {
@@ -1891,13 +2025,11 @@
                 $('ac-heat-box').querySelectorAll('.ac-yc').forEach(b => b.addEventListener('click', () => { const c = cells[b.dataset.i]; $('ac-hover').innerHTML = `🟩 <strong>${fmtVnDate(c.k)}</strong>: ${c.v} thẻ`; }));
             }
 
-            // Nhật ký
             const sorted = Object.values(ankiLogs).sort((a, b) => b.date.localeCompare(a.date));
             $('a-log-count').textContent = `${sorted.length} ngày`;
             $('a-logs-empty').classList.toggle('hidden', sorted.length > 0);
             $('a-logs-list').innerHTML = sorted.map(l => {
-                const dNames = Object.keys(l.decks || {});
-                const deckStr = dNames.length ? dNames.join(', ') : l.deck;
+                const dNames = Object.keys(l.decks || {}), deckStr = dNames.length ? dNames.join(', ') : l.deck;
                 return `<div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold ${l.cards >= ankiGoal ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300'}">${l.cards} thẻ</span>
@@ -1915,11 +2047,10 @@
             })));
         }
 
-        // 11. ANKICONNECT SYNC (KÉO TỔNG THẺ + TỪNG DECK + TỰ ĐẨY SANG REPETITION)
+        // 12. ANKICONNECT SYNC & AI QUÉT ẢNH
         async function callAnkiConnect(action, params = {}) {
             const res = await fetch('http://127.0.0.1:8765', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action, version: 6, params })
             });
             if (!res.ok) throw new Error('Không kết nối được AnkiConnect.');
@@ -1950,27 +2081,20 @@
                     }
                 } catch {}
 
-                const dt = todayKey();
-                const prev = ankiLogs[dt];
-                const deckNames = Object.keys(deckCounts);
+                const dt = todayKey(), prev = ankiLogs[dt], deckNames = Object.keys(deckCounts);
                 const cardsCount = Math.max(totalReviewed, Object.values(deckCounts).reduce((s, n) => s + n, 0));
                 const decksToSave = deckNames.length ? deckCounts : (prev?.decks || {});
                 const logChanged = !prev || prev.cards !== cardsCount || JSON.stringify(prev?.decks || {}) !== JSON.stringify(decksToSave);
 
                 const repRes = autoSyncDecksToRepetition(decksToSave, dt);
                 const repChanged = repRes.added > 0 || repRes.advanced > 0 || repRes.touched > 0;
-
                 if (silent && !logChanged && !repChanged) return;
 
                 if (logChanged || !silent) {
                     const log = normAnki({
-                        date: dt,
-                        cards: cardsCount,
-                        minutes: prev?.minutes || 0,
-                        deck: deckNames[0] || prev?.deck || 'Anki Desktop',
-                        decks: decksToSave,
-                        note: deckNames.length ? `Sync ${deckNames.length} Deck từ AnkiConnect` : 'Đồng bộ từ AnkiConnect',
-                        source: 'ai'
+                        date: dt, cards: cardsCount, minutes: prev?.minutes || 0,
+                        deck: deckNames[0] || prev?.deck || 'Anki Desktop', decks: decksToSave,
+                        note: deckNames.length ? `Sync ${deckNames.length} Deck từ AnkiConnect` : 'Đồng bộ từ AnkiConnect', source: 'ai'
                     }, dt);
                     ankiLogs[dt] = log;
                     await saveAnkiLog(dt, log);
@@ -1993,7 +2117,6 @@
             }
         }
 
-        // 12. AI QUÉT ẢNH ANKI
         function handleAnkiImage(file) {
             if (!file || !file.type.startsWith('image/')) return toast('Vui lòng chọn ảnh hợp lệ.', 'error');
             const reader = new FileReader();
@@ -2043,30 +2166,29 @@
             } finally { $('a-loading').classList.add('hidden'); }
         }
 
-        // 13. CHUYỂN TAB, NẠP MẪU, ĐOM ĐÓM & THEME
+        // 13. CHUYỂN TAB, NẠP MẪU & THEME
         function switchSubtab(tab) {
             activeSubtab = tab;
-            ['forest', 'calendar', 'repetition', 'charts', 'ai'].forEach(t => $(`sub-${t}`).classList.toggle('hidden', t !== tab));
+            ['forest', 'calendar', 'repetition', 'achievements', 'charts', 'ai'].forEach(t => $(`sub-${t}`).classList.toggle('hidden', t !== tab));
             const styles = {
-                forest:     'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
-                calendar:   'bg-orange-500 text-white shadow-md shadow-orange-500/25',
-                repetition: 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
-                charts:     'bg-sky-600 text-white shadow-md shadow-sky-500/25',
-                ai:         'bg-violet-600 text-white shadow-md shadow-violet-500/25'
+                forest:       'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
+                calendar:     'bg-orange-500 text-white shadow-md shadow-orange-500/25',
+                repetition:   'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
+                achievements: 'bg-amber-500 text-white shadow-md shadow-amber-500/25',
+                charts:       'bg-sky-600 text-white shadow-md shadow-sky-500/25',
+                ai:           'bg-violet-600 text-white shadow-md shadow-violet-500/25'
             };
             document.querySelectorAll('.subtab-btn').forEach(b => {
                 const t = b.dataset.subtab, on = t === tab;
-                const spanCls = t === 'ai' ? 'col-span-2 sm:col-span-1' : '';
-                b.className = `subtab-btn ${spanCls} flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${on ? styles[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+                b.className = `subtab-btn flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${on ? styles[t] : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
                 const badge = b.querySelector('.subtab-badge');
-                if (badge) badge.className = `subtab-badge hidden lg:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold ${on ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+                if (badge) badge.className = `subtab-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[10px] font-bold ${on ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
             });
             renderAll();
         }
 
         function spawnForestParticles() {
-            const box = $('forest-particles');
-            box.innerHTML = Array.from({ length: 16 }, (_, i) => {
+            $('forest-particles').innerHTML = Array.from({ length: 16 }, (_, i) => {
                 const left = (i * 19 + 7) % 94, top = 25 + ((i * 29) % 68), dur = 5 + (i % 4) * 1.4, del = (i % 6) * 0.8;
                 return `<span class="forest-particle absolute w-1.5 h-1.5 rounded-full bg-amber-300/80 shadow-[0_0_8px_#fde047]" style="left:${left}%;top:${top}%;animation-duration:${dur}s;animation-delay:${del}s"></span>`;
             }).join('');
@@ -2074,22 +2196,23 @@
 
         function loadDemoData() {
             const samples = [
-                { off: 0,  cards: 145, mins: 26, decks: { 'IELTS Core Vocab': 85, 'Kanji N3': 60 } },
-                { off: -1, cards: 210, mins: 38, decks: { 'IELTS Core Vocab': 120, 'Grammar C1': 90 } },
-                { off: -2, cards: 115, mins: 20, decks: { 'Kanji N3': 115 } },
-                { off: -3, cards: 165, mins: 31, decks: { 'IELTS Core Vocab': 95, 'Phrasal Verbs': 70 } },
-                { off: -5, cards: 230, mins: 42, decks: { 'IELTS Core Vocab': 140, 'Kanji N3': 90 } },
-                { off: -6, cards: 105, mins: 19, decks: { 'Grammar C1': 105 } }
+                { off: 0,  cards: 540, mins: 78, decks: { 'IELTS Core Vocab': 310, 'Kanji N3': 90, 'Phrasal Verbs': 60, 'Idioms C2': 50, 'Grammar C1': 30 } },
+                { off: -1, cards: 245, mins: 40, decks: { 'IELTS Core Vocab': 145, 'Grammar C1': 100 } },
+                { off: -2, cards: 160, mins: 25, decks: { 'Kanji N3': 160 } },
+                { off: -3, cards: 215, mins: 34, decks: { 'IELTS Core Vocab': 125, 'Phrasal Verbs': 90 } },
+                { off: -4, cards: 185, mins: 29, decks: { 'Idioms C2': 110, 'Kanji N3': 75 } },
+                { off: -5, cards: 310, mins: 48, decks: { 'IELTS Core Vocab': 190, 'Kanji N3': 120 } },
+                { off: -6, cards: 140, mins: 22, decks: { 'Grammar C1': 140 } }
             ];
-            const spPool = ['pine', 'sakura', 'maple', 'bamboo', 'orange', 'cactus', 'palm', 'willow'];
-            ankiForest.speciesLog = Array.from({ length: 12 }, (_, i) => spPool[i % spPool.length]);
+            const spPool = getSpeciesList().map(s => s.id);
+            ankiForest.speciesLog = Array.from({ length: 18 }, (_, i) => spPool[i % spPool.length]);
+            ankiForest.plantMode = 'daily_random';
             samples.forEach(s => {
                 const k = fmtKey(addDays(new Date(), s.off));
                 const log = normAnki({ date: k, cards: s.cards, minutes: s.mins, decks: s.decks, note: 'Dữ liệu mẫu AnkiForest', source: 'ai' }, k);
                 ankiLogs[k] = log;
                 saveAnkiLog(k, log);
             });
-            // Thêm mẫu Repetition nếu đang trống
             if (!ankiRepetition.items.length) {
                 ankiRepetition.items = [
                     normRepItem({ name: 'IELTS Core Vocab', step: 1, lastDate: fmtKey(addDays(new Date(), -3)), nextDate: todayKey(), note: 'Đến lịch ôn 3 ngày' }),
@@ -2101,7 +2224,7 @@
                 saveField({ ankiForest });
             }
             renderAll();
-            toast('🌲 Đã nạp dữ liệu mẫu! Chạm từng cây trên đảo 3D để khám phá nhé!', 'success');
+            toast('🌲 Đã nạp dữ liệu mẫu (kèm mốc 540 thẻ/ngày & các Deck)!', 'success');
         }
 
         function openManualModal(l = null) {
@@ -2133,6 +2256,7 @@
             renderForest();
             renderDeskCalendar();
             renderRepetition();
+            renderAchievements();
         }
 
         // 14. GẮN TOÀN BỘ SỰ KIỆN
@@ -2145,7 +2269,7 @@
             $('btn-forest-demo').addEventListener('click', loadDemoData);
             $('a-demo-btn').addEventListener('click', loadDemoData);
 
-            // Forest controls
+            // Khu rừng
             $('forest-period-month').addEventListener('click', () => { forestPeriod = 'month'; renderForest(); });
             $('forest-period-year').addEventListener('click', () => { forestPeriod = 'year'; renderForest(); });
             $('forest-period-all').addEventListener('click', () => { forestPeriod = 'all'; renderForest(); });
@@ -2155,49 +2279,81 @@
             $('forest-view-iso').addEventListener('click', () => { forestViewMode = 'iso'; renderForest(); });
             $('forest-view-grid').addEventListener('click', () => { forestViewMode = 'grid'; renderForest(); });
 
-            // Desk Calendar controls
-            const jumpCalToday = () => { calY = now0.getFullYear(); calM = now0.getMonth(); calSelectedDate = todayKey(); renderDeskCalendar(); };
+            const setPlantMode = (m) => {
+                ankiForest.plantMode = m;
+                renderForest();
+                saveField({ ankiForest });
+                toast(m === 'daily_random' ? '🎲 Đã bật tự động Random giống cây mỗi ngày!' : m === 'per_tree_random' ? '🌈 Đã bật Random ngẫu nhiên từng cây!' : '📌 Đã chuyển sang chế độ Tự chọn giống cây.', 'success');
+            };
+            $('pmode-daily').addEventListener('click', () => setPlantMode('daily_random'));
+            $('pmode-pertree').addEventListener('click', () => setPlantMode('per_tree_random'));
+            $('pmode-manual').addEventListener('click', () => setPlantMode('manual'));
+
+            $('btn-reroll-today').addEventListener('click', () => {
+                const { trees } = computeForestState();
+                const pool = getUnlockedPool(trees.length);
+                const tk = todayKey();
+                const curId = getSpeciesForPlanting(tk, trees.length, trees.length);
+                const others = pool.filter(s => s.id !== curId);
+                const picked = (others.length ? others : pool)[Math.floor(Math.random() * (others.length || pool.length))];
+                if (!ankiForest.dailyOverrides || typeof ankiForest.dailyOverrides !== 'object') ankiForest.dailyOverrides = {};
+                ankiForest.dailyOverrides[tk] = picked.id;
+                renderForest();
+                saveField({ ankiForest });
+                toast(`🎲 Cây random hôm nay đổi thành: ${picked.emoji} ${picked.name}!`, 'success');
+            });
+
+            $('btn-remix-forest').addEventListener('click', () => {
+                const { trees } = computeForestState();
+                if (!trees.length) return toast('Chưa có cây nào trong rừng để làm mới!');
+                const pool = getUnlockedPool(trees.length);
+                const salt = Date.now().toString(36);
+                const mode = ankiForest.plantMode === 'per_tree_random' ? 'per_tree_random' : 'daily_random';
+                ankiForest.speciesLog = trees.map((tr, i) => {
+                    const seed = mode === 'per_tree_random' ? `remix:${salt}:${i}` : `remix:${salt}:${tr.date}`;
+                    return pickSeededSpecies(seed, pool);
+                });
+                renderAll();
+                saveField({ ankiForest });
+                toast(`🌈 Đã phân bổ lại loài cây đa dạng cho toàn bộ ${trees.length} cây trên đảo!`, 'success');
+            });
+
+            // Lịch Deck để bàn
             $('cal-prev').addEventListener('click', () => { if (--calM < 0) { calM = 11; calY--; } renderDeskCalendar(); });
             $('cal-next').addEventListener('click', () => { if (++calM > 11) { calM = 0; calY++; } renderDeskCalendar(); });
-            $('cal-today-btn').addEventListener('click', jumpCalToday);
-            $('cal-month-title').addEventListener('click', jumpCalToday);
+            $('cal-month-title').addEventListener('click', () => { calY = now0.getFullYear(); calM = now0.getMonth(); calSelectedDate = todayKey(); renderDeskCalendar(); });
+            $('cal-today-btn').addEventListener('click', () => { calY = now0.getFullYear(); calM = now0.getMonth(); calSelectedDate = todayKey(); renderDeskCalendar(); });
             $('cal-sync-today-btn').addEventListener('click', () => syncFromAnkiConnect(false));
             $('cal-edit-day-btn').addEventListener('click', () => openManualModal(ankiLogs[calSelectedDate] || { date: calSelectedDate, cards: 0 }));
-
             $('cal-quick-deck-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const name = $('cal-qd-name').value.trim(), cnt = Math.max(1, Number($('cal-qd-cards').value) || 0);
-                if (!name || !cnt) return;
-                const prev = ankiLogs[calSelectedDate];
+                if (!name) return;
+                const dt = calSelectedDate || todayKey();
+                const prev = ankiLogs[dt];
                 const decks = { ...(prev?.decks || {}) };
                 decks[name] = (decks[name] || 0) + cnt;
-                const sumDecks = Object.values(decks).reduce((s, n) => s + n, 0);
+                const sumDecks = Object.values(decks).reduce((s, v) => s + v, 0);
                 const log = normAnki({
-                    date: calSelectedDate,
-                    cards: Math.max((prev?.cards || 0) + cnt, sumDecks),
-                    minutes: prev?.minutes || 0,
-                    deck: name,
-                    decks,
-                    note: prev?.note || '',
-                    source: prev?.source || 'manual'
-                }, calSelectedDate);
-                ankiLogs[calSelectedDate] = log;
+                    date: dt, cards: Math.max((prev?.cards || 0) + cnt, sumDecks),
+                    minutes: prev?.minutes || 0, deck: prev?.deck || name, decks,
+                    note: prev?.note || '', source: prev?.source || 'manual'
+                }, dt);
+                ankiLogs[dt] = log;
+                autoSyncDecksToRepetition({ [name]: cnt }, dt);
                 $('cal-qd-name').value = ''; $('cal-qd-cards').value = '';
-                const repRes = autoSyncDecksToRepetition({ [name]: cnt }, calSelectedDate);
-                renderAll();
-                saveAnkiLog(calSelectedDate, log);
-                if (repRes.added || repRes.advanced || repRes.touched) saveField({ ankiRepetition });
-                toast(`📘 Đã thêm "${name}" (+${cnt} thẻ) vào ${fmtVnDate(calSelectedDate)}!`, 'success');
+                renderAll(); saveAnkiLog(dt, log); saveField({ ankiRepetition, ankiForest });
+                toast(`📚 Đã thêm ${cnt} thẻ vào Deck "${name}"!`, 'success');
             });
 
-            // Repetition & Notifications
+            // Spaced Repetition & Thông báo
             document.querySelectorAll('.rep-filter-btn').forEach(b => b.addEventListener('click', () => { repFilter = b.dataset.rfilter; renderRepetition(); }));
             $('rep-add-btn').addEventListener('click', () => openRepModal());
             $('rep-import-decks-btn').addEventListener('click', () => {
                 const allDecks = {};
                 Object.values(ankiLogs).forEach(l => {
-                    Object.keys(l.decks || {}).forEach(d => { allDecks[d] = 1; });
-                    if (l.deck && l.deck !== 'Anki Desktop') allDecks[l.deck] = 1;
+                    Object.entries(l.decks || {}).forEach(([k, v]) => { allDecks[k] = (allDecks[k] || 0) + v; });
+                    if (l.deck && l.cards > 0 && !Object.keys(l.decks || {}).length) allDecks[l.deck] = (allDecks[l.deck] || 0) + l.cards;
                 });
                 const prevFlag = ankiRepetition.autoSyncRep;
                 ankiRepetition.autoSyncRep = true;
@@ -2209,7 +2365,7 @@
             });
             $('rep-autosync-chk').addEventListener('change', (e) => {
                 ankiRepetition.autoSyncRep = e.target.checked;
-                renderForest(); saveField({ ankiRepetition });
+                saveField({ ankiRepetition });
                 toast(e.target.checked ? '⚡ Đã bật tự động đồng bộ Deck sang Repetition!' : 'Đã tắt tự động đẩy sang Repetition.');
             });
             $('rep-autopull-chk').addEventListener('change', (e) => {
@@ -2243,14 +2399,18 @@
                 toast('🔔 Đã lưu cài đặt nhắc học!', 'success');
             });
 
-            // Charts controls
+            // Thành tựu
+            document.querySelectorAll('.ach-cat-btn').forEach(b => b.addEventListener('click', () => { achCatFilter = b.dataset.acat; renderAchievements(); }));
+            $('ach-status-filter').addEventListener('change', renderAchievements);
+
+            // Biểu đồ
             $('ac-mode-month').addEventListener('click', () => { acMode = 'month'; renderChartsAndLogs(); });
             $('ac-mode-year').addEventListener('click', () => { acMode = 'year'; renderChartsAndLogs(); });
             $('ac-prev').addEventListener('click', () => { if (acMode === 'month') { if (--acM < 0) { acM = 11; acY--; } } else acY--; renderChartsAndLogs(); });
             $('ac-next').addEventListener('click', () => { if (acMode === 'month') { if (++acM > 11) { acM = 0; acY++; } } else acY++; renderChartsAndLogs(); });
             $('ac-period').addEventListener('click', () => { acY = now0.getFullYear(); acM = now0.getMonth(); renderChartsAndLogs(); });
 
-            // AI Scanner controls
+            // AI Scanner
             $('a-dropzone').addEventListener('click', () => $('a-file').click());
             $('a-dropzone').addEventListener('dragover', (e) => { e.preventDefault(); $('a-dropzone').classList.add('border-sky-500'); });
             $('a-dropzone').addEventListener('dragleave', () => $('a-dropzone').classList.remove('border-sky-500'));
@@ -2327,12 +2487,9 @@
                     if (!ex.mastered) ex.nextDate = fmtKey(addDays(parseDateKey(last), ex.intervals[Math.min(ex.step, ex.intervals.length - 1)]));
                 } else {
                     ankiRepetition.items.unshift(normRepItem({
-                        id: 'rep_' + Date.now(),
-                        name,
-                        intervals: ints.length ? ints : [1, 3, 7, 14, 30, 90],
-                        step: 0,
-                        lastDate: last,
-                        nextDate: fmtKey(addDays(parseDateKey(last), (ints[0] || 1))),
+                        id: 'rep_' + Date.now(), name,
+                        intervals: ints.length ? ints : [1, 3, 7, 14, 30, 90], step: 0,
+                        lastDate: last, nextDate: fmtKey(addDays(parseDateKey(last), ints[0] || 1)),
                         note: $('mr-note').value.trim()
                     }));
                 }
@@ -2347,7 +2504,6 @@
                 if (e.key === 'Escape') ['m-manual', 'm-settings', 'm-rep', 'm-confirm'].forEach(id => toggleModal(id, false));
             });
 
-            // Kiểm tra chuông nhắc học mỗi 30 giây & tự kéo Anki nền mỗi 2 phút
             setInterval(checkScheduledReminder, 30000);
             setInterval(() => {
                 if (ankiRepetition.autoPullAnki !== false) syncFromAnkiConnect(true);
