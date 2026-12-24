@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiêu & Hũ Ngân Sách — HabitFlow Jars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+        };
+    </script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        @keyframes cardEnter {
+            0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.93) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes liquidWave {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-8px); }
+        }
+        .card-enter { animation: cardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .jar-card {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .jar-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.18);
+        }
+        .jar-liquid {
+            transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #m-jar:not(.hidden) > div,
+        #m-transfer:not(.hidden) > div,
+        #m-tx:not(.hidden) > div,
+        #m-budget:not(.hidden) > div,
+        #m-goal:not(.hidden) > div,
+        #m-goal-fund:not(.hidden) > div,
+        #m-confirm:not(.hidden) > div {
+            animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <a href="index.html" title="Quay lại HabitFlow"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-all active:scale-95 shrink-0">
+                    <span>←</span><span class="hidden sm:inline">HabitFlow</span>
+                </a>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xl shadow-md shadow-emerald-500/25 shrink-0">
+                    🏺
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">Hũ Chi Tiêu</h1>
+                        <span id="acc-pill" class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="acc-label" class="max-w-[110px] truncate">Đang kết nối...</span>
+                        </span>
+                    </div>
+                    <p id="header-date" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="btn-export-csv" type="button" title="Xuất bảng kê giao dịch ra file Excel (.csv)"
+                    class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold transition-all active:scale-95">
+                    <span>📥</span><span>Xuất CSV</span>
+                </button>
+                <button id="btn-open-budget" type="button" title="Cài tổng ngân sách & tự động chia tỷ lệ vào các hũ"
+                    class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    <span>⚖️</span><span class="hidden sm:inline">Chia ngân sách</span>
+                </button>
+                <button id="btn-add-tx-top" type="button"
+                    class="inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-emerald-500/20 transition-all active:scale-95">
+                    <span>+</span><span>Ghi thu/chi</span>
+                </button>
+                <button id="btn-theme" type="button" aria-label="Đổi sáng tối"
+                    class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm transition-all active:scale-95">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- THANH ĐIỀU HƯỚNG THÁNG / NĂM + TỔNG QUAN -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button id="btn-prev-period" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs transition-all active:scale-95">◀</button>
+                <button id="btn-cur-period" type="button" title="Quay về kỳ hiện tại" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-extrabold min-w-[140px] text-center transition-all">
+                    Tháng 12, 2026
+                </button>
+                <button id="btn-next-period" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs transition-all active:scale-95">▶</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                    <button id="mode-month" type="button" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-emerald-600 dark:text-emerald-400">Theo tháng</button>
+                    <button id="mode-year" type="button" class="px-3 py-1.5 rounded-lg text-slate-500">Theo năm</button>
+                </div>
+                <button id="btn-open-transfer" type="button" class="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-all active:scale-95">
+                    ⇄ Chuyển hạn mức hũ
+                </button>
+                <button id="btn-add-jar" type="button" class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition-all active:scale-95">
+                    + Tạo hũ mới
+                </button>
+            </div>
+        </section>
+
+        <!-- 4 THẺ KPI TỔNG QUAN TÀI CHÍNH -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                    <span id="kpi-exp-lbl" class="text-[11px] font-bold uppercase text-slate-500">Tổng chi tháng</span>
+                    <span class="text-base">💸</span>
+                </div>
+                <div id="kpi-expense" class="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 tabular-nums truncate">0đ</div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div id="kpi-budget-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-500" style="width:0%"></div>
+                </div>
+                <p id="kpi-budget-sub" class="text-[11px] text-slate-400 truncate">0% tổng hạn mức hũ</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span id="kpi-inc-lbl" class="text-[11px] font-bold uppercase text-slate-500">Tổng thu tháng</span>
+                    <span class="text-base">💰</span>
+                </div>
+                <div>
+                    <div id="kpi-income" class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 tabular-nums truncate">0đ</div>
+                    <p id="kpi-inc-cnt" class="text-[11px] text-slate-400 mt-1">0 khoản thu</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase text-slate-500">Còn lại trong các hũ</span>
+                    <span class="text-base">🏺</span>
+                </div>
+                <div>
+                    <div id="kpi-jar-rem" class="text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400 tabular-nums truncate">0đ</div>
+                    <p id="kpi-jar-tot" class="text-[11px] text-slate-400 mt-1 truncate">Tổng hạn mức: 0đ</p>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase text-slate-500">Thu − Chi thực tế</span>
+                    <span class="text-base">📊</span>
+                </div>
+                <div>
+                    <div id="kpi-net" class="text-xl sm:text-2xl font-black tabular-nums truncate">0đ</div>
+                    <p id="kpi-today-spent" class="text-[11px] text-slate-400 mt-1 truncate">Hôm nay chi: 0đ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KHU VỰC CÁC HŨ CHI TIÊU (SPENDING JARS) ==================== -->
+        <section class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                        <span>🏺 Các Hũ Chi Tiêu của bạn</span>
+                        <span id="jar-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">6 hũ</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Chạm vào từng hũ để lọc lịch sử chi tiêu hoặc bấm <strong>+ Chi</strong> trực tiếp từ hũ đó</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-clear-jar-filter" type="button" class="hidden px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+                        ✕ Bỏ lọc hũ
+                    </button>
+                    <button id="btn-reset-6jars" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">
+                        ✨ Mẫu 6 Chiếc Lọ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới các thẻ Hũ Chi Tiêu -->
+            <div id="jars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== KHU VỰC MỤC TIÊU TIẾT KIỆM (SAVING GOALS) ==================== -->
+        <section class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold flex items-center flex-wrap gap-2">
+                        <span>🎯 Mục Tiêu Tiết Kiệm</span>
+                        <span id="goal-count-badge" class="px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">0 mục tiêu</span>
+                        <span id="goal-total-badge" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold tabular-nums">Đã gom: 0đ</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Đặt mục tiêu mua đồ lớn, quỹ dự phòng hoặc du lịch — theo dõi tiến độ từng ngày</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-add-goal" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95">
+                        + Tạo mục tiêu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lưới thẻ Mục tiêu tiết kiệm -->
+            <div id="goals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Trạng thái trống khi chưa có mục tiêu -->
+            <div id="goals-empty" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 sm:p-8 text-center space-y-2.5">
+                <div class="text-3xl">🎯</div>
+                <p class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">Chưa có mục tiêu tiết kiệm nào</p>
+                <p class="text-[11px] text-slate-400 max-w-md mx-auto">Tạo mục tiêu (ví dụ: Mua laptop, Quỹ dự phòng 6 tháng, Chuyến du lịch...) để mỗi đồng tiết kiệm đều có đích đến rõ ràng!</p>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                    <button id="btn-empty-add-goal" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Tạo mục tiêu đầu tiên</button>
+                    <button id="btn-demo-goals" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">✨ Nạp 3 mục tiêu mẫu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GHI NHANH THU/CHI + LỊCH SỬ GIAO DỊCH ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Cột trái: Form Ghi Giao Dịch Nhanh (chọn hũ trực tiếp) -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm sm:text-base font-extrabold">⚡ Ghi Thu / Chi nhanh</h3>
+                    <div class="inline-grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                        <button id="q-type-exp" type="button" class="px-3 py-1 rounded-lg bg-rose-600 text-white shadow-sm">Chi tiêu (-)</button>
+                        <button id="q-type-inc" type="button" class="px-3 py-1 rounded-lg text-slate-500">Thu nhập (+)</button>
+                    </div>
+                </div>
+
+                <form id="quick-tx-form" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Số tiền (VNĐ) *</label>
+                        <input id="q-amount" type="number" min="1000" step="1000" required placeholder="vd: 45000"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-lg font-black tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <div class="flex flex-wrap gap-1.5 mt-2">
+                            <button type="button" data-amt="25000" class="q-amt-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+25k</button>
+                            <button type="button" data-amt="35000" class="q-amt-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+35k</button>
+                            <button type="button" data-amt="50000" class="q-amt-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+50k</button>
+                            <button type="button" data-amt="100000" class="q-amt-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+100k</button>
+                            <button type="button" data-amt="200000" class="q-amt-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+200k</button>
+                            <button type="button" data-amt="500000" class="q-amt-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+500k</button>
+                        </div>
+                    </div>
+
+                    <!-- Chọn Hũ chi tiêu (hiển thị khi là Chi tiêu) -->
+                    <div id="q-jar-wrap">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Rút từ hũ chi tiêu *</label>
+                        <div id="q-jar-pills" class="grid grid-cols-2 gap-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Danh mục</label>
+                            <select id="q-cat" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ngày *</label>
+                            <input id="q-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ghi chú</label>
+                        <input id="q-note" type="text" maxlength="90" placeholder="vd: Bún bò trưa, Mua sách tiếng Anh..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <!-- Tùy chọn khi Ghi Thu Nhập: Tự động cộng ngân sách vào các hũ theo % -->
+                    <label id="q-inc-split-wrap" class="hidden flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-xs text-emerald-800 dark:text-emerald-200 cursor-pointer">
+                        <input id="q-inc-split" type="checkbox" class="w-4 h-4 accent-emerald-600 shrink-0">
+                        <span>Tự động chia khoản thu này cộng thêm vào hạn mức các hũ theo tỷ lệ %</span>
+                    </label>
+
+                    <button id="q-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-sm transition-all active:scale-[0.98]">
+                        💸 Lưu khoản chi
+                    </button>
+                </form>
+            </div>
+
+            <!-- Cột phải: Danh sách Lịch sử giao dịch -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-sm sm:text-base font-extrabold">🧾 Lịch sử giao dịch</h3>
+                        <span id="tx-count-badge" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <select id="tx-type-filter" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                            <option value="all">Tất cả Thu/Chi</option>
+                            <option value="expense">Chỉ Chi tiêu</option>
+                            <option value="income">Chỉ Thu nhập</option>
+                        </select>
+                        <select id="tx-jar-filter" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold max-w-[155px]"></select>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <input id="tx-search" type="search" placeholder="🔍 Tìm kiếm theo ghi chú, danh mục hoặc tên hũ..."
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+
+                <div id="tx-list" class="space-y-2 max-h-[430px] overflow-y-auto custom-scroll pr-1"></div>
+                <div id="tx-empty" class="hidden py-12 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+                    <div class="text-3xl">🪙</div>
+                    <p class="text-xs sm:text-sm font-bold text-slate-500">Chưa có giao dịch nào phù hợp</p>
+                    <p class="text-[11px] text-slate-400">Ghi khoản chi đầu tiên ở khung bên trái hoặc bấm nút Nạp mẫu để xem thử!</p>
+                    <button id="btn-load-demo" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">✨ Nạp giao dịch mẫu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BIỂU ĐỒ PHÂN TÍCH (CỘT + TỶ TRỌNG HŨ) ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Biểu đồ cột chi tiêu theo ngày / tháng -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 id="chart-bar-title" class="text-sm sm:text-base font-extrabold">📊 Biểu đồ chi tiêu theo ngày</h3>
+                        <p id="chart-hover-info" class="text-xs text-slate-500 mt-0.5">Di chuột hoặc chạm vào cột để xem số tiền chi tiết</p>
+                    </div>
+                </div>
+                <div id="chart-bar-box" class="rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 overflow-x-auto"></div>
+            </div>
+
+            <!-- Biểu đồ tròn tỷ trọng chi theo Hũ -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                <h3 class="text-sm sm:text-base font-extrabold">🍩 Tỷ trọng chi tiêu theo Hũ</h3>
+                <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-4">
+                    <div id="chart-donut-box" class="w-40 h-40 shrink-0 flex items-center justify-center"></div>
+                    <div id="chart-donut-legend" class="flex-1 w-full space-y-2 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="pt-4 pb-8 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
+            <p id="footer-note">Hũ Chi Tiêu — Đồng bộ chung tài khoản Firebase với HabitFlow.</p>
+            <div class="flex items-center gap-4">
+                <button id="footer-export-btn" type="button" class="hover:text-emerald-600 underline">Xuất file Excel (.csv)</button>
+                <a href="index.html" class="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">← Quay về HabitFlow</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Thêm / Sửa Hũ Chi Tiêu -->
+    <div id="m-jar" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="mj-title" class="text-base font-bold">🏺 Tạo hũ chi tiêu mới</h3>
+                <button id="mj-close" type="button" class="text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <form id="mj-form" class="space-y-3.5">
+                <input id="mj-id" type="hidden">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Tên hũ chi tiêu *</label>
+                    <input id="mj-name" type="text" required maxlength="40" placeholder="vd: Ăn uống, Học tập, Mua sắm, Du lịch..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Hạn mức tháng (VNĐ) *</label>
+                        <input id="mj-budget" type="number" min="0" step="50000" required placeholder="vd: 1500000"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-extrabold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Tỷ lệ gợi ý (%)</label>
+                        <input id="mj-pct" type="number" min="0" max="100" step="1" value="10"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Mô tả ngắn / Mục đích hũ</label>
+                    <input id="mj-desc" type="text" maxlength="80" placeholder="vd: Cơm trưa, cà phê, tiền xăng xe..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Biểu tượng</label>
+                    <div id="mj-emoji-box" class="grid grid-cols-8 gap-1.5"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Màu sắc hũ</label>
+                    <div id="mj-color-box" class="flex flex-wrap items-center gap-2.5"></div>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button id="mj-delete" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">🗑️ Xóa hũ</button>
+                    <div class="flex gap-2 ml-auto">
+                        <button id="mj-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Lưu hũ</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Chia Tổng Ngân Sách Vào Các Hũ Theo % -->
+    <div id="m-budget" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold">⚖️ Chia ngân sách tháng vào các hũ</h3>
+                <button id="mb-close" type="button" class="text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Nhập tổng số tiền dự kiến chi tiêu tháng này — hệ thống sẽ tự động phân bổ vào từng hũ theo tỷ lệ % đã cài.</p>
+            <form id="mb-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Tổng ngân sách tháng (VNĐ) *</label>
+                    <input id="mb-total" type="number" min="100000" step="100000" required placeholder="vd: 5000000"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-lg font-black tabular-nums">
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" data-btot="3000000" class="mb-preset px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">3 triệu</button>
+                        <button type="button" data-btot="5000000" class="mb-preset px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">5 triệu</button>
+                        <button type="button" data-btot="8000000" class="mb-preset px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">8 triệu</button>
+                        <button type="button" data-btot="10000000" class="mb-preset px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">10 triệu</button>
+                        <button type="button" data-btot="15000000" class="mb-preset px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">15 triệu</button>
+                    </div>
+                </div>
+                <div id="mb-preview" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 space-y-1.5 text-xs max-h-48 overflow-y-auto custom-scroll"></div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="mb-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Áp dụng chia hũ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Chuyển Hạn Mức Giữa Các Hũ -->
+    <div id="m-transfer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold">⇄ Chuyển hạn mức giữa các hũ</h3>
+                <button id="mt-close" type="button" class="text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Dời bớt hạn mức từ một hũ đang dư sang hũ đang cần thêm ngân sách trong tháng.</p>
+            <form id="mt-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Chuyển từ hũ</label>
+                    <select id="mt-from" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Sang hũ</label>
+                    <select id="mt-to" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Số tiền chuyển (VNĐ) *</label>
+                    <input id="mt-amount" type="number" min="10000" step="10000" required placeholder="vd: 200000"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base font-black tabular-nums">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="mt-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Chuyển ngay</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Thêm / Sửa Giao Dịch -->
+    <div id="m-tx" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="mtx-title" class="text-base font-bold">+ Ghi giao dịch mới</h3>
+                <button id="mtx-close" type="button" class="text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <form id="mtx-form" class="space-y-3">
+                <input id="mtx-id" type="hidden">
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                    <button id="mtx-type-exp" type="button" class="py-1.5 rounded-lg bg-rose-600 text-white shadow-sm">Chi tiêu (-)</button>
+                    <button id="mtx-type-inc" type="button" class="py-1.5 rounded-lg text-slate-500">Thu nhập (+)</button>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Số tiền (VNĐ) *</label>
+                    <input id="mtx-amount" type="number" min="1000" step="1000" required placeholder="vd: 50000"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-lg font-black tabular-nums">
+                </div>
+                <div id="mtx-jar-wrap">
+                    <label class="block text-xs font-semibold mb-1">Thuộc hũ chi tiêu</label>
+                    <select id="mtx-jar" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Danh mục</label>
+                        <select id="mtx-cat" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Ngày *</label>
+                        <input id="mtx-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Ghi chú</label>
+                    <input id="mtx-note" type="text" maxlength="90" placeholder="vd: Ăn sáng, Đổ xăng..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="mtx-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Lưu giao dịch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 5: Thêm / Sửa Mục Tiêu Tiết Kiệm -->
+    <div id="m-goal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="mg-title" class="text-base font-bold">🎯 Tạo mục tiêu tiết kiệm</h3>
+                <button id="mg-close" type="button" class="text-slate-400 hover:text-slate-700">✕</button>
+            </div>
+            <form id="mg-form" class="space-y-3.5">
+                <input id="mg-id" type="hidden">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Tên mục tiêu *</label>
+                    <input id="mg-name" type="text" required maxlength="50" placeholder="vd: Mua Laptop mới, Quỹ dự phòng, Du lịch Đà Lạt..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Số tiền mục tiêu (VNĐ) *</label>
+                        <input id="mg-target" type="number" min="10000" step="50000" required placeholder="vd: 15000000"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-extrabold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Đã có sẵn (VNĐ)</label>
+                        <input id="mg-saved" type="number" min="0" step="10000" value="0"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Hạn hoàn thành (tùy chọn)</label>
+                        <input id="mg-deadline" type="date"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1">Ghi chú động lực</label>
+                        <input id="mg-note" type="text" maxlength="70" placeholder="vd: Phục vụ học & làm việc"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Biểu tượng</label>
+                    <div id="mg-emoji-box" class="grid grid-cols-8 gap-1.5"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Màu chủ đạo</label>
+                    <div id="mg-color-box" class="flex flex-wrap items-center gap-2.5"></div>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                    <button id="mg-delete" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">🗑️ Xóa mục tiêu</button>
+                    <div class="flex gap-2 ml-auto">
+                        <button id="mg-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Lưu mục tiêu</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 6: Nạp / Rút tiền cho Mục Tiêu Tiết Kiệm -->
+    <div id="m-goal-fund" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 id="mgf-title" class="text-base font-bold">💰 Nạp tiền vào mục tiêu</h3>
+                <button id="mgf-close" type="button" class="text-slate-400">✕</button>
+            </div>
+            <div id="mgf-summary" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-800 text-xs space-y-1"></div>
+            <form id="mgf-form" class="space-y-3">
+                <input id="mgf-id" type="hidden">
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+                    <button id="mgf-mode-add" type="button" class="py-1.5 rounded-lg bg-emerald-600 text-white shadow-sm">+ Nạp thêm</button>
+                    <button id="mgf-mode-sub" type="button" class="py-1.5 rounded-lg text-slate-500">− Rút bớt</button>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Số tiền (VNĐ) *</label>
+                    <input id="mgf-amount" type="number" min="1000" step="1000" required placeholder="vd: 200000"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-lg font-black tabular-nums">
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" data-gamt="100000" class="mgf-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+100k</button>
+                        <button type="button" data-gamt="200000" class="mgf-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+200k</button>
+                        <button type="button" data-gamt="500000" class="mgf-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+500k</button>
+                        <button type="button" data-gamt="1000000" class="mgf-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">+1 triệu</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Ghi chú (tùy chọn)</label>
+                    <input id="mgf-note" type="text" maxlength="80" placeholder="vd: Trích tiền lương tháng này..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm">
+                </div>
+                <div id="mgf-tx-sync-wrap" class="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-900 space-y-2 text-xs">
+                    <label class="flex items-center gap-2 text-emerald-900 dark:text-emerald-200 font-semibold cursor-pointer">
+                        <input id="mgf-record-tx" type="checkbox" checked class="w-4 h-4 accent-emerald-600 shrink-0">
+                        <span>Ghi luôn vào lịch sử giao dịch & trừ từ hũ:</span>
+                    </label>
+                    <select id="mgf-jar" class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 text-xs font-bold"></select>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="mgf-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                    <button id="mgf-submit" type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Xác nhận nạp</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 7: Xác nhận -->
+    <div id="m-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div><h3 id="mc-title" class="text-base font-bold">Xác nhận?</h3><p id="mc-msg" class="text-xs sm:text-sm text-slate-500 mt-1"></p></div>
+            <div class="flex justify-end gap-2">
+                <button id="mc-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                <button id="mc-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. CẤU HÌNH FIREBASE ĐỒNG BỘ CHUNG VỚI HABITFLOW (index.html)
+        const CLOUD_CFG = {
+            apiKey: "AIzaSyDdb0OXGLBbi2MWc_VFcdD--TAEyEWHrg4",
+            authDomain: "habit-tracker-by-nhher.firebaseapp.com",
+            projectId: "habit-tracker-by-nhher",
+            storageBucket: "habit-tracker-by-nhher.firebasestorage.app",
+            messagingSenderId: "531311703500",
+            appId: "1:531311703500:web:82edafa5748cc85df81969",
+            measurementId: "G-N55FQ4SVW5"
+        };
+        const APP_ID = 'habitflow-nhher';
+        const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
+        const LOCAL_JARS_KEY = 'habitflow_jars_v1';
+
+        // 2. HẰNG SỐ DANH MỤC, MÀU SẮC & BỘ 6 CHIẾC LỌ CHUẨN
+        const $ = (id) => document.getElementById(id);
+        const now0 = new Date();
+
+        const EXP_CATS = {
+            expense: [
+                { id: 'Ăn uống',   icon: '🍜', color: '#f97316', defaultJar: 'jar_nec' },
+                { id: 'Di chuyển', icon: '🛵', color: '#0ea5e9', defaultJar: 'jar_nec' },
+                { id: 'Nhà cửa',   icon: '🏠', color: '#6366f1', defaultJar: 'jar_nec' },
+                { id: 'Sức khỏe',  icon: '💊', color: '#10b981', defaultJar: 'jar_nec' },
+                { id: 'Học tập',   icon: '📚', color: '#8b5cf6', defaultJar: 'jar_edu' },
+                { id: 'Mua sắm',   icon: '🛍️', color: '#ec4899', defaultJar: 'jar_play' },
+                { id: 'Giải trí',  icon: '🎮', color: '#14b8a6', defaultJar: 'jar_play' },
+                { id: 'Tiết kiệm', icon: '🏦', color: '#059669', defaultJar: 'jar_lts' },
+                { id: 'Đầu tư',    icon: '📈', color: '#2563eb', defaultJar: 'jar_ffa' },
+                { id: 'Cho đi',    icon: '🎁', color: '#f59e0b', defaultJar: 'jar_give' },
+                { id: 'Khác',      icon: '📦', color: '#64748b', defaultJar: 'jar_give' }
+            ],
+            income: [
+                { id: 'Lương',     icon: '💼', color: '#10b981' },
+                { id: 'Thưởng',    icon: '🎁', color: '#f59e0b' },
+                { id: 'Đầu tư',    icon: '📈', color: '#0ea5e9' },
+                { id: 'Phụ cấp',   icon: '💸', color: '#6366f1' },
+                { id: 'Thu khác',  icon: '✨', color: '#8b5cf6' }
+            ]
+        };
+
+        const JAR_EMOJIS = ['🍜','🏠','📚','🎉','💰','📈','🎁','🛵','🛍️','✈️','💻','💊','☕','🎮','🏋️','🛡️'];
+        const GOAL_EMOJIS = ['💻','📱','✈️','🏍️','🏠','🛡️','🎓','📷','🎧','💍','📈','🎁','🏋️','🚗','⌚','🌟'];
+        const JAR_COLORS = [
+            { id: 'orange',  hex: '#f97316' },
+            { id: 'violet',  hex: '#8b5cf6' },
+            { id: 'pink',    hex: '#ec4899' },
+            { id: 'emerald', hex: '#10b981' },
+            { id: 'sky',     hex: '#0ea5e9' },
+            { id: 'amber',   hex: '#f59e0b' },
+            { id: 'indigo',  hex: '#6366f1' },
+            { id: 'rose',    hex: '#f43f5e' }
+        ];
+
+        const DEFAULT_JARS = (totalBudget = 5000000) => [
+            { id: 'jar_nec',  name: 'Thiết yếu',   icon: '🍜', color: '#f97316', pct: 55, budget: Math.round(totalBudget * 0.55), desc: 'Ăn uống, đi lại, nhà cửa, sức khỏe', defaultCat: 'Ăn uống' },
+            { id: 'jar_edu',  name: 'Giáo dục',    icon: '📚', color: '#8b5cf6', pct: 10, budget: Math.round(totalBudget * 0.10), desc: 'Sách vở, khóa học, công cụ học tập', defaultCat: 'Học tập' },
+            { id: 'jar_play', name: 'Hưởng thụ',   icon: '🎉', color: '#ec4899', pct: 10, budget: Math.round(totalBudget * 0.10), desc: 'Cà phê, xem phim, mua sắm, giải trí', defaultCat: 'Giải trí' },
+            { id: 'jar_lts',  name: 'Tiết kiệm',   icon: '💰', color: '#10b981', pct: 10, budget: Math.round(totalBudget * 0.10), desc: 'Quỹ dự phòng & mục tiêu lớn',       defaultCat: 'Tiết kiệm' },
+            { id: 'jar_ffa',  name: 'Đầu tư',      icon: '📈', color: '#0ea5e9', pct: 10, budget: Math.round(totalBudget * 0.10), desc: 'Tích lũy sinh lời dài hạn',         defaultCat: 'Đầu tư' },
+            { id: 'jar_give', name: 'Cho đi/Khác', icon: '🎁', color: '#f59e0b', pct: 5,  budget: Math.round(totalBudget * 0.05), desc: 'Quà tặng, hiếu hỷ, chi phí phát sinh', defaultCat: 'Cho đi' }
+        ];
+
+        // 3. TRẠNG THÁI ỨNG DỤNG
+        let db = null, auth = null, user = null, cloudOk = false;
+        let activeAcc = null, unsubs = [], confirmCb = null;
+
+        let expenses = [];
+        let jars = DEFAULT_JARS(5000000);
+        let goals = [];
+        let expenseBudget = 5000000;
+
+        // Trạng thái UI
+        let viewMode = 'month'; // 'month' | 'year'
+        let curY = now0.getFullYear(), curM = now0.getMonth();
+        let activeJarFilter = 'all';
+        let qType = 'expense', qSelectedJar = 'jar_nec';
+        let mtxType = 'expense';
+        let mjSelEmoji = JAR_EMOJIS[0], mjSelColor = JAR_COLORS[0].hex;
+        let mgSelEmoji = GOAL_EMOJIS[0], mgSelColor = '#6366f1';
+        let mgfMode = 'add';
+
+        // 4. TIỆN ÍCH CHUNG
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const fmtKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const todayKey = () => fmtKey(new Date());
+        const fmtVnDate = (k) => {
+            const p = String(k || '').split('-').map(Number);
+            if (p.length !== 3) return k;
+            const d = new Date(p[0], p[1] - 1, p[2]);
+            return `${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}, ${pad2(p[2])}/${pad2(p[1])}/${p[0]}`;
+        };
+        const fmtVnd = (n) => `${Math.round(Number(n) || 0).toLocaleString('vi-VN')}đ`;
+        const fmtShortVnd = (n) => {
+            const sign = n < 0 ? '-' : '';
+            const v = Math.abs(Number(n) || 0);
+            if (v >= 1e6) return sign + (v / 1e6).toFixed(v % 1e6 === 0 ? 0 : 1) + 'tr';
+            if (v >= 1e3) return sign + Math.round(v / 1e3) + 'k';
+            return sign + v + 'đ';
+        };
+
+        const toast = (msg, type = 'info') => {
+            const el = document.createElement('div');
+            const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${cls}`;
+            el.textContent = msg;
+            $('toast-box').appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2900);
+        };
+        const toggleModal = (id, open) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !open);
+            el.classList.toggle('flex', open);
+        };
+        const confirmAction = (title, msg, cb) => {
+            $('mc-title').textContent = title;
+            $('mc-msg').textContent = msg;
+            confirmCb = cb;
+            toggleModal('m-confirm', true);
+        };
+
+        // Chuẩn hóa Hũ & Giao dịch (tương thích 100% với dữ liệu ghi nhanh từ index.html)
+        const normJar = (j) => ({
+            id: j?.id || ('jar_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)),
+            name: String(j?.name || 'Hũ chi tiêu').trim(),
+            icon: j?.icon || '🏺',
+            color: j?.color || '#10b981',
+            pct: Math.max(0, Math.min(100, Math.round(Number(j?.pct) || 0))),
+            budget: Math.max(0, Math.round(Number(j?.budget) || 0)),
+            desc: String(j?.desc || '').trim(),
+            defaultCat: String(j?.defaultCat || 'Khác')
+        });
+
+        const normGoal = (g) => ({
+            id: g?.id || ('goal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)),
+            name: String(g?.name || 'Mục tiêu tiết kiệm').trim(),
+            icon: g?.icon || '🎯',
+            color: g?.color || '#6366f1',
+            target: Math.max(1000, Math.round(Number(g?.target) || 1000000)),
+            saved: Math.max(0, Math.round(Number(g?.saved) || 0)),
+            deadline: /^\d{4}-\d{2}-\d{2}$/.test(g?.deadline) ? g.deadline : '',
+            note: String(g?.note || '').trim(),
+            createdAt: Number(g?.createdAt) || Date.now()
+        });
+
+        const inferJarId = (tx) => {
+            if (tx.jarId && jars.some(j => j.id === tx.jarId)) return tx.jarId;
+            if (tx.type === 'income') return '';
+            const catDef = EXP_CATS.expense.find(c => c.id === tx.category);
+            if (catDef?.defaultJar && jars.some(j => j.id === catDef.defaultJar)) return catDef.defaultJar;
+            return jars[0]?.id || '';
+        };
+
+        const normExp = (x, fbId = '') => ({
+            id: x?.id || fbId || ('tx_' + Date.now()),
+            type: x?.type === 'income' ? 'income' : 'expense',
+            amount: Math.max(0, Math.round(Number(x?.amount) || 0)),
+            category: String(x?.category || 'Khác'),
+            jarId: String(x?.jarId || ''),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(x?.date) ? x.date : todayKey(),
+            note: String(x?.note || '').trim(),
+            createdAt: Number(x?.createdAt) || Date.now()
+        });
+
+        const getJarById = (id) => jars.find(j => j.id === id) || null;
+        const getCatIcon = (type, catId) => {
+            const list = EXP_CATS[type] || EXP_CATS.expense;
+            return (list.find(c => c.id === catId) || list[list.length - 1]).icon;
+        };
+
+        // 5. ĐỒNG BỘ FIREBASE & DỰ PHÒNG LOCALSTORAGE
+        const saveLocalAll = () => {
+            try {
+                const cur = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || '{}');
+                localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ ...cur, expenses, expenseBudget }));
+                localStorage.setItem(LOCAL_JARS_KEY, JSON.stringify({ jars, goals }));
+            } catch {}
+        };
+        const loadLocalAll = () => {
+            try {
+                const d = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || 'null');
+                if (d?.expenses) expenses = d.expenses.map(x => normExp(x)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                if (d?.expenseBudget > 0) expenseBudget = d.expenseBudget;
+                const j = JSON.parse(localStorage.getItem(LOCAL_JARS_KEY) || 'null');
+                if (Array.isArray(j?.jars) && j.jars.length) jars = j.jars.map(normJar);
+                else jars = DEFAULT_JARS(expenseBudget);
+                if (Array.isArray(j?.goals)) goals = j.goals.map(normGoal);
+            } catch {}
+        };
+
+        const prefsRef = () => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'settings', 'preferences');
+        const accRef = (k) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'accounts', k);
+        const guestExpDoc = (id) => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'expenses', id);
+
+        const setSyncUI = (st) => {
+            const cls = { connecting: 'bg-amber-400 animate-pulse', saving: 'bg-indigo-500 animate-pulse', synced: 'bg-emerald-500', offline: 'bg-slate-400', error: 'bg-rose-500' };
+            $('sync-dot').className = `w-2 h-2 rounded-full shrink-0 ${cls[st] || cls.synced}`;
+            $('acc-pill').classList.remove('hidden');
+            $('acc-pill').classList.add('md:inline-flex');
+            $('acc-label').textContent = activeAcc ? activeAcc.displayName : (cloudOk ? 'Khách (Cloud)' : 'Offline');
+            $('footer-note').textContent = activeAcc
+                ? `Đang đồng bộ tự động vào tài khoản ${activeAcc.displayName} (${activeAcc.identifier}).`
+                : cloudOk ? 'Đang dùng chế độ Khách trên Cloud. Đăng nhập ở HabitFlow để đồng bộ nhiều thiết bị.' : 'Đang lưu cục bộ trên trình duyệt (Offline).';
+        };
+
+        async function initCloud() {
+            setSyncUI('connecting');
+            try {
+                const app = initializeApp(CLOUD_CFG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                user = (await signInAnonymously(auth)).user;
+                cloudOk = true;
+
+                const pSnap = await getDoc(prefsRef());
+                const prefs = pSnap.exists() ? (pSnap.data() || {}) : {};
+                if (prefs.theme) applyTheme(prefs.theme === 'dark', false);
+                if (prefs.expenseBudget > 0) expenseBudget = prefs.expenseBudget;
+                if (Array.isArray(prefs.expenseJars) && prefs.expenseJars.length) jars = prefs.expenseJars.map(normJar);
+                if (Array.isArray(prefs.expenseGoals)) goals = prefs.expenseGoals.map(normGoal);
+
+                if (prefs.activeAccountKey) {
+                    const aSnap = await getDoc(accRef(prefs.activeAccountKey));
+                    if (aSnap.exists()) {
+                        const d = aSnap.data();
+                        activeAcc = { accountKey: prefs.activeAccountKey, identifier: d.identifier || '', displayName: d.displayName || 'Người dùng' };
+                    }
+                }
+                subscribeData();
+            } catch (err) {
+                console.warn('Chuyển sang chế độ cục bộ:', err);
+                cloudOk = false;
+                setSyncUI('offline');
+                renderAll();
+            }
+        }
+
+        function subscribeData() {
+            unsubs.forEach(u => { try { u(); } catch {} });
+            unsubs = [];
+            if (!cloudOk || !db || !user) return;
+            setSyncUI('connecting');
+
+            if (activeAcc) {
+                unsubs.push(onSnapshot(accRef(activeAcc.accountKey), (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data() || {};
+                        expenses = Object.entries(d.expensesMap || {})
+                            .map(([k, v]) => normExp(v, k))
+                            .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                        if (d.expenseBudget > 0) expenseBudget = d.expenseBudget;
+                        if (Array.isArray(d.expenseJars) && d.expenseJars.length) jars = d.expenseJars.map(normJar);
+                        else jars = DEFAULT_JARS(expenseBudget);
+                        if (Array.isArray(d.expenseGoals)) goals = d.expenseGoals.map(normGoal);
+                        if (d.theme) applyTheme(d.theme === 'dark', false);
+                        if (d.displayName) activeAcc.displayName = d.displayName;
+                    }
+                    setSyncUI('synced');
+                    saveLocalAll();
+                    renderAll();
+                }, () => setSyncUI('error')));
+            } else {
+                unsubs.push(onSnapshot(collection(db, 'artifacts', APP_ID, 'users', user.uid, 'expenses'), (snap) => {
+                    expenses = snap.docs
+                        .map(d => normExp(d.data(), d.id))
+                        .sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                    setSyncUI('synced');
+                    saveLocalAll();
+                    renderAll();
+                }, () => setSyncUI('error')));
+            }
+        }
+
+        async function saveTxCloud(tx) {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                if (activeAcc) await setDoc(accRef(activeAcc.accountKey), { expensesMap: { [tx.id]: tx }, updatedAt: Date.now() }, { merge: true });
+                else await setDoc(guestExpDoc(tx.id), tx);
+                setSyncUI('synced');
+            } catch (e) { console.error(e); setSyncUI('error'); }
+        }
+
+        async function deleteTxCloud(txId) {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                if (activeAcc) await updateDoc(accRef(activeAcc.accountKey), { [`expensesMap.${txId}`]: deleteField(), updatedAt: Date.now() });
+                else await deleteDoc(guestExpDoc(txId));
+                setSyncUI('synced');
+            } catch (e) { console.error(e); setSyncUI('error'); }
+        }
+
+        async function saveJarsAndBudgetCloud() {
+            const sumBudget = jars.reduce((s, j) => s + (j.budget || 0), 0);
+            if (sumBudget > 0) expenseBudget = sumBudget;
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                const payload = { expenseJars: jars, expenseBudget, updatedAt: Date.now() };
+                if (activeAcc) await setDoc(accRef(activeAcc.accountKey), payload, { merge: true });
+                else await setDoc(prefsRef(), payload, { merge: true });
+                setSyncUI('synced');
+            } catch (e) { console.error(e); setSyncUI('error'); }
+        }
+
+        async function saveGoalsCloud() {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                const payload = { expenseGoals: goals, updatedAt: Date.now() };
+                if (activeAcc) await setDoc(accRef(activeAcc.accountKey), payload, { merge: true });
+                else await setDoc(prefsRef(), payload, { merge: true });
+                setSyncUI('synced');
+            } catch (e) { console.error(e); setSyncUI('error'); }
+        }
+
+        async function saveThemeCloud(dark) {
+            if (!cloudOk || !user) return;
+            try {
+                const fields = { theme: dark ? 'dark' : 'light', updatedAt: Date.now() };
+                if (activeAcc) await setDoc(accRef(activeAcc.accountKey), fields, { merge: true });
+                else await setDoc(prefsRef(), fields, { merge: true });
+            } catch {}
+        }
+
+        // 6. TÍNH TOÁN DỮ LIỆU THEO KỲ (THÁNG / NĂM) & THEO TỪNG HŨ
+        function getPeriodTransactions() {
+            const pref = viewMode === 'month' ? `${curY}-${pad2(curM + 1)}` : `${curY}-`;
+            return expenses.filter(tx => tx.date.startsWith(pref));
+        }
+
+        function computeJarStats(periodTxs) {
+            const mult = viewMode === 'year' ? 12 : 1;
+            const spentMap = {};
+            const countMap = {};
+            jars.forEach(j => { spentMap[j.id] = 0; countMap[j.id] = 0; });
+
+            periodTxs.forEach(tx => {
+                if (tx.type !== 'expense') return;
+                const jid = inferJarId(tx);
+                if (jid) {
+                    spentMap[jid] = (spentMap[jid] || 0) + tx.amount;
+                    countMap[jid] = (countMap[jid] || 0) + 1;
+                }
+            });
+
+            return jars.map(j => {
+                const limit = (j.budget || 0) * mult;
+                const spent = spentMap[j.id] || 0;
+                const remaining = limit - spent;
+                const pct = limit > 0 ? Math.round((spent / limit) * 100) : (spent > 0 ? 100 : 0);
+                return { ...j, limit, spent, remaining, usedPct: pct, txCount: countMap[j.id] || 0 };
+            });
+        }
+
+        // 7. RENDER GIAO DIỆN CHÍNH
+        function renderKPIs(periodTxs, jarStats) {
+            const tk = todayKey();
+            const totExp = periodTxs.filter(x => x.type === 'expense').reduce((s, x) => s + x.amount, 0);
+            const incTxs = periodTxs.filter(x => x.type === 'income');
+            const totInc = incTxs.reduce((s, x) => s + x.amount, 0);
+            const todayExp = expenses.filter(x => x.type === 'expense' && x.date === tk).reduce((s, x) => s + x.amount, 0);
+            const totLimit = jarStats.reduce((s, j) => s + j.limit, 0);
+            const totJarRem = totLimit - totExp;
+            const net = totInc - totExp;
+            const usedPct = totLimit > 0 ? Math.round((totExp / totLimit) * 100) : 0;
+
+            $('btn-cur-period').textContent = viewMode === 'month' ? `Tháng ${curM + 1}, ${curY}` : `Năm ${curY}`;
+            const onBtn = 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 shadow-sm text-emerald-600 dark:text-emerald-400';
+            const offBtn = 'px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200';
+            $('mode-month').className = viewMode === 'month' ? onBtn : offBtn;
+            $('mode-year').className = viewMode === 'year' ? onBtn : offBtn;
+
+            $('kpi-exp-lbl').textContent = viewMode === 'month' ? 'Tổng chi tháng' : `Tổng chi năm ${curY}`;
+            $('kpi-inc-lbl').textContent = viewMode === 'month' ? 'Tổng thu tháng' : `Tổng thu năm ${curY}`;
+            $('kpi-expense').textContent = fmtVnd(totExp);
+            $('kpi-budget-bar').style.width = `${Math.min(100, usedPct)}%`;
+            $('kpi-budget-bar').className = `h-full rounded-full transition-all duration-500 ${usedPct >= 100 ? 'bg-rose-500' : usedPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500'}`;
+            $('kpi-budget-sub').textContent = `${usedPct}% tổng hạn mức (${fmtShortVnd(totLimit)})`;
+
+            $('kpi-income').textContent = fmtVnd(totInc);
+            $('kpi-inc-cnt').textContent = `${incTxs.length} khoản thu`;
+
+            $('kpi-jar-rem').textContent = fmtVnd(totJarRem);
+            $('kpi-jar-rem').className = `text-xl sm:text-2xl font-black tabular-nums truncate ${totJarRem < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-600 dark:text-indigo-400'}`;
+            $('kpi-jar-tot').textContent = `Tổng hạn mức: ${fmtVnd(totLimit)}`;
+
+            $('kpi-net').textContent = `${net >= 0 ? '+' : ''}${fmtVnd(net)}`;
+            $('kpi-net').className = `text-xl sm:text-2xl font-black tabular-nums truncate ${net >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+            $('kpi-today-spent').textContent = `Hôm nay chi: ${fmtVnd(todayExp)}`;
+        }
+
+        function renderJarsGrid(jarStats) {
+            $('jar-count-badge').textContent = `${jarStats.length} hũ`;
+            $('btn-clear-jar-filter').classList.toggle('hidden', activeJarFilter === 'all');
+
+            $('jars-grid').innerHTML = jarStats.map(j => {
+                const isOver = j.remaining < 0;
+                const isWarn = !isOver && j.usedPct >= 80;
+                const isSelected = activeJarFilter === j.id;
+                // Mực tiền còn lại trong hũ (100% đầy khi chưa tiêu, vơi dần khi chi)
+                const fillRemainPct = j.limit > 0 ? Math.max(0, Math.min(100, Math.round((j.remaining / j.limit) * 100))) : 0;
+                const statusBadge = isOver
+                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold">⚠️ Vượt ${fmtShortVnd(Math.abs(j.remaining))}</span>`
+                    : isWarn
+                        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold">⚡ Sắp cạn (${j.usedPct}%)</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">Còn ${fillRemainPct}%</span>`;
+
+                return `
+                <div data-jid="${esc(j.id)}" class="jar-card card-enter relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl border p-4 flex flex-col justify-between gap-3.5 cursor-pointer ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/35 shadow-md' : isOver ? 'border-rose-300 dark:border-rose-800/80' : 'border-slate-200/80 dark:border-slate-800'}">
+                    <!-- Thanh màu nhấn đỉnh thẻ -->
+                    <div class="absolute top-0 inset-x-0 h-1" style="background:${j.color}"></div>
+
+                    <!-- Hàng đầu: Hình bình thủy tinh chứa mực tiền + Tên hũ + Nút sửa -->
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <!-- Biểu tượng Chiếc Hũ có mực nước đầy/vơi -->
+                            <div class="relative w-12 h-14 rounded-b-2xl rounded-t-lg border-2 border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/70 overflow-hidden shrink-0 flex items-center justify-center shadow-inner">
+                                <div class="jar-liquid absolute bottom-0 inset-x-0 opacity-35" style="height:${fillRemainPct}%; background:${isOver ? '#f43f5e' : j.color}"></div>
+                                <span class="relative z-10 text-xl drop-shadow-sm">${esc(j.icon)}</span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h3 class="text-sm sm:text-base font-extrabold truncate">${esc(j.name)}</h3>
+                                    ${j.pct > 0 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">${j.pct}%</span>` : ''}
+                                </div>
+                                <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(j.desc || `${j.txCount} giao dịch`)}</p>
+                                <div class="mt-1">${statusBadge}</div>
+                            </div>
+                        </div>
+
+                        <button type="button" data-edit-jar="${esc(j.id)}" title="Chỉnh sửa hũ"
+                            class="jar-edit-btn p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition-colors">
+                            ✏️
+                        </button>
+                    </div>
+
+                    <!-- Số tiền đã chi / hạn mức + Thanh tiến độ -->
+                    <div class="space-y-1.5">
+                        <div class="flex items-baseline justify-between gap-2 text-xs">
+                            <span class="text-slate-500 dark:text-slate-400">Đã chi: <strong class="text-slate-900 dark:text-white tabular-nums">${fmtVnd(j.spent)}</strong></span>
+                            <span class="text-[11px] font-bold text-slate-400 tabular-nums">/ ${fmtVnd(j.limit)}</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width:${Math.min(100, j.usedPct)}%; background:${isOver ? '#f43f5e' : isWarn ? '#f59e0b' : j.color}"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="font-bold ${isOver ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">
+                                ${isOver ? `Âm ${fmtVnd(Math.abs(j.remaining))}` : `Còn lại: ${fmtVnd(j.remaining)}`}
+                            </span>
+                            <span class="text-slate-400">${j.txCount} lượt</span>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động nhanh trên từng hũ -->
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <button type="button" data-spend-jar="${esc(j.id)}"
+                            class="jar-spend-btn flex-1 py-1.5 px-2.5 rounded-xl text-xs font-extrabold text-white shadow-sm transition-all active:scale-95"
+                            style="background:${j.color}">
+                            + Chi từ hũ này
+                        </button>
+                        <button type="button" data-filter-jar="${esc(j.id)}"
+                            class="jar-filter-btn px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all ${isSelected ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                            ${isSelected ? '✓ Đang lọc' : 'Xem lịch sử'}
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Gắn sự kiện cho thẻ hũ
+            $('jars-grid').querySelectorAll('.jar-edit-btn').forEach(b => b.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openJarModal(getJarById(b.dataset.editJar));
+            }));
+            $('jars-grid').querySelectorAll('.jar-spend-btn').forEach(b => b.addEventListener('click', (e) => {
+                e.stopPropagation();
+                qType = 'expense';
+                qSelectedJar = b.dataset.spendJar;
+                const j = getJarById(qSelectedJar);
+                renderQuickFormControls();
+                if (j?.defaultCat && EXP_CATS.expense.some(c => c.id === j.defaultCat)) $('q-cat').value = j.defaultCat;
+                $('quick-tx-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(() => $('q-amount').focus(), 250);
+            }));
+            $('jars-grid').querySelectorAll('.jar-filter-btn').forEach(b => b.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = b.dataset.filterJar;
+                activeJarFilter = activeJarFilter === id ? 'all' : id;
+                $('tx-jar-filter').value = activeJarFilter;
+                renderAll();
+            }));
+            $('jars-grid').querySelectorAll('.jar-card').forEach(card => card.addEventListener('click', () => {
+                const id = card.dataset.jid;
+                activeJarFilter = activeJarFilter === id ? 'all' : id;
+                $('tx-jar-filter').value = activeJarFilter;
+                renderAll();
+            }));
+        }
+
+        function renderGoals() {
+            const totalSaved = goals.reduce((s, g) => s + (g.saved || 0), 0);
+            const totalTarget = goals.reduce((s, g) => s + (g.target || 0), 0);
+            $('goal-count-badge').textContent = `${goals.length} mục tiêu`;
+            $('goal-total-badge').classList.toggle('hidden', goals.length === 0);
+            $('goal-total-badge').textContent = `Đã gom: ${fmtShortVnd(totalSaved)} / ${fmtShortVnd(totalTarget)}`;
+            $('goals-empty').classList.toggle('hidden', goals.length > 0);
+            $('goals-grid').classList.toggle('hidden', goals.length === 0);
+            if (!goals.length) return;
+
+            const todayMs = new Date(now0.getFullYear(), now0.getMonth(), now0.getDate()).getTime();
+
+            $('goals-grid').innerHTML = goals.map(g => {
+                const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
+                const rem = Math.max(0, g.target - g.saved);
+                const done = g.saved >= g.target;
+
+                let deadlineBadge = '';
+                let paceHint = '';
+                if (done) {
+                    deadlineBadge = `<span class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold">🎉 Hoàn thành!</span>`;
+                } else if (g.deadline) {
+                    const p = g.deadline.split('-').map(Number);
+                    const dlMs = new Date(p[0], p[1] - 1, p[2]).getTime();
+                    const daysLeft = Math.ceil((dlMs - todayMs) / 86400000);
+                    if (daysLeft < 0) {
+                        deadlineBadge = `<span class="px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-[10px] font-extrabold">⏰ Quá hạn ${Math.abs(daysLeft)} ngày</span>`;
+                    } else if (daysLeft === 0) {
+                        deadlineBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold">⚡ Hạn hôm nay</span>`;
+                    } else {
+                        deadlineBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">⏳ Còn ${daysLeft} ngày</span>`;
+                        const perDay = Math.ceil(rem / daysLeft / 1000) * 1000;
+                        paceHint = `Cần ~${fmtShortVnd(perDay)}/ngày`;
+                    }
+                }
+
+                return `
+                <div class="jar-card card-enter relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl border p-4 flex flex-col justify-between gap-3.5 ${done ? 'border-emerald-400/80 dark:border-emerald-700 bg-emerald-50/20 dark:bg-emerald-950/15' : 'border-slate-200/80 dark:border-slate-800'}">
+                    <div class="absolute top-0 inset-x-0 h-1" style="background:${done ? '#10b981' : g.color}"></div>
+
+                    <div class="flex items-start justify-between gap-2.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0" style="background:${g.color}20">${esc(g.icon)}</div>
+                            <div class="min-w-0">
+                                <h3 class="text-sm sm:text-base font-extrabold truncate">${esc(g.name)}</h3>
+                                <p class="text-[11px] text-slate-400 truncate mt-0.5">${esc(g.note || (g.deadline ? `Hạn: ${g.deadline.split('-').reverse().join('/')}` : 'Không giới hạn ngày'))}</p>
+                                ${deadlineBadge ? `<div class="mt-1">${deadlineBadge}</div>` : ''}
+                            </div>
+                        </div>
+                        <button type="button" data-edit-goal="${esc(g.id)}" title="Sửa mục tiêu"
+                            class="goal-edit-btn p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0 transition-colors">✏️</button>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-baseline justify-between gap-2 text-xs">
+                            <span class="font-extrabold tabular-nums" style="color:${done ? '#10b981' : g.color}">${fmtVnd(g.saved)}</span>
+                            <span class="text-[11px] font-bold text-slate-400 tabular-nums">/ ${fmtVnd(g.target)} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${done ? '#10b981' : g.color}"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                            <span>${done ? '✨ Đã đạt 100% mục tiêu!' : `Còn thiếu: <strong class="text-slate-700 dark:text-slate-200">${fmtVnd(rem)}</strong>`}</span>
+                            ${paceHint ? `<span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 shrink-0">${paceHint}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <button type="button" data-fund-goal="${esc(g.id)}" data-fmode="add"
+                            class="goal-fund-btn flex-1 py-1.5 px-2.5 rounded-xl text-xs font-extrabold text-white shadow-sm transition-all active:scale-95"
+                            style="background:${done ? '#10b981' : g.color}">
+                            + Nạp thêm
+                        </button>
+                        <button type="button" data-fund-goal="${esc(g.id)}" data-fmode="sub"
+                            class="goal-fund-btn px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 transition-all active:scale-95">
+                            − Rút
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            $('goals-grid').querySelectorAll('.goal-edit-btn').forEach(b => b.addEventListener('click', () => {
+                const g = goals.find(x => x.id === b.dataset.editGoal);
+                if (g) openGoalModal(g);
+            }));
+            $('goals-grid').querySelectorAll('.goal-fund-btn').forEach(b => b.addEventListener('click', () => {
+                const g = goals.find(x => x.id === b.dataset.fundGoal);
+                if (g) openGoalFundModal(g, b.dataset.fmode);
+            }));
+        }
+
+        function renderQuickFormControls() {
+            const isExp = qType === 'expense';
+            $('q-type-exp').className = `px-3 py-1 rounded-lg transition-all ${isExp ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-500'}`;
+            $('q-type-inc').className = `px-3 py-1 rounded-lg transition-all ${!isExp ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500'}`;
+            $('q-jar-wrap').classList.toggle('hidden', !isExp);
+            $('q-inc-split-wrap').classList.toggle('hidden', isExp);
+            $('q-submit-btn').textContent = isExp ? '💸 Lưu khoản chi' : '💰 Lưu khoản thu';
+            $('q-submit-btn').className = `w-full py-2.5 rounded-xl text-white text-sm font-extrabold shadow-sm transition-all active:scale-[0.98] ${isExp ? 'bg-rose-600 hover:bg-rose-700' : 'bg-emerald-600 hover:bg-emerald-700'}`;
+
+            if (!jars.some(j => j.id === qSelectedJar) && jars.length) qSelectedJar = jars[0].id;
+
+            $('q-jar-pills').innerHTML = jars.map(j => {
+                const on = j.id === qSelectedJar;
+                return `<button type="button" data-qjar="${esc(j.id)}" class="q-jar-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left text-xs font-bold transition-all ${on ? 'text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:border-slate-400'}" style="${on ? `background:${j.color};border-color:${j.color}` : ''}">
+                    <span class="text-sm shrink-0">${esc(j.icon)}</span>
+                    <span class="truncate">${esc(j.name)}</span>
+                </button>`;
+            }).join('');
+            $('q-jar-pills').querySelectorAll('.q-jar-btn').forEach(b => b.addEventListener('click', () => {
+                qSelectedJar = b.dataset.qjar;
+                const j = getJarById(qSelectedJar);
+                renderQuickFormControls();
+                if (j?.defaultCat && EXP_CATS.expense.some(c => c.id === j.defaultCat)) $('q-cat').value = j.defaultCat;
+            }));
+
+            const prevCat = $('q-cat').value;
+            const list = EXP_CATS[qType] || EXP_CATS.expense;
+            $('q-cat').innerHTML = list.map(c => `<option value="${esc(c.id)}">${c.icon} ${esc(c.id)}</option>`).join('');
+            if (list.some(c => c.id === prevCat)) $('q-cat').value = prevCat;
+        }
+
+        function renderTxList(periodTxs) {
+            // Cập nhật dropdown lọc theo hũ
+            const jFilterEl = $('tx-jar-filter');
+            jFilterEl.innerHTML = `<option value="all">Tất cả các hũ</option>${jars.map(j => `<option value="${esc(j.id)}" ${activeJarFilter === j.id ? 'selected' : ''}>${esc(j.icon)} ${esc(j.name)}</option>`).join('')}`;
+
+            const typeF = $('tx-type-filter').value;
+            const q = ($('tx-search').value || '').trim().toLowerCase();
+
+            const filtered = periodTxs.filter(tx => {
+                if (typeF !== 'all' && tx.type !== typeF) return false;
+                const jid = inferJarId(tx);
+                if (activeJarFilter !== 'all' && (tx.type !== 'expense' || jid !== activeJarFilter)) return false;
+                if (q) {
+                    const jName = getJarById(jid)?.name || '';
+                    const hay = `${tx.note} ${tx.category} ${jName} ${tx.date}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            $('tx-count-badge').textContent = `${filtered.length}`;
+            $('tx-empty').classList.toggle('hidden', filtered.length > 0);
+            $('tx-list').innerHTML = filtered.map(tx => {
+                const isExp = tx.type === 'expense';
+                const j = isExp ? getJarById(inferJarId(tx)) : null;
+                const catIcon = getCatIcon(tx.type, tx.category);
+                return `<div class="flex items-center justify-between gap-2.5 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:${isExp && j ? j.color + '1f' : 'rgba(16,185,129,0.14)'}">${catIcon}</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center flex-wrap gap-1.5">
+                                <span class="text-xs sm:text-sm font-bold truncate">${esc(tx.note || tx.category)}</span>
+                                ${j ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold text-white shrink-0" style="background:${j.color}">${esc(j.icon)} ${esc(j.name)}</span>` : '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 shrink-0">Thu nhập</span>'}
+                            </div>
+                            <div class="text-[11px] text-slate-400 mt-0.5 truncate">${fmtVnDate(tx.date)} • ${esc(tx.category)}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-xs sm:text-sm font-black tabular-nums ${isExp ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${isExp ? '-' : '+'}${fmtVnd(tx.amount)}</span>
+                        <button type="button" data-edtx="${esc(tx.id)}" title="Sửa" class="tx-ed p-1 text-slate-400 hover:text-indigo-600 text-xs">✏️</button>
+                        <button type="button" data-dltx="${esc(tx.id)}" title="Xóa" class="tx-dl p-1 text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            $('tx-list').querySelectorAll('.tx-ed').forEach(b => b.addEventListener('click', () => {
+                const tx = expenses.find(x => x.id === b.dataset.edtx);
+                if (tx) openTxModal(tx);
+            }));
+            $('tx-list').querySelectorAll('.tx-dl').forEach(b => b.addEventListener('click', () => {
+                const tx = expenses.find(x => x.id === b.dataset.dltx);
+                if (!tx) return;
+                confirmAction('Xóa giao dịch?', `Xóa khoản ${tx.type === 'expense' ? 'chi' : 'thu'} ${fmtVnd(tx.amount)} (${tx.note || tx.category})?`, () => {
+                    expenses = expenses.filter(x => x.id !== tx.id);
+                    renderAll();
+                    deleteTxCloud(tx.id);
+                    toast('Đã xóa giao dịch.');
+                });
+            }));
+        }
+
+        // 8. VẼ BIỂU ĐỒ SVG (CỘT & DONUT TỶ TRỌNG HŨ)
+        function renderCharts(periodTxs, jarStats) {
+            const tk = todayKey();
+            let items = [];
+            if (viewMode === 'month') {
+                $('chart-bar-title').textContent = `📊 Chi tiêu từng ngày — Tháng ${curM + 1}/${curY}`;
+                const dim = new Date(curY, curM + 1, 0).getDate();
+                for (let d = 1; d <= dim; d++) {
+                    const key = `${curY}-${pad2(curM + 1)}-${pad2(d)}`;
+                    const val = periodTxs.filter(x => x.type === 'expense' && x.date === key).reduce((s, x) => s + x.amount, 0);
+                    items.push({ key, lbl: String(d), val, today: key === tk, future: key > tk, showLbl: d === 1 || d % 5 === 0 || d === dim || key === tk });
+                }
+            } else {
+                $('chart-bar-title').textContent = `📊 Chi tiêu 12 tháng — Năm ${curY}`;
+                for (let m = 0; m < 12; m++) {
+                    const pref = `${curY}-${pad2(m + 1)}`;
+                    const val = periodTxs.filter(x => x.type === 'expense' && x.date.startsWith(pref)).reduce((s, x) => s + x.amount, 0);
+                    items.push({ key: pref, m, lbl: `T${m + 1}`, val, today: curY === now0.getFullYear() && m === now0.getMonth(), future: false, showLbl: true });
+                }
+            }
+
+            const maxVal = Math.max(100000, ...items.map(i => i.val)) * 1.15;
+            const W = 640, H = 190, pL = 48, pR = 12, pT = 16, pB = 26, pw = W - pL - pR, ph = H - pT - pB;
+            const step = pw / Math.max(1, items.length), bw = Math.max(7, Math.min(26, step * 0.62));
+            let grid = '';
+            [0, 0.5, 1].forEach(r => {
+                const y = pT + ph - r * ph;
+                grid += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="1" ${r > 0 ? 'stroke-dasharray="4 4"' : ''}/>
+                         <text x="${pL - 6}" y="${y + 4}" text-anchor="end" font-size="9.5" class="text-slate-400 fill-current">${fmtShortVnd(Math.round(maxVal * r)).replace('đ', '')}</text>`;
+            });
+            const bars = items.map((it, i) => {
+                const cx = pL + i * step + step / 2, x = cx - bw / 2;
+                const h = it.val > 0 ? Math.max(4, (it.val / maxVal) * ph) : 0;
+                const y = pT + ph - h;
+                return `<g class="exp-bar cursor-pointer" data-i="${i}">
+                    <rect x="${pL + i * step}" y="${pT}" width="${step}" height="${ph + 20}" fill="transparent"/>
+                    <rect x="${x}" y="${pT}" width="${bw}" height="${ph}" rx="4" class="text-slate-200/55 dark:text-slate-800/60 fill-current"/>
+                    ${h > 0 ? `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${it.today ? '#f43f5e' : '#10b981'}"/>` : ''}
+                    ${it.showLbl ? `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="9.5" class="${it.today ? 'text-rose-500 font-bold' : 'text-slate-400'} fill-current">${it.lbl}</text>` : ''}
+                </g>`;
+            }).join('');
+            $('chart-bar-box').innerHTML = `<div class="min-w-[460px]"><svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">${grid}${bars}</svg></div>`;
+            $('chart-bar-box').querySelectorAll('.exp-bar').forEach(el => {
+                const it = items[Number(el.dataset.i)];
+                const show = () => $('chart-hover-info').innerHTML = viewMode === 'month'
+                    ? `📌 <strong>${fmtVnDate(it.key)}</strong>: đã chi <strong class="text-rose-600 dark:text-rose-400">${fmtVnd(it.val)}</strong>`
+                    : `📊 <strong>Tháng ${it.m + 1}/${curY}</strong>: đã chi <strong class="text-rose-600 dark:text-rose-400">${fmtVnd(it.val)}</strong> (bấm để xem chi tiết tháng)`;
+                el.addEventListener('mouseenter', show);
+                el.addEventListener('click', () => {
+                    show();
+                    if (viewMode === 'year') { curM = it.m; viewMode = 'month'; renderAll(); }
+                });
+            });
+
+            // Biểu đồ Donut theo Hũ
+            const totalSpent = jarStats.reduce((s, j) => s + j.spent, 0);
+            const activeJars = [...jarStats].filter(j => j.spent > 0).sort((a, b) => b.spent - a.spent);
+            const R = 54, C = 2 * Math.PI * R;
+            let accOff = 0;
+            const slices = activeJars.map(j => {
+                const frac = j.spent / Math.max(1, totalSpent);
+                const len = frac * C;
+                const seg = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${j.color}" stroke-width="20" stroke-dasharray="${len.toFixed(1)} ${(C - len).toFixed(1)}" stroke-dashoffset="${(-accOff).toFixed(1)}"/>`;
+                accOff += len;
+                return seg;
+            }).join('');
+
+            $('chart-donut-box').innerHTML = `
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                    <svg viewBox="0 0 140 140" class="w-full h-full -rotate-90">
+                        <circle cx="70" cy="70" r="${R}" fill="none" class="text-slate-200 dark:text-slate-800 stroke-current" stroke-width="20"/>
+                        ${slices}
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Tổng chi</span>
+                        <span class="text-xs sm:text-sm font-black tabular-nums">${fmtShortVnd(totalSpent)}</span>
+                    </div>
+                </div>`;
+
+            $('chart-donut-legend').innerHTML = activeJars.length
+                ? activeJars.map(j => {
+                    const p = Math.round((j.spent / Math.max(1, totalSpent)) * 100);
+                    return `<div class="space-y-1">
+                        <div class="flex items-center justify-between text-xs gap-2">
+                            <span class="font-bold truncate flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${j.color}"></span>${esc(j.icon)} ${esc(j.name)}</span>
+                            <span class="font-extrabold tabular-nums shrink-0">${p}% <span class="text-[10px] font-semibold text-slate-400">(${fmtShortVnd(j.spent)})</span></span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full rounded-full" style="width:${p}%;background:${j.color}"></div></div>
+                    </div>`;
+                }).join('')
+                : '<p class="text-xs text-slate-400 text-center py-6">Chưa có khoản chi nào trong kỳ này để vẽ tỷ trọng.</p>';
+        }
+
+        function renderAll() {
+            const periodTxs = getPeriodTransactions();
+            const jarStats = computeJarStats(periodTxs);
+            renderKPIs(periodTxs, jarStats);
+            renderJarsGrid(jarStats);
+            renderGoals();
+            renderQuickFormControls();
+            renderTxList(periodTxs);
+            renderCharts(periodTxs, jarStats);
+        }
+
+        // 9. CÁC MODAL (TẠO/SỬA HŨ, MỤC TIÊU, CHIA NGÂN SÁCH, CHUYỂN HŨ, SỬA GIAO DỊCH)
+        function openJarModal(jar = null) {
+            $('mj-title').textContent = jar ? `✏️ Sửa hũ "${jar.name}"` : '🏺 Tạo hũ chi tiêu mới';
+            $('mj-id').value = jar ? jar.id : '';
+            $('mj-name').value = jar ? jar.name : '';
+            $('mj-budget').value = jar ? jar.budget : 500000;
+            $('mj-pct').value = jar ? jar.pct : 10;
+            $('mj-desc').value = jar ? jar.desc : '';
+            mjSelEmoji = jar ? jar.icon : JAR_EMOJIS[0];
+            mjSelColor = jar ? jar.color : JAR_COLORS[0].hex;
+            $('mj-delete').classList.toggle('hidden', !jar || jars.length <= 1);
+
+            const drawPickers = () => {
+                $('mj-emoji-box').innerHTML = JAR_EMOJIS.map(e => `<button type="button" data-e="${e}" class="mje h-9 rounded-xl text-lg ${e === mjSelEmoji ? 'bg-emerald-100 dark:bg-emerald-900 ring-2 ring-emerald-500' : 'bg-slate-100 dark:bg-slate-800'}">${e}</button>`).join('');
+                $('mj-emoji-box').querySelectorAll('.mje').forEach(b => b.addEventListener('click', () => { mjSelEmoji = b.dataset.e; drawPickers(); }));
+                $('mj-color-box').innerHTML = JAR_COLORS.map(c => `<button type="button" data-c="${c.hex}" class="mjc w-7 h-7 rounded-full transition-transform ${c.hex === mjSelColor ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white scale-110' : 'opacity-75'}" style="background:${c.hex}"></button>`).join('');
+                $('mj-color-box').querySelectorAll('.mjc').forEach(b => b.addEventListener('click', () => { mjSelColor = b.dataset.c; drawPickers(); }));
+            };
+            drawPickers();
+            toggleModal('m-jar', true);
+        }
+
+        function openBudgetSplitModal() {
+            const curTot = jars.reduce((s, j) => s + (j.budget || 0), 0) || expenseBudget || 5000000;
+            $('mb-total').value = curTot;
+            renderBudgetSplitPreview();
+            toggleModal('m-budget', true);
+        }
+
+        function renderBudgetSplitPreview() {
+            const total = Math.max(0, Number($('mb-total').value) || 0);
+            const sumPct = jars.reduce((s, j) => s + (j.pct || 0), 0) || 100;
+            $('mb-preview').innerHTML = jars.map(j => {
+                const share = Math.round((total * (j.pct || 0)) / sumPct / 1000) * 1000;
+                return `<div class="flex items-center justify-between gap-2">
+                    <span class="font-bold truncate">${esc(j.icon)} ${esc(j.name)} <span class="text-slate-400">(${j.pct}%)</span></span>
+                    <span class="font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">${fmtVnd(share)}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function openTransferModal() {
+            if (jars.length < 2) return toast('Cần có ít nhất 2 hũ để chuyển hạn mức!', 'error');
+            const opts = jars.map(j => `<option value="${esc(j.id)}">${esc(j.icon)} ${esc(j.name)} (Hạn mức: ${fmtVnd(j.budget)})</option>`).join('');
+            $('mt-from').innerHTML = opts;
+            $('mt-to').innerHTML = opts;
+            $('mt-to').selectedIndex = 1;
+            $('mt-amount').value = '';
+            toggleModal('m-transfer', true);
+        }
+
+        function openTxModal(tx = null) {
+            $('mtx-title').textContent = tx ? '✏️ Sửa giao dịch' : '+ Ghi giao dịch mới';
+            $('mtx-id').value = tx ? tx.id : '';
+            mtxType = tx ? tx.type : 'expense';
+            $('mtx-amount').value = tx ? tx.amount : '';
+            $('mtx-date').value = tx ? tx.date : todayKey();
+            $('mtx-note').value = tx ? tx.note : '';
+
+            const syncMtxControls = (initJar = '', initCat = '') => {
+                const isExp = mtxType === 'expense';
+                $('mtx-type-exp').className = `py-1.5 rounded-lg ${isExp ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-500'}`;
+                $('mtx-type-inc').className = `py-1.5 rounded-lg ${!isExp ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500'}`;
+                $('mtx-jar-wrap').classList.toggle('hidden', !isExp);
+                $('mtx-jar').innerHTML = jars.map(j => `<option value="${esc(j.id)}">${esc(j.icon)} ${esc(j.name)}</option>`).join('');
+                if (initJar && jars.some(j => j.id === initJar)) $('mtx-jar').value = initJar;
+                const cats = EXP_CATS[mtxType] || EXP_CATS.expense;
+                $('mtx-cat').innerHTML = cats.map(c => `<option value="${esc(c.id)}">${c.icon} ${esc(c.id)}</option>`).join('');
+                if (initCat && cats.some(c => c.id === initCat)) $('mtx-cat').value = initCat;
+            };
+            $('mtx-type-exp').onclick = () => { mtxType = 'expense'; syncMtxControls(); };
+            $('mtx-type-inc').onclick = () => { mtxType = 'income'; syncMtxControls(); };
+            syncMtxControls(tx ? inferJarId(tx) : qSelectedJar, tx?.category || '');
+            toggleModal('m-tx', true);
+        }
+
+        function openGoalModal(goal = null) {
+            $('mg-title').textContent = goal ? `✏️ Sửa mục tiêu "${goal.name}"` : '🎯 Tạo mục tiêu tiết kiệm';
+            $('mg-id').value = goal ? goal.id : '';
+            $('mg-name').value = goal ? goal.name : '';
+            $('mg-target').value = goal ? goal.target : '';
+            $('mg-saved').value = goal ? goal.saved : 0;
+            $('mg-deadline').value = goal ? goal.deadline : '';
+            $('mg-note').value = goal ? goal.note : '';
+            mgSelEmoji = goal ? goal.icon : GOAL_EMOJIS[0];
+            mgSelColor = goal ? goal.color : '#6366f1';
+            $('mg-delete').classList.toggle('hidden', !goal);
+
+            const drawPickers = () => {
+                $('mg-emoji-box').innerHTML = GOAL_EMOJIS.map(e => `<button type="button" data-e="${e}" class="mge h-9 rounded-xl text-lg ${e === mgSelEmoji ? 'bg-indigo-100 dark:bg-indigo-900 ring-2 ring-indigo-500' : 'bg-slate-100 dark:bg-slate-800'}">${e}</button>`).join('');
+                $('mg-emoji-box').querySelectorAll('.mge').forEach(b => b.addEventListener('click', () => { mgSelEmoji = b.dataset.e; drawPickers(); }));
+                $('mg-color-box').innerHTML = JAR_COLORS.map(c => `<button type="button" data-c="${c.hex}" class="mgc w-7 h-7 rounded-full transition-transform ${c.hex === mgSelColor ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white scale-110' : 'opacity-75'}" style="background:${c.hex}"></button>`).join('');
+                $('mg-color-box').querySelectorAll('.mgc').forEach(b => b.addEventListener('click', () => { mgSelColor = b.dataset.c; drawPickers(); }));
+            };
+            drawPickers();
+            toggleModal('m-goal', true);
+        }
+
+        function openGoalFundModal(goal, mode = 'add') {
+            mgfMode = mode === 'sub' ? 'sub' : 'add';
+            $('mgf-id').value = goal.id;
+            $('mgf-amount').value = '';
+            $('mgf-note').value = '';
+            const pct = Math.min(100, Math.round((goal.saved / Math.max(1, goal.target)) * 100));
+            const rem = Math.max(0, goal.target - goal.saved);
+            $('mgf-summary').innerHTML = `
+                <div class="flex items-center justify-between font-bold">
+                    <span>${esc(goal.icon)} ${esc(goal.name)}</span>
+                    <span class="text-indigo-600 dark:text-indigo-400">${pct}%</span>
+                </div>
+                <div class="text-slate-500 dark:text-slate-400">Đã góp: <strong>${fmtVnd(goal.saved)}</strong> / ${fmtVnd(goal.target)} ${rem > 0 ? `(còn thiếu ${fmtVnd(rem)})` : '🎉'}</div>
+            `;
+
+            // Chọn mặc định hũ Tiết kiệm (jar_lts) nếu có
+            const defJar = jars.find(j => j.id === 'jar_lts' || /tiết kiệm/i.test(j.name)) || jars[0];
+            $('mgf-jar').innerHTML = jars.map(j => `<option value="${esc(j.id)}" ${defJar && j.id === defJar.id ? 'selected' : ''}>${esc(j.icon)} ${esc(j.name)}</option>`).join('');
+
+            const syncModeUI = () => {
+                const isAdd = mgfMode === 'add';
+                $('mgf-title').textContent = isAdd ? `💰 Nạp tiền: ${goal.name}` : `💸 Rút bớt: ${goal.name}`;
+                $('mgf-mode-add').className = `py-1.5 rounded-lg transition-all ${isAdd ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-500'}`;
+                $('mgf-mode-sub').className = `py-1.5 rounded-lg transition-all ${!isAdd ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-500'}`;
+                $('mgf-tx-sync-wrap').classList.toggle('hidden', !isAdd);
+                $('mgf-submit').textContent = isAdd ? 'Xác nhận nạp' : 'Xác nhận rút';
+                $('mgf-submit').className = `px-5 py-2 rounded-xl text-white text-xs font-extrabold ${isAdd ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'}`;
+            };
+            $('mgf-mode-add').onclick = () => { mgfMode = 'add'; syncModeUI(); };
+            $('mgf-mode-sub').onclick = () => { mgfMode = 'sub'; syncModeUI(); };
+            syncModeUI();
+            toggleModal('m-goal-fund', true);
+            setTimeout(() => $('mgf-amount').focus(), 180);
+        }
+
+        function loadDemoGoals() {
+            const nextMonths = (m) => fmtKey(new Date(now0.getFullYear(), now0.getMonth() + m, 28));
+            const samples = [
+                { id: `goal_demo_1_${Date.now()}`, name: 'Quỹ dự phòng khẩn cấp', icon: '🛡️', color: '#10b981', target: 10000000, saved: 3500000, deadline: nextMonths(6), note: 'An tâm tài chính 3-6 tháng' },
+                { id: `goal_demo_2_${Date.now()}`, name: 'Nâng cấp Laptop / Góc học tập', icon: '💻', color: '#6366f1', target: 18000000, saved: 6200000, deadline: nextMonths(8), note: 'Phục vụ học tập & công việc' },
+                { id: `goal_demo_3_${Date.now()}`, name: 'Chuyến du lịch nghỉ dưỡng', icon: '✈️', color: '#f97316', target: 5000000, saved: 1800000, deadline: nextMonths(3), note: 'Tự thưởng sau kỳ thi/dự án' }
+            ];
+            goals = samples.map(normGoal);
+            renderAll();
+            saveGoalsCloud();
+            toast('🎯 Đã nạp 3 mục tiêu tiết kiệm mẫu!', 'success');
+        }
+
+        // 10. XUẤT FILE EXCEL (.CSV) & NẠP MẪU
+        function exportCSV() {
+            const periodTxs = getPeriodTransactions();
+            if (!periodTxs.length) return toast('Không có giao dịch nào trong kỳ đang xem để xuất!', 'error');
+            const header = ['Ngày', 'Loại', 'Hũ chi tiêu', 'Danh mục', 'Số tiền (VNĐ)', 'Ghi chú'];
+            const rows = periodTxs.map(tx => {
+                const jName = tx.type === 'expense' ? (getJarById(inferJarId(tx))?.name || '') : 'Thu nhập';
+                return [
+                    tx.date,
+                    tx.type === 'expense' ? 'Chi tiêu' : 'Thu nhập',
+                    jName,
+                    tx.category,
+                    tx.type === 'expense' ? -tx.amount : tx.amount,
+                    `"${String(tx.note || '').replace(/"/g, '""')}"`
+                ].join(',');
+            });
+            const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `HabitFlow_ChiTieu_${viewMode === 'month' ? `${curY}_${pad2(curM + 1)}` : curY}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('📥 Đã tải xuống file Excel (.csv)!', 'success');
+        }
+
+        function loadDemoExpenses() {
+            const d = (off) => fmtKey(new Date(curY, curM, Math.max(1, Math.min(28, now0.getDate() + off))));
+            const samples = [
+                { type: 'income',  amount: 6000000, category: 'Lương',     jarId: '',         date: d(-5), note: 'Thu nhập tháng này' },
+                { type: 'expense', amount: 45000,   category: 'Ăn uống',   jarId: 'jar_nec',  date: d(0),  note: 'Cơm tấm sườn bì chả' },
+                { type: 'expense', amount: 120000,  category: 'Di chuyển', jarId: 'jar_nec',  date: d(-1), note: 'Đổ xăng đầy bình' },
+                { type: 'expense', amount: 240000,  category: 'Học tập',   jarId: 'jar_edu',  date: d(-2), note: 'Mua sách luyện IELTS' },
+                { type: 'expense', amount: 65000,   category: 'Giải trí',  jarId: 'jar_play', date: d(-1), note: 'Cà phê cùng bạn bè' },
+                { type: 'expense', amount: 500000,  category: 'Tiết kiệm', jarId: 'jar_lts',  date: d(-3), note: 'Bỏ ống tiết kiệm tháng' },
+                { type: 'expense', amount: 150000,  category: 'Cho đi',    jarId: 'jar_give', date: d(-4), note: 'Mua quà sinh nhật' }
+            ];
+            samples.forEach((s, i) => {
+                const tx = normExp({ ...s, id: `tx_demo_${Date.now()}_${i}`, createdAt: Date.now() - i * 1000 });
+                expenses.unshift(tx);
+                saveTxCloud(tx);
+            });
+            expenses.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+            renderAll();
+            toast('✨ Đã nạp các giao dịch mẫu vào các hũ!', 'success');
+        }
+
+        // 11. SÁNG / TỐI & GẮN SỰ KIỆN
+        function applyTheme(dark, sync = true) {
+            document.documentElement.classList.toggle('dark', dark);
+            $('theme-icon').textContent = dark ? '☀️' : '🌙';
+            if (sync) saveThemeCloud(dark);
+        }
+
+        function bindEvents() {
+            $('btn-theme').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
+            $('btn-export-csv').addEventListener('click', exportCSV);
+            $('footer-export-btn').addEventListener('click', exportCSV);
+            $('btn-open-budget').addEventListener('click', openBudgetSplitModal);
+            $('btn-open-transfer').addEventListener('click', openTransferModal);
+            $('btn-add-jar').addEventListener('click', () => openJarModal());
+            $('btn-add-goal').addEventListener('click', () => openGoalModal());
+            $('btn-empty-add-goal').addEventListener('click', () => openGoalModal());
+            $('btn-demo-goals').addEventListener('click', loadDemoGoals);
+            $('btn-add-tx-top').addEventListener('click', () => openTxModal());
+            $('btn-load-demo').addEventListener('click', loadDemoExpenses);
+            $('btn-clear-jar-filter').addEventListener('click', () => { activeJarFilter = 'all'; renderAll(); });
+
+            $('btn-reset-6jars').addEventListener('click', () => confirmAction(
+                'Đặt lại bộ 6 Chiếc Lọ chuẩn?',
+                'Tạo lại 6 hũ chuẩn (Thiết yếu 55%, Giáo dục 10%, Hưởng thụ 10%, Tiết kiệm 10%, Đầu tư 10%, Cho đi 5%) theo tổng ngân sách hiện tại? Các giao dịch cũ vẫn giữ nguyên.',
+                () => {
+                    const tot = jars.reduce((s, j) => s + (j.budget || 0), 0) || expenseBudget || 5000000;
+                    jars = DEFAULT_JARS(tot);
+                    activeJarFilter = 'all';
+                    renderAll();
+                    saveJarsAndBudgetCloud();
+                    toast('✨ Đã đặt lại bộ 6 Chiếc Lọ chuẩn!', 'success');
+                }
+            ));
+
+            // Điều hướng kỳ
+            $('mode-month').addEventListener('click', () => { viewMode = 'month'; renderAll(); });
+            $('mode-year').addEventListener('click', () => { viewMode = 'year'; renderAll(); });
+            $('btn-prev-period').addEventListener('click', () => {
+                if (viewMode === 'month') { if (--curM < 0) { curM = 11; curY--; } } else curY--;
+                renderAll();
+            });
+            $('btn-next-period').addEventListener('click', () => {
+                if (viewMode === 'month') { if (++curM > 11) { curM = 0; curY++; } } else curY++;
+                renderAll();
+            });
+            $('btn-cur-period').addEventListener('click', () => { curY = now0.getFullYear(); curM = now0.getMonth(); renderAll(); });
+
+            // Form ghi nhanh
+            $('q-type-exp').addEventListener('click', () => { qType = 'expense'; renderQuickFormControls(); });
+            $('q-type-inc').addEventListener('click', () => { qType = 'income'; renderQuickFormControls(); });
+            document.querySelectorAll('.q-amt-chip').forEach(b => b.addEventListener('click', () => {
+                const cur = Number($('q-amount').value) || 0;
+                $('q-amount').value = cur + Number(b.dataset.amt);
+            }));
+            $('quick-tx-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amount = Number($('q-amount').value) || 0;
+                if (amount <= 0) return;
+                const tx = normExp({
+                    id: 'tx_' + Date.now(),
+                    type: qType,
+                    amount,
+                    category: $('q-cat').value || (qType === 'expense' ? 'Khác' : 'Lương'),
+                    jarId: qType === 'expense' ? qSelectedJar : '',
+                    date: $('q-date').value || todayKey(),
+                    note: $('q-note').value.trim(),
+                    createdAt: Date.now()
+                });
+                expenses.unshift(tx);
+                expenses.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+
+                // Nếu ghi Thu nhập & chọn tự động chia cộng thêm vào hạn mức các hũ
+                if (qType === 'income' && $('q-inc-split').checked) {
+                    const sumPct = jars.reduce((s, j) => s + (j.pct || 0), 0) || 100;
+                    jars.forEach(j => {
+                        j.budget += Math.round((amount * (j.pct || 0)) / sumPct / 1000) * 1000;
+                    });
+                    saveJarsAndBudgetCloud();
+                }
+
+                $('q-amount').value = '';
+                $('q-note').value = '';
+                renderAll();
+                saveTxCloud(tx);
+                const jName = qType === 'expense' ? (getJarById(qSelectedJar)?.name || '') : '';
+                toast(qType === 'expense' ? `💸 Đã trừ ${fmtVnd(amount)} từ hũ "${jName}"!` : `💰 Đã ghi thu nhập +${fmtVnd(amount)}!`, 'success');
+            });
+
+            // Bộ lọc lịch sử
+            $('tx-type-filter').addEventListener('change', () => renderTxList(getPeriodTransactions()));
+            $('tx-jar-filter').addEventListener('change', (e) => { activeJarFilter = e.target.value; renderAll(); });
+            $('tx-search').addEventListener('input', () => renderTxList(getPeriodTransactions()));
+
+            // Modal Hũ
+            $('mj-close').addEventListener('click', () => toggleModal('m-jar', false));
+            $('mj-cancel').addEventListener('click', () => toggleModal('m-jar', false));
+            $('mj-delete').addEventListener('click', () => {
+                const id = $('mj-id').value, j = getJarById(id);
+                if (!j || jars.length <= 1) return;
+                toggleModal('m-jar', false);
+                confirmAction(`Xóa hũ "${j.name}"?`, 'Các giao dịch cũ thuộc hũ này vẫn được giữ lại và tự ghép về hũ đầu tiên.', () => {
+                    jars = jars.filter(x => x.id !== id);
+                    if (activeJarFilter === id) activeJarFilter = 'all';
+                    renderAll();
+                    saveJarsAndBudgetCloud();
+                    toast('Đã xóa hũ chi tiêu.');
+                });
+            });
+            $('mj-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = $('mj-id').value, name = $('mj-name').value.trim();
+                if (!name) return;
+                const ex = getJarById(id);
+                const item = normJar({
+                    id: id || ('jar_' + Date.now()),
+                    name,
+                    icon: mjSelEmoji,
+                    color: mjSelColor,
+                    budget: Number($('mj-budget').value) || 0,
+                    pct: Number($('mj-pct').value) || 0,
+                    desc: $('mj-desc').value.trim(),
+                    defaultCat: ex ? ex.defaultCat : 'Khác'
+                });
+                if (ex) Object.assign(ex, item); else jars.push(item);
+                toggleModal('m-jar', false);
+                renderAll();
+                saveJarsAndBudgetCloud();
+                toast(`🏺 Đã lưu hũ "${item.name}"!`, 'success');
+            });
+
+            // Modal Chia ngân sách
+            $('mb-close').addEventListener('click', () => toggleModal('m-budget', false));
+            $('mb-cancel').addEventListener('click', () => toggleModal('m-budget', false));
+            $('mb-total').addEventListener('input', renderBudgetSplitPreview);
+            document.querySelectorAll('.mb-preset').forEach(b => b.addEventListener('click', () => {
+                $('mb-total').value = b.dataset.btot;
+                renderBudgetSplitPreview();
+            }));
+            $('mb-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const total = Math.max(0, Number($('mb-total').value) || 0);
+                const sumPct = jars.reduce((s, j) => s + (j.pct || 0), 0) || 100;
+                jars.forEach(j => {
+                    j.budget = Math.round((total * (j.pct || 0)) / sumPct / 1000) * 1000;
+                });
+                expenseBudget = total;
+                toggleModal('m-budget', false);
+                renderAll();
+                saveJarsAndBudgetCloud();
+                toast(`⚖️ Đã chia ${fmtVnd(total)} vào ${jars.length} hũ!`, 'success');
+            });
+
+            // Modal Chuyển hạn mức giữa các hũ
+            $('mt-close').addEventListener('click', () => toggleModal('m-transfer', false));
+            $('mt-cancel').addEventListener('click', () => toggleModal('m-transfer', false));
+            $('mt-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const from = getJarById($('mt-from').value);
+                const to = getJarById($('mt-to').value);
+                const amt = Math.max(0, Number($('mt-amount').value) || 0);
+                if (!from || !to || from.id === to.id) return toast('Hãy chọn 2 hũ khác nhau!', 'error');
+                if (amt <= 0 || amt > from.budget) return toast(`Số tiền chuyển không hợp lệ (tối đa ${fmtVnd(from.budget)})!`, 'error');
+                from.budget -= amt;
+                to.budget += amt;
+                toggleModal('m-transfer', false);
+                renderAll();
+                saveJarsAndBudgetCloud();
+                toast(`⇄ Đã chuyển ${fmtVnd(amt)} từ "${from.name}" sang "${to.name}"!`, 'success');
+            });
+
+            // Modal Sửa / Thêm giao dịch
+            $('mtx-close').addEventListener('click', () => toggleModal('m-tx', false));
+            $('mtx-cancel').addEventListener('click', () => toggleModal('m-tx', false));
+            $('mtx-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = $('mtx-id').value;
+                const amount = Number($('mtx-amount').value) || 0;
+                if (amount <= 0) return;
+                const ex = expenses.find(x => x.id === id);
+                const tx = normExp({
+                    id: id || ('tx_' + Date.now()),
+                    type: mtxType,
+                    amount,
+                    category: $('mtx-cat').value || 'Khác',
+                    jarId: mtxType === 'expense' ? $('mtx-jar').value : '',
+                    date: $('mtx-date').value || todayKey(),
+                    note: $('mtx-note').value.trim(),
+                    createdAt: ex ? ex.createdAt : Date.now()
+                });
+                if (ex) Object.assign(ex, tx); else expenses.unshift(tx);
+                expenses.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                toggleModal('m-tx', false);
+                renderAll();
+                saveTxCloud(tx);
+                toast('✓ Đã lưu giao dịch!', 'success');
+            });
+
+            // Modal Mục Tiêu Tiết Kiệm
+            $('mg-close').addEventListener('click', () => toggleModal('m-goal', false));
+            $('mg-cancel').addEventListener('click', () => toggleModal('m-goal', false));
+            $('mg-delete').addEventListener('click', () => {
+                const id = $('mg-id').value, g = goals.find(x => x.id === id);
+                if (!g) return;
+                toggleModal('m-goal', false);
+                confirmAction(`Xóa mục tiêu "${g.name}"?`, 'Mục tiêu sẽ bị xóa khỏi danh sách (lịch sử giao dịch cũ vẫn được giữ nguyên).', () => {
+                    goals = goals.filter(x => x.id !== id);
+                    renderAll();
+                    saveGoalsCloud();
+                    toast('Đã xóa mục tiêu tiết kiệm.');
+                });
+            });
+            $('mg-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = $('mg-id').value, name = $('mg-name').value.trim();
+                if (!name) return;
+                const ex = goals.find(x => x.id === id);
+                const item = normGoal({
+                    id: id || ('goal_' + Date.now()),
+                    name,
+                    icon: mgSelEmoji,
+                    color: mgSelColor,
+                    target: Number($('mg-target').value) || 1000000,
+                    saved: Number($('mg-saved').value) || 0,
+                    deadline: $('mg-deadline').value || '',
+                    note: $('mg-note').value.trim(),
+                    createdAt: ex ? ex.createdAt : Date.now()
+                });
+                if (ex) Object.assign(ex, item); else goals.unshift(item);
+                toggleModal('m-goal', false);
+                renderAll();
+                saveGoalsCloud();
+                toast(`🎯 Đã lưu mục tiêu "${item.name}"!`, 'success');
+            });
+
+            // Modal Nạp / Rút tiền Mục Tiêu
+            $('mgf-close').addEventListener('click', () => toggleModal('m-goal-fund', false));
+            $('mgf-cancel').addEventListener('click', () => toggleModal('m-goal-fund', false));
+            document.querySelectorAll('.mgf-chip').forEach(b => b.addEventListener('click', () => {
+                const cur = Number($('mgf-amount').value) || 0;
+                $('mgf-amount').value = cur + Number(b.dataset.gamt);
+            }));
+            $('mgf-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const g = goals.find(x => x.id === $('mgf-id').value);
+                const amt = Math.max(0, Number($('mgf-amount').value) || 0);
+                if (!g || amt <= 0) return;
+
+                const wasDone = g.saved >= g.target;
+                if (mgfMode === 'add') {
+                    g.saved += amt;
+                    // Tùy chọn đồng thời ghi giao dịch trừ từ Hũ Tiết kiệm
+                    if ($('mgf-record-tx').checked) {
+                        const noteTxt = $('mgf-note').value.trim();
+                        const tx = normExp({
+                            id: 'tx_' + Date.now(),
+                            type: 'expense',
+                            amount: amt,
+                            category: 'Tiết kiệm',
+                            jarId: $('mgf-jar').value || jars[0]?.id || '',
+                            date: todayKey(),
+                            note: `Góp mục tiêu: ${g.name}${noteTxt ? ' — ' + noteTxt : ''}`,
+                            createdAt: Date.now()
+                        });
+                        expenses.unshift(tx);
+                        expenses.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
+                        saveTxCloud(tx);
+                    }
+                    toast(!wasDone && g.saved >= g.target
+                        ? `🎉 Chúc mừng! Bạn đã chạm mốc 100% mục tiêu "${g.name}"!`
+                        : `💰 Đã nạp +${fmtVnd(amt)} vào "${g.name}"!`, 'success');
+                } else {
+                    g.saved = Math.max(0, g.saved - amt);
+                    toast(`💸 Đã rút ${fmtVnd(amt)} khỏi "${g.name}".`);
+                }
+
+                toggleModal('m-goal-fund', false);
+                renderAll();
+                saveGoalsCloud();
+            });
+
+            // Modal Xác nhận & phím tắt ESC
+            $('mc-cancel').addEventListener('click', () => toggleModal('m-confirm', false));
+            $('mc-ok').addEventListener('click', () => { const fn = confirmCb; toggleModal('m-confirm', false); if (fn) fn(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') ['m-jar', 'm-budget', 'm-transfer', 'm-tx', 'm-goal', 'm-goal-fund', 'm-confirm'].forEach(id => toggleModal(id, false));
+            });
+        }
+
+        // 12. KHỞI CHẠY
+        window.addEventListener('DOMContentLoaded', () => {
+            $('header-date').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            $('q-date').value = todayKey();
+            applyTheme(matchMedia('(prefers-color-scheme:dark)').matches, false);
+            loadLocalAll();
+            bindEvents();
+            renderAll();
+            initCloud();
+        });
+    </script>
+</body>
+</html>
