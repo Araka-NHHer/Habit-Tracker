@@ -95,7 +95,6 @@
         /* Hộp thoại & thông báo bật lên có độ nảy */
         #m-habit:not(.hidden) > div,
         #m-account:not(.hidden) > div,
-        #m-budget:not(.hidden) > div,
         #m-relapse:not(.hidden) > div,
         #m-relapse-reset:not(.hidden) > div,
         #m-confirm:not(.hidden) > div {
@@ -179,10 +178,11 @@
                     <span>🎧</span><span>Tập trung</span>
                     <span id="badge-focus" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
                 </button>
-                <button type="button" data-tab="expense" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                <a href="expense.html" title="Mở trang Quản lý Chi tiêu & Hũ tiền riêng (expense.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
                     <span>💰</span><span>Chi tiêu</span>
-                    <span id="badge-expense" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold">0đ</span>
-                </button>
+                    <span id="badge-expense" class="hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">0đ</span>
+                    <span class="text-[10px] opacity-60">↗</span>
+                </a>
                 <button type="button" data-tab="relapse" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>🛡️</span><span>No Relapse</span>
                     <span id="badge-relapse" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0n</span>
@@ -275,14 +275,14 @@
                 </button>
 
                 <!-- Thẻ 4: Chi tiêu -->
-                <button type="button" data-dnav="expense" class="d-nav-card card-lift text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
-                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Chi hôm nay</span><span class="text-base">💰</span></div>
+                <a href="expense.html" class="card-lift text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">Chi hôm nay ↗</span><span class="text-base">💰</span></div>
                     <div>
                         <div id="d-val-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 truncate">0đ</div>
                         <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2"><div id="d-bar-expense" class="bar-shimmer h-full rounded-full bg-emerald-500 transition-all duration-500" style="width:0%"></div></div>
                         <p id="d-sub-expense" class="text-[11px] text-slate-400 mt-1.5 truncate">0% ngân sách tháng</p>
                     </div>
-                </button>
+                </a>
 
                 <!-- Thẻ 5: No Relapse -->
                 <button type="button" data-dnav="relapse" class="d-nav-card card-lift col-span-2 md:col-span-1 text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
@@ -318,7 +318,7 @@
                     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-extrabold">⚡ Ghi nhanh khoản chi</h3>
-                            <button type="button" data-dnav="expense" class="d-nav-card text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Chi tiết →</button>
+                            <a href="expense.html" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Mở hũ chi tiêu ↗</a>
                         </div>
                         <form id="d-qexp-form" class="space-y-2.5">
                             <div class="grid grid-cols-2 gap-2">
@@ -602,128 +602,6 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 4: QUẢN LÝ CHI TIÊU (MỚI) ==================== -->
-        <section id="view-expense" class="hidden space-y-5">
-            <!-- Thanh chọn tháng & Ngân sách tháng -->
-            <div class="bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                    <button id="e-prev-month" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">◀</button>
-                    <button id="e-month-label" type="button" title="Quay về tháng hiện tại" class="px-4 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-extrabold min-w-[140px]">Tháng này</button>
-                    <button id="e-next-month" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">▶</button>
-                </div>
-                <button id="e-budget-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold transition-all">
-                    <span>🎯 Ngân sách:</span><span id="e-budget-lbl" class="text-emerald-600 dark:text-emerald-400">5.000.000đ</span>
-                </button>
-            </div>
-
-            <!-- 4 Thẻ tổng quan Tài chính -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Tổng chi tháng</span><span>💸</span></div>
-                    <div id="e-kpi-expense" class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 truncate">0đ</div>
-                    <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-2.5"><div id="e-kpi-budget-bar" class="h-full rounded-full bg-emerald-500 transition-all" style="width:0%"></div></div>
-                    <p id="e-kpi-budget-note" class="text-[11px] text-slate-400 mt-1 truncate">0% ngân sách</p>
-                </div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Tổng thu tháng</span><span>💵</span></div>
-                    <div><div id="e-kpi-income" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 truncate">0đ</div><p class="text-[11px] text-slate-400 mt-1">Lương, thưởng & thu khác</p></div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Số dư tháng</span><span>🏦</span></div>
-                    <div><div id="e-kpi-balance" class="text-xl sm:text-2xl font-extrabold truncate">0đ</div><p class="text-[11px] text-slate-400 mt-1">Thu nhập − Chi tiêu</p></div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-                    <div class="flex justify-between text-[11px] font-bold uppercase text-slate-500 mb-1.5"><span>Chi hôm nay</span><span>📅</span></div>
-                    <div><div id="e-kpi-today" class="text-xl sm:text-2xl font-extrabold truncate">0đ</div><p id="e-kpi-today-cnt" class="text-[11px] text-slate-400 mt-1">0 giao dịch hôm nay</p></div>
-                </div>
-            </div>
-
-            <!-- Form ghi Thu / Chi nhanh + Phân tích danh mục -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- Cột trái: Form thêm/sửa giao dịch -->
-                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 id="e-form-title" class="text-base font-bold">✍️ Ghi giao dịch mới</h3>
-                        <button id="e-cancel-edit-btn" type="button" class="hidden text-xs font-bold text-rose-500 hover:underline">Hủy sửa</button>
-                    </div>
-                    <form id="e-form" class="space-y-3.5">
-                        <input id="e-edit-id" type="hidden">
-                        <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-                            <button id="e-type-exp" type="button" class="py-2 rounded-lg bg-rose-500 text-white shadow-sm transition-all">💸 Chi tiêu</button>
-                            <button id="e-type-inc" type="button" class="py-2 rounded-lg text-slate-500 dark:text-slate-300 transition-all">💵 Thu nhập</button>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold mb-1">Số tiền (VNĐ) *</label>
-                            <input id="e-amount" type="number" min="1000" step="1000" required placeholder="vd: 45000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                            <div class="flex flex-wrap gap-1.5 mt-2">
-                                <button type="button" data-qamt="25000" class="e-qamt px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">25k</button>
-                                <button type="button" data-qamt="50000" class="e-qamt px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">50k</button>
-                                <button type="button" data-qamt="100000" class="e-qamt px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">100k</button>
-                                <button type="button" data-qamt="200000" class="e-qamt px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">200k</button>
-                                <button type="button" data-qamt="500000" class="e-qamt px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-950 text-[11px] font-bold">500k</button>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div>
-                                <label class="block text-xs font-semibold mb-1">Danh mục</label>
-                                <select id="e-cat" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold"></select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold mb-1">Ngày</label>
-                                <input id="e-date" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold mb-1">Ghi chú</label>
-                            <input id="e-note" type="text" maxlength="80" placeholder="vd: Cơm trưa, Đổ xăng, Cà phê..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm">
-                        </div>
-                        <button id="e-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md shadow-emerald-500/20 active:scale-95">
-                            + Lưu giao dịch
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Cột phải: Biểu đồ chi tiêu ngày & Phân bổ danh mục -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-base font-bold">📊 Phân tích Chi tiêu tháng</h3>
-                        <button id="e-cat-filter-clear" type="button" class="hidden text-xs font-bold text-indigo-600 hover:underline">Bỏ lọc danh mục</button>
-                    </div>
-                    <div id="e-chart-hover" class="px-3 py-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 text-xs text-emerald-900 dark:text-emerald-200">
-                        💡 Chạm vào từng cột ngày để xem số tiền đã chi.
-                    </div>
-                    <div id="e-daily-chart" class="rounded-xl bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 p-3 overflow-x-auto"></div>
-                    <div class="space-y-2">
-                        <div class="flex justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
-                            <span>Tỷ trọng theo danh mục chi</span>
-                            <span class="font-normal text-slate-400">Bấm danh mục để lọc lịch sử</span>
-                        </div>
-                        <div id="e-cat-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Lịch sử giao dịch trong tháng -->
-            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="text-base font-bold">🧾 Lịch sử giao dịch</h3>
-                        <span id="e-list-count" class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0 mục</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select id="e-filter-type" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
-                            <option value="all">Tất cả</option>
-                            <option value="expense">Chỉ Chi tiêu</option>
-                            <option value="income">Chỉ Thu nhập</option>
-                        </select>
-                        <input id="e-search" type="text" placeholder="Tìm ghi chú, danh mục..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs w-44 sm:w-52">
-                    </div>
-                </div>
-                <div id="e-list" class="space-y-2"></div>
-                <p id="e-empty" class="hidden text-xs text-slate-400 text-center py-8">Chưa có giao dịch nào trong tháng này. Thêm ngay khoản đầu tiên ở khung trên nhé!</p>
-            </div>
-        </section>
-
         <!-- ==================== TAB 5: NO RELAPSE (ĐỒNG HỒ ĐẾM TIẾN & ĐỘNG VIÊN) ==================== -->
         <section id="view-relapse" class="hidden space-y-5">
             <!-- Thanh chọn mục tiêu cai bỏ thói quen xấu -->
@@ -984,26 +862,6 @@
         </div>
     </div>
 
-    <!-- Modal Ngân sách chi tiêu tháng -->
-    <div id="m-budget" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
-        <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
-            <div class="flex justify-between items-center"><h3 class="text-base font-bold">🎯 Ngân sách chi tiêu / tháng</h3><button id="mb-close" type="button" class="text-slate-400">✕</button></div>
-            <form id="mb-form" class="space-y-3">
-                <input id="mb-in" type="number" min="100000" step="100000" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-extrabold text-base">
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-qb="3000000" class="mb-qb px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">3 triệu</button>
-                    <button type="button" data-qb="5000000" class="mb-qb px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">5 triệu</button>
-                    <button type="button" data-qb="10000000" class="mb-qb px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">10 triệu</button>
-                    <button type="button" data-qb="15000000" class="mb-qb px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">15 triệu</button>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button id="mb-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Lưu</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Modal Thêm / Sửa mục tiêu No Relapse -->
     <div id="m-relapse" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
         <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
@@ -1203,7 +1061,6 @@
         let fRemSec = 1500, fElapsed = 0, fCuSec = 0, fCuStartTs = null;
         let fRunning = false, fEndTs = null, fTick = null, fFull = false;
         let fTodoCollapsed = false, fActiveTodoId = null, fQOff = 0, fQLastDate = '', fPinnedQ = null;
-        let eY = now0.getFullYear(), eM = now0.getMonth(), eFormType = 'expense', eCatFilter = 'all';
         let nrActiveId = null, nrSelEmoji = NR_EMOJIS[0], nrMsgIdx = 0, nrBreatheInt = null;
         let lastDisplayedScore = 0;
 
@@ -1577,7 +1434,7 @@
                 subCol('habits', (s) => { habits = s.docs.map(d => normHabit({ id: d.id, ...d.data() })).sort((a, b) => b.createdAt - a.createdAt); setSyncUI('synced'); updateAccUI(); renderAll(); });
                 subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); updateAccUI(); renderDashboard(); updateBadges(); });
                 subCol('focus_logs', (s) => { focusLogs = {}; s.docs.forEach(d => { const v = d.data(); const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id; if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) }; }); renderFocusStats(); renderDashboard(); updateBadges(); });
-                subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); renderExpenses(); renderDashboard(); updateBadges(); });
+                subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); updateAccUI(); renderDashboard(); updateBadges(); });
                 subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderRelapse(); renderDashboard(); updateBadges(); });
             }
         }
@@ -1617,7 +1474,7 @@
         // 6. CHUYỂN TAB & BADGES
         function switchTab(tab) {
             activeTab = tab;
-            ['dashboard', 'habits', 'focus', 'expense', 'relapse'].forEach(t => {
+            ['dashboard', 'habits', 'focus', 'relapse'].forEach(t => {
                 const sec = $(`view-${t}`);
                 const show = t === tab;
                 sec.classList.toggle('hidden', !show);
@@ -1631,7 +1488,6 @@
                 dashboard: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25',
                 habits:    'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
                 focus:     'bg-violet-600 text-white shadow-md shadow-violet-500/25',
-                expense:   'bg-emerald-600 text-white shadow-md shadow-emerald-500/25',
                 relapse:   'bg-amber-600 text-white shadow-md shadow-amber-500/25'
             };
             document.querySelectorAll('.nav-tab').forEach(b => {
@@ -1642,11 +1498,10 @@
             });
             const addBtn = $('header-add-btn');
             const btnMap = {
-                dashboard: ['+ Thói quen',    'bg-indigo-600 hover:bg-indigo-700'],
-                habits:    ['+ Thói quen',    'bg-indigo-600 hover:bg-indigo-700'],
-                focus:     ['⛶ Fullscreen',   'bg-violet-600 hover:bg-violet-700'],
-                expense:   ['+ Ghi chi tiêu', 'bg-emerald-600 hover:bg-emerald-700'],
-                relapse:   ['+ No Relapse',   'bg-amber-600 hover:bg-amber-700']
+                dashboard: ['+ Thói quen',  'bg-indigo-600 hover:bg-indigo-700'],
+                habits:    ['+ Thói quen',  'bg-indigo-600 hover:bg-indigo-700'],
+                focus:     ['⛶ Fullscreen', 'bg-violet-600 hover:bg-violet-700'],
+                relapse:   ['+ No Relapse', 'bg-amber-600 hover:bg-amber-700']
             };
             addBtn.textContent = btnMap[tab][0];
             addBtn.className = `px-3 sm:px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 ${btnMap[tab][1]}`;
@@ -2433,123 +2288,7 @@
             $('f-sq-list').querySelectorAll('.sq-d').forEach(b => b.addEventListener('click', () => { savedQuotes = savedQuotes.filter(i => i.id !== b.dataset.d); renderQuotes(); saveField({ savedQuotes }); }));
         };
 
-        // 11. TAB 4: QUẢN LÝ CHI TIÊU (MỚI)
-        const getCatInfo = (type, catId) => (EXP_CATS[type] || EXP_CATS.expense).find(c => c.id === catId) || { id: catId, icon: '📌', color: '#64748b' };
-
-        function setExpenseFormType(type) {
-            eFormType = type === 'income' ? 'income' : 'expense';
-            $('e-type-exp').className = `py-2 rounded-lg transition-all ${eFormType === 'expense' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-300'}`;
-            $('e-type-inc').className = `py-2 rounded-lg transition-all ${eFormType === 'income' ? 'bg-emerald-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-300'}`;
-            $('e-cat').innerHTML = EXP_CATS[eFormType].map(c => `<option value="${esc(c.id)}">${c.icon} ${esc(c.id)}</option>`).join('');
-            $('e-submit-btn').className = `w-full py-2.5 rounded-xl text-white text-sm font-bold shadow-md active:scale-95 ${eFormType === 'expense' ? 'bg-rose-600 hover:bg-rose-700 shadow-rose-500/20' : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-500/20'}`;
-        }
-
-        function resetExpenseForm() {
-            $('e-edit-id').value = '';
-            $('e-form-title').textContent = '✍️ Ghi giao dịch mới';
-            $('e-cancel-edit-btn').classList.add('hidden');
-            $('e-submit-btn').textContent = '+ Lưu giao dịch';
-            $('e-amount').value = '';
-            $('e-note').value = '';
-            $('e-date').value = todayKey();
-            setExpenseFormType('expense');
-        }
-
-        function renderExpenses() {
-            const prefix = `${eY}-${pad2(eM + 1)}`, tk = todayKey();
-            $('e-month-label').textContent = `Tháng ${eM + 1}, ${eY}`;
-            $('e-budget-lbl').textContent = fmtVnd(expenseBudget);
-
-            const mList = expenses.filter(x => x.date.startsWith(prefix));
-            const sumExp = mList.filter(x => x.type === 'expense').reduce((s, x) => s + x.amount, 0);
-            const sumInc = mList.filter(x => x.type === 'income').reduce((s, x) => s + x.amount, 0);
-            const bal = sumInc - sumExp;
-            const bPct = expenseBudget > 0 ? Math.round(sumExp / expenseBudget * 100) : 0;
-
-            const todayExpList = expenses.filter(x => x.type === 'expense' && x.date === tk);
-            const todayExp = todayExpList.reduce((s, x) => s + x.amount, 0);
-
-            $('e-kpi-expense').textContent = fmtVnd(sumExp);
-            $('e-kpi-income').textContent = fmtVnd(sumInc);
-            $('e-kpi-balance').textContent = (bal >= 0 ? '+' : '-') + fmtVnd(Math.abs(bal));
-            $('e-kpi-balance').className = `text-xl sm:text-2xl font-extrabold truncate ${bal >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
-            $('e-kpi-today').textContent = fmtVnd(todayExp);
-            $('e-kpi-today-cnt').textContent = `${todayExpList.length} khoản chi hôm nay`;
-
-            const bar = $('e-kpi-budget-bar');
-            bar.style.width = `${Math.min(100, bPct)}%`;
-            bar.className = `h-full rounded-full transition-all ${bPct >= 100 ? 'bg-rose-500' : bPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500'}`;
-            $('e-kpi-budget-note').textContent = bPct > 100 ? `⚠️ Vượt ngân sách (${bPct}%)` : `${bPct}% ngân sách tháng`;
-
-            // Biểu đồ chi tiêu từng ngày trong tháng
-            const dim = new Date(eY, eM + 1, 0).getDate();
-            let maxDay = 100000;
-            const dayItems = [];
-            for (let d = 1; d <= dim; d++) {
-                const key = `${prefix}-${pad2(d)}`;
-                const v = mList.filter(x => x.type === 'expense' && x.date === key).reduce((s, x) => s + x.amount, 0);
-                if (v > maxDay) maxDay = v;
-                dayItems.push({ d, key, val: v, lbl: String(d), future: key > tk, today: key === tk, showLbl: d === 1 || d % 5 === 0 || d === dim || key === tk });
-            }
-            drawBarSVG($('e-daily-chart'), dayItems, {
-                maxVal: Math.ceil(maxDay * 1.15 / 10000) * 10000,
-                barColorFn: it => it.val > expenseBudget / 20 ? '#f43f5e' : '#10b981',
-                onHover: it => $('e-chart-hover').innerHTML = `📅 <strong>${fmtVnDate(it.key)}</strong>: Chi <strong>${fmtVnd(it.val)}</strong>`
-            });
-
-            // Phân bổ theo danh mục chi
-            const catMap = {};
-            mList.filter(x => x.type === 'expense').forEach(x => { catMap[x.category] = (catMap[x.category] || 0) + x.amount; });
-            const catRows = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
-            $('e-cat-filter-clear').classList.toggle('hidden', eCatFilter === 'all');
-            $('e-cat-breakdown').innerHTML = catRows.length ? catRows.map(([cid, amt]) => {
-                const info = getCatInfo('expense', cid), p = sumExp ? Math.round(amt / sumExp * 100) : 0, on = eCatFilter === cid;
-                return `<button type="button" data-ec="${esc(cid)}" class="ec-btn text-left p-2.5 rounded-xl border transition-all ${on ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40' : 'border-slate-200/70 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'}">
-                    <div class="flex justify-between text-xs font-bold mb-1"><span>${info.icon} ${esc(cid)}</span><span>${fmtVnd(amt)} <span class="text-slate-400 font-normal">(${p}%)</span></span></div>
-                    <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full rounded-full" style="width:${p}%;background:${info.color}"></div></div>
-                </button>`;
-            }).join('') : '<p class="text-xs text-slate-400 col-span-full text-center py-3">Chưa có khoản chi nào trong tháng này.</p>';
-            $('e-cat-breakdown').querySelectorAll('.ec-btn').forEach(b => b.addEventListener('click', () => { eCatFilter = eCatFilter === b.dataset.ec ? 'all' : b.dataset.ec; renderExpenses(); }));
-
-            // Lịch sử giao dịch đã lọc
-            const fType = $('e-filter-type').value, q = $('e-search').value.trim().toLowerCase();
-            const filtered = mList.filter(x => (fType === 'all' || x.type === fType) && (eCatFilter === 'all' || x.category === eCatFilter) && (!q || x.note.toLowerCase().includes(q) || x.category.toLowerCase().includes(q)));
-            $('e-list-count').textContent = `${filtered.length} mục`;
-            $('e-empty').classList.toggle('hidden', filtered.length > 0);
-            $('e-list').innerHTML = filtered.map(x => {
-                const info = getCatInfo(x.type, x.category), isInc = x.type === 'income';
-                return `<div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:border-slate-300 dark:hover:border-slate-700">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:${info.color}20">${info.icon}</div>
-                        <div class="min-w-0">
-                            <div class="text-xs sm:text-sm font-bold truncate">${esc(x.note || x.category)}</div>
-                            <div class="text-[11px] text-slate-400">${fmtVnDate(x.date)} • ${esc(x.category)}</div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span class="text-xs sm:text-sm font-extrabold ${isInc ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isInc ? '+' : '-'}${fmtVnd(x.amount)}</span>
-                        <button type="button" data-ed="${esc(x.id)}" class="e-ed p-1 text-slate-400 hover:text-indigo-600 text-xs">✏️</button>
-                        <button type="button" data-dl="${esc(x.id)}" class="e-dl p-1 text-slate-400 hover:text-rose-600 text-xs">🗑️</button>
-                    </div>
-                </div>`;
-            }).join('');
-
-            $('e-list').querySelectorAll('.e-ed').forEach(b => b.addEventListener('click', () => {
-                const x = expenses.find(i => i.id === b.dataset.ed); if (!x) return;
-                $('e-edit-id').value = x.id; $('e-form-title').textContent = '✏️ Chỉnh sửa giao dịch';
-                $('e-cancel-edit-btn').classList.remove('hidden'); $('e-submit-btn').textContent = '✓ Cập nhật giao dịch';
-                setExpenseFormType(x.type); $('e-amount').value = x.amount; $('e-cat').value = x.category; $('e-date').value = x.date; $('e-note').value = x.note;
-                $('e-amount').focus();
-            }));
-            $('e-list').querySelectorAll('.e-dl').forEach(b => b.addEventListener('click', () => {
-                const x = expenses.find(i => i.id === b.dataset.dl); if (!x) return;
-                confirmAction('Xóa giao dịch?', `Xóa khoản ${fmtVnd(x.amount)} (${x.note || x.category})?`, () => {
-                    expenses = expenses.filter(i => i.id !== x.id); renderAll(); deleteMapItem('expensesMap', 'expenses', x.id); toast('Đã xóa giao dịch.');
-                });
-            }));
-        }
-
-        // 11B. TAB 5: NO RELAPSE (ĐỒNG HỒ COUNT-UP, CỘT MỐC & LỜI ĐỘNG VIÊN)
+        // 11. TAB 5: NO RELAPSE (ĐỒNG HỒ COUNT-UP, CỘT MỐC & LỜI ĐỘNG VIÊN)
         const getActiveRelapse = () => {
             if (!relapses.length) { nrActiveId = null; return null; }
             const found = relapses.find(r => r.id === nrActiveId) || relapses[0];
@@ -2689,7 +2428,6 @@
             renderFocusStats();
             renderQuotes();
             updateFocusClockUI();
-            renderExpenses();
             renderRelapse();
         }
 
@@ -2723,10 +2461,9 @@
             });
             $('theme-btn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
             $('header-add-btn').addEventListener('click', () => {
-                if (activeTab === 'habits' || activeTab === 'dashboard') openHabitModal();
-                else if (activeTab === 'focus') toggleFullscreen();
+                if (activeTab === 'focus') toggleFullscreen();
                 else if (activeTab === 'relapse') openRelapseModal();
-                else { resetExpenseForm(); $('e-amount').focus(); }
+                else openHabitModal();
             });
 
             // Tài khoản
@@ -2937,41 +2674,6 @@
                 $('f-cq-input').value = ''; renderQuotes(); saveField({ savedQuotes }); toast('❤️ Đã lưu câu riêng!', 'success');
             });
 
-            // Expense events (Mục Chi tiêu)
-            $('e-prev-month').addEventListener('click', () => { if (--eM < 0) { eM = 11; eY--; } eCatFilter = 'all'; renderExpenses(); });
-            $('e-next-month').addEventListener('click', () => { if (++eM > 11) { eM = 0; eY++; } eCatFilter = 'all'; renderExpenses(); });
-            $('e-month-label').addEventListener('click', () => { eY = now0.getFullYear(); eM = now0.getMonth(); eCatFilter = 'all'; renderExpenses(); });
-            $('e-type-exp').addEventListener('click', () => setExpenseFormType('expense'));
-            $('e-type-inc').addEventListener('click', () => setExpenseFormType('income'));
-            document.querySelectorAll('.e-qamt').forEach(b => b.addEventListener('click', () => { $('e-amount').value = b.dataset.qamt; }));
-            $('e-cancel-edit-btn').addEventListener('click', resetExpenseForm);
-            $('e-cat-filter-clear').addEventListener('click', () => { eCatFilter = 'all'; renderExpenses(); });
-            $('e-filter-type').addEventListener('change', renderExpenses);
-            $('e-search').addEventListener('input', renderExpenses);
-
-            $('e-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const id = $('e-edit-id').value, amt = Number($('e-amount').value) || 0, dt = $('e-date').value;
-                if (amt <= 0 || !dt) return;
-                const ex = expenses.find(x => x.id === id);
-                const tx = normExp({ id: id || ('tx_' + Date.now()), type: eFormType, amount: amt, category: $('e-cat').value, date: dt, note: $('e-note').value.trim(), createdAt: ex ? ex.createdAt : Date.now() });
-                if (ex) Object.assign(ex, tx); else expenses.unshift(tx);
-                expenses.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt);
-                const [y, m] = dt.split('-').map(Number); eY = y; eM = m - 1;
-                resetExpenseForm(); renderAll(); saveMapItem('expensesMap', 'expenses', tx.id, tx);
-                toast(`${tx.type === 'income' ? '💵 Đã thêm thu nhập' : '💸 Đã ghi chi tiêu'} ${fmtVnd(tx.amount)}!`, 'success');
-            });
-
-            $('e-budget-btn').addEventListener('click', () => { $('mb-in').value = expenseBudget; toggleModal('m-budget', true); });
-            $('mb-close').addEventListener('click', () => toggleModal('m-budget', false));
-            $('mb-cancel').addEventListener('click', () => toggleModal('m-budget', false));
-            document.querySelectorAll('.mb-qb').forEach(b => b.addEventListener('click', () => { $('mb-in').value = b.dataset.qb; }));
-            $('mb-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                expenseBudget = Math.max(100000, Number($('mb-in').value) || 5000000);
-                toggleModal('m-budget', false); renderExpenses(); saveField({ expenseBudget }); toast('Đã cập nhật ngân sách tháng!', 'success');
-            });
-
             // No Relapse events
             $('nr-add-btn').addEventListener('click', () => openRelapseModal());
             $('nr-empty-create').addEventListener('click', () => openRelapseModal());
@@ -3068,7 +2770,7 @@
             }));
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { ['m-habit','m-account','m-budget','m-relapse','m-relapse-reset','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
+                if (e.key === 'Escape') { ['m-habit','m-account','m-relapse','m-relapse-reset','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
             });
             setInterval(() => {
                 if (fMode === 'clock' || todayKey() !== fQLastDate) { updateFocusClockUI(); renderQuotes(); }
@@ -3083,7 +2785,6 @@
             loadFocusBgLocal();
             applyFTheme(fTheme, false);
             spawnDashboardParticles();
-            resetExpenseForm();
             bindEvents();
             switchTab('dashboard');
             initCloud();
