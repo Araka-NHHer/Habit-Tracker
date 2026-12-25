@@ -158,9 +158,9 @@
     <!-- ==================== NỘI DUNG CHÍNH ==================== -->
     <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
 
-        <!-- Thanh chuyển 6 không gian lớn (Heading Navigation) -->
+        <!-- Thanh chuyển 7 không gian lớn (Heading Navigation) -->
         <nav aria-label="Chuyển đổi mục chính" class="w-full">
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                 <button type="button" data-tab="dashboard" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
                     <span>🏠</span><span>Hôm nay</span>
                     <span id="badge-dash" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0đ</span>
@@ -178,7 +178,7 @@
                     <span>🎧</span><span>Tập trung</span>
                     <span id="badge-focus" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0p</span>
                 </button>
-                <a href="expense.html" title="Mở trang Quản lý Chi tiêu & Hũ tiền riêng (expense.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
+                <a href="expense.html" title="Mở trang Quản lý Chi tiêu riêng (expense.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all">
                     <span>💰</span><span>Chi tiêu</span>
                     <span id="badge-expense" class="hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">0đ</span>
                     <span class="text-[10px] opacity-60">↗</span>
@@ -187,6 +187,10 @@
                     <span>🛡️</span><span>No Relapse</span>
                     <span id="badge-relapse" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0n</span>
                 </button>
+                <a href="wheel.html" title="Mở Vòng Quay Học Tập 7 Ngày (wheel.html)" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/60 hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-all">
+                    <span>🎡</span><span>Học gì?</span>
+                    <span class="text-[10px] opacity-60">↗</span>
+                </a>
             </div>
         </nav>
 
@@ -216,6 +220,7 @@
                         <div class="flex flex-wrap items-center gap-2 pt-1">
                             <button id="d-go-focus" type="button" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 text-xs font-extrabold shadow-sm transition-all active:scale-95">🎧 Tập trung ngay</button>
                             <a href="anki.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/35 text-emerald-100 text-xs font-bold transition-all active:scale-95">🌲 Vào AnkiForest ↗</a>
+                            <a href="wheel.html" id="d-go-wheel" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/40 border border-fuchsia-400/35 text-fuchsia-100 text-xs font-bold transition-all active:scale-95">🎡 Học gì hôm nay? ↗</a>
                             <button id="d-add-habit" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all active:scale-95">+ Thói quen</button>
                         </div>
                     </div>
@@ -318,7 +323,7 @@
                     <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-extrabold">⚡ Ghi nhanh khoản chi</h3>
-                            <a href="expense.html" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Mở hũ chi tiêu ↗</a>
+                            <a href="expense.html" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Mở trang chi tiêu ↗</a>
                         </div>
                         <form id="d-qexp-form" class="space-y-2.5">
                             <div class="grid grid-cols-2 gap-2">
@@ -936,6 +941,7 @@
         };
         const APP_ID = 'habitflow-nhher';
         const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
+        const LOCAL_WHEEL_KEY = 'habitflow_study_wheel_v1';
         const FOCUS_BG_KEY = 'habitflow_focus_bg_v1';
         const BASE_TITLE = 'HabitFlow — Thói Quen, Flocus, Chi Tiêu & No Relapse';
 
@@ -1052,6 +1058,7 @@
         // Dữ liệu đồng bộ
         let habits = [], ankiLogs = {}, focusLogs = {}, savedQuotes = [], focusTodos = [], expenses = [], relapses = [];
         let ankiGoal = 100, expenseBudget = 5000000;
+        let studyWheel = null;
 
         // Trạng thái UI từng tab
         let hCat = 'Tất cả', hViewMode = 'week', hWeekOff = 0, hMonthOff = 0, hYearOff = 0, hSelEmoji = H_EMOJIS[0], hSelColor = 'indigo';
@@ -1317,6 +1324,21 @@
                 if (d.fTheme && (F_THEMES[d.fTheme] || (d.fTheme === 'custom' && fCustomBg))) fTheme = d.fTheme;
             } catch {}
         };
+        const loadWheelLocal = () => {
+            try {
+                const d = JSON.parse(localStorage.getItem(LOCAL_WHEEL_KEY) || 'null');
+                if (d && typeof d === 'object') studyWheel = d;
+            } catch {}
+        };
+        const getTodayWheelTopic = () => {
+            const weeks = studyWheel?.weeks;
+            if (!weeks || typeof weeks !== 'object') return null;
+            const tk = todayKey();
+            for (const wMap of Object.values(weeks)) {
+                if (wMap && typeof wMap === 'object' && wMap[tk]) return wMap[tk];
+            }
+            return null;
+        };
 
         const prefsRef = () => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'settings', 'preferences');
         const accRef = (k) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'accounts', k);
@@ -1378,6 +1400,7 @@
                 if (prefs.focusTheme && F_THEMES[prefs.focusTheme] && fTheme !== 'custom') applyFTheme(prefs.focusTheme, false);
                 if (Array.isArray(prefs.savedQuotes)) savedQuotes = prefs.savedQuotes;
                 if (Array.isArray(prefs.focusTodos)) focusTodos = prefs.focusTodos;
+                if (prefs.studyWheel) studyWheel = prefs.studyWheel;
 
                 if (prefs.activeAccountKey) {
                     const aSnap = await getDoc(accRef(prefs.activeAccountKey));
@@ -1422,6 +1445,7 @@
                         relapses = Object.entries(d.noRelapseMap || {}).map(([k, v]) => normRelapse(v, k)).sort((a, b) => a.createdAt - b.createdAt);
                         savedQuotes = Array.isArray(d.savedQuotes) ? d.savedQuotes : [];
                         focusTodos = Array.isArray(d.focusTodos) ? d.focusTodos : [];
+                        if (d.studyWheel) studyWheel = d.studyWheel;
                         if (d.ankiGoal > 0) ankiGoal = d.ankiGoal;
                         if (d.expenseBudget > 0) expenseBudget = d.expenseBudget;
                         if (d.theme) applyTheme(d.theme === 'dark', false);
@@ -1563,6 +1587,14 @@
                 { icon: '🎧', lbl: `Tập trung ${s.fScore}/20`, ok: s.fScore >= 20 },
                 { icon: '🛡️', lbl: `Kiểm soát ${s.bonusScore}/15`, ok: s.bonusScore >= 15 }
             ].map(p => `<span class="px-2.5 py-1 rounded-full border ${p.ok ? 'bg-emerald-500/25 border-emerald-300/40 text-emerald-100' : 'bg-white/10 border-white/15 text-white/80'}">${p.icon} ${p.lbl}</span>`).join('');
+
+            const wheelBtn = $('d-go-wheel');
+            if (wheelBtn) {
+                const wt = getTodayWheelTopic();
+                wheelBtn.textContent = wt
+                    ? `${wt.emoji || '🎡'} Hôm nay: ${wt.name}${wt.done ? ' ✓' : ''} ↗`
+                    : '🎡 Học gì hôm nay? ↗';
+            }
 
             // 2. 5 Thẻ tóm tắt hệ sinh thái
             const hPct = s.hTot ? Math.round((s.hDone / s.hTot) * 100) : 0;
@@ -2783,6 +2815,7 @@
             $('header-date').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             applyTheme(matchMedia('(prefers-color-scheme:dark)').matches, false);
             loadFocusBgLocal();
+            loadWheelLocal();
             applyFTheme(fTheme, false);
             spawnDashboardParticles();
             bindEvents();
