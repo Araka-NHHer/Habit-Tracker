@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vòng Quay Học Tập 7 Ngày — HabitFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+        };
+    </script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.9) translateY(14px); }
+            70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes pointerKick {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            35% { transform: translateX(-50%) rotate(-24deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+            50% { box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
+        }
+        .pointer-kick {
+            animation: pointerKick 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .spin-btn-glow:not(:disabled) {
+            animation: pulseGlow 2.4s infinite;
+        }
+        #m-result:not(.hidden) > div,
+        #m-topics:not(.hidden) > div,
+        #m-confirm:not(.hidden) > div {
+            animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <a href="index.html" title="Quay lại HabitFlow"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-all active:scale-95 shrink-0">
+                    <span>←</span><span class="hidden sm:inline">HabitFlow</span>
+                </a>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white text-xl shadow-md shadow-indigo-500/25 shrink-0">
+                    🎡
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">Vòng Quay Học Tập</h1>
+                        <span id="acc-pill" class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="acc-label" class="max-w-[110px] truncate">Đang kết nối...</span>
+                        </span>
+                    </div>
+                    <p id="header-date" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="btn-sound" type="button" title="Bật/Tắt âm thanh vòng quay"
+                    class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition-all active:scale-95">
+                    🔊
+                </button>
+                <button id="btn-edit-topics" type="button"
+                    class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                    <span>✏️</span><span class="hidden sm:inline">Chỉnh 7 mục</span>
+                </button>
+                <button id="btn-theme" type="button" aria-label="Đổi sáng tối"
+                    class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm transition-all active:scale-95">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+
+        <!-- THANH CHỌN TUẦN & CHẾ ĐỘ LOẠI TRỪ -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <button id="btn-prev-week" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs transition-all active:scale-95">◀</button>
+                <button id="btn-cur-week" type="button" title="Quay về tuần này" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-extrabold min-w-[170px] text-center transition-all">
+                    Tuần này
+                </button>
+                <button id="btn-next-week" type="button" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs transition-all active:scale-95">▶</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Công tắc loại trừ 7 ngày không trùng -->
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-900/70 text-xs font-bold text-indigo-800 dark:text-indigo-200 cursor-pointer select-none">
+                    <input id="chk-norepeat" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded">
+                    <span>🔄 Không trùng trong tuần (7 ngày đủ 7 dạng)</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- BỐ CỤC 2 CỘT: VÒNG QUAY (TRÁI) + LỊCH 7 NGÀY TRONG TUẦN (PHẢI) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- CỘT TRÁI: ĐẤU TRƯỜNG VÒNG QUAY MAY MẮN -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-6 flex flex-col items-center space-y-5">
+                <!-- Tiêu đề ngày đang quay -->
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-500">🎯 Ngày đang chọn để quay</span>
+                        <h2 id="target-day-title" class="text-base sm:text-lg font-black mt-0.5">Hôm nay</h2>
+                    </div>
+                    <div id="pool-status-badge" class="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+                        Còn 7 / 7 ô trên vòng
+                    </div>
+                </div>
+
+                <!-- Khung chứa Canvas Vòng Quay & Kim Chỉ -->
+                <div id="wheel-stage" class="relative w-full max-w-[390px] aspect-square flex items-center justify-center my-1 select-none">
+                    <!-- Kim chỉ trên đỉnh (12 giờ) -->
+                    <div id="wheel-pointer" class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 z-20 origin-top drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+                        <svg width="38" height="44" viewBox="0 0 38 44" fill="none">
+                            <path d="M19 42L4 12C2.2 8.2 4.9 3 9.2 3H28.8C33.1 3 35.8 8.2 34 12L19 42Z" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>
+                            <circle cx="19" cy="13" r="4.5" fill="#ffffff"/>
+                        </svg>
+                    </div>
+
+                    <!-- Canvas vẽ vòng quay thích ứng mọi kích thước màn hình -->
+                    <canvas id="wheel-canvas" class="w-full h-full block"></canvas>
+
+                    <!-- Nút QUAY ở tâm vòng quay -->
+                    <button id="btn-center-spin" type="button" aria-label="Quay vòng quay"
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-slate-900 to-slate-800 dark:from-white dark:to-slate-200 text-white dark:text-slate-950 border-4 border-white dark:border-slate-900 shadow-xl flex flex-col items-center justify-center font-black text-xs sm:text-sm tracking-wide transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span class="text-base sm:text-lg leading-none">🎡</span>
+                        <span class="mt-0.5 text-[10px] sm:text-xs">QUAY</span>
+                    </button>
+                </div>
+
+                <!-- Nút hành động chính (đặt gọn bên ngoài Canvas) -->
+                <div class="w-full space-y-3 pt-1">
+                    <button id="btn-spin-main" type="button"
+                        class="spin-btn-glow w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm sm:text-base font-black shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98]">
+                        🎡 Quay quyết định bài học ngay!
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="btn-auto-week" type="button" title="Chia ngẫu nhiên tự động cho tất cả các ngày chưa quay trong tuần"
+                            class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 hover:border-indigo-300 dark:hover:border-indigo-700 text-xs font-bold transition-all active:scale-95">
+                            ⚡ Xếp nhanh cả tuần
+                        </button>
+                        <button id="btn-reset-week" type="button" title="Xóa lịch quay tuần này để quay lại từ đầu"
+                            class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:border-rose-300 dark:hover:border-rose-800 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-bold transition-all active:scale-95">
+                            🔄 Làm mới tuần này
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dải thẻ trạng thái 7 chủ đề -->
+                <div class="w-full pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        <span>📋 Trạng thái 7 dạng bài trong tuần</span>
+                        <span id="remaining-hint">Chạm "Chỉnh 7 mục" để tùy biến</span>
+                    </div>
+                    <div id="topics-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: LỊCH HỌC 7 NGÀY TRONG TUẦN (T2 → CN) -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-sm sm:text-base font-extrabold">📅 Lịch học 7 ngày trong tuần</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Chọn bất kỳ ngày nào để quay hoặc đánh dấu hoàn thành</p>
+                        </div>
+                        <span id="week-done-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold shrink-0">0/7 xong</span>
+                    </div>
+                    <!-- Thanh tiến độ tuần -->
+                    <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div id="week-done-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <!-- Danh sách 7 thẻ ngày T2 -> CN -->
+                <div id="week-days-list" class="space-y-2"></div>
+
+                <!-- Hộp mẹo học nhỏ cho ngày đang chọn -->
+                <div id="selected-day-tip" class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 text-xs space-y-1">
+                    <div class="font-extrabold text-indigo-600 dark:text-indigo-400">💡 Mẹo học hôm nay</div>
+                    <p id="selected-day-tip-text" class="text-slate-600 dark:text-slate-300 leading-relaxed">Hãy quay vòng quay để xem hôm nay bạn sẽ luyện dạng bài nào nhé!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="pt-4 pb-8 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
+            <p id="footer-note">Vòng Quay Học Tập — Tự động lưu & đồng bộ chung Firebase với HabitFlow.</p>
+            <a href="index.html" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">← Quay về trang chủ HabitFlow</a>
+        </footer>
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Modal 1: Chúc mừng kết quả vừa quay -->
+    <div id="m-result" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div id="mr-card" class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl border-2 border-indigo-500 shadow-2xl p-6 text-center space-y-4">
+            <div id="mr-emoji" class="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl shadow-inner">📘</div>
+            <div class="space-y-1.5">
+                <span id="mr-day-badge" class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-extrabold uppercase tracking-wider">Hôm nay</span>
+                <h3 id="mr-topic-name" class="text-xl sm:text-2xl font-black">Grammar</h3>
+                <p id="mr-tip" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button id="mr-respin" type="button"
+                    class="flex-1 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition-all active:scale-95">
+                    ↻ Quay lại
+                </button>
+                <button id="mr-ok" type="button"
+                    class="flex-1 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md transition-all active:scale-95">
+                    ✓ Chốt học ngay!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Chỉnh sửa danh sách 7 chủ đề -->
+    <div id="m-topics" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+        <div class="w-full max-w-lg max-h-[90vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-base font-extrabold">✏️ Tùy chỉnh các mục trên Vòng quay</h3>
+                    <p class="text-xs text-slate-500">Mặc định 7 dạng bài tương ứng 7 ngày trong tuần</p>
+                </div>
+                <button id="mt-close" type="button" class="text-slate-400 hover:text-slate-700 text-lg px-1">✕</button>
+            </div>
+
+            <div id="mt-list" class="p-4 sm:p-5 space-y-2.5 overflow-y-auto custom-scroll flex-1"></div>
+
+            <div class="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button id="mt-add-row" type="button" class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold">+ Thêm ô</button>
+                    <button id="mt-restore-def" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">Khôi phục 7 mục gốc</button>
+                </div>
+                <button id="mt-save" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Lưu danh sách</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Xác nhận -->
+    <div id="m-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div><h3 id="mc-title" class="text-base font-bold">Xác nhận?</h3><p id="mc-msg" class="text-xs sm:text-sm text-slate-500 mt-1"></p></div>
+            <div class="flex justify-end gap-2">
+                <button id="mc-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                <button id="mc-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+    <canvas id="fx-canvas" class="fixed inset-0 z-[60] pointer-events-none"></canvas>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. CẤU HÌNH FIREBASE ĐỒNG BỘ CHUNG VỚI HABITFLOW (index.html)
+        const CLOUD_CFG = {
+            apiKey: "AIzaSyDdb0OXGLBbi2MWc_VFcdD--TAEyEWHrg4",
+            authDomain: "habit-tracker-by-nhher.firebaseapp.com",
+            projectId: "habit-tracker-by-nhher",
+            storageBucket: "habit-tracker-by-nhher.firebasestorage.app",
+            messagingSenderId: "531311703500",
+            appId: "1:531311703500:web:82edafa5748cc85df81969",
+            measurementId: "G-N55FQ4SVW5"
+        };
+        const APP_ID = 'habitflow-nhher';
+        const LOCAL_WHEEL_KEY = 'habitflow_study_wheel_v1';
+
+        // 2. BỘ 7 CHỦ ĐỀ MẶC ĐỊNH THEO YÊU CẦU (7 NGÀY TRONG TUẦN)
+        const DEFAULT_TOPICS = [
+            {
+                id: 'gapped_text',
+                name: 'Gapped text',
+                emoji: '🧩',
+                color: '#6366f1',
+                tip: 'Đọc lướt toàn bài trước, gạch chân từ nối (however, therefore...), đại từ (this, they, one) và mốc thời gian giữa đoạn trước & sau chỗ trống.'
+            },
+            {
+                id: 'grammar',
+                name: 'Grammar',
+                emoji: '📘',
+                color: '#0ea5e9',
+                tip: 'Ôn 1 chuyên đề trọng tâm (đảo ngữ, mệnh đề quan hệ, điều kiện hoặc câu giả định) rồi làm ngay 15–20 câu bài tập vận dụng.'
+            },
+            {
+                id: 'open_cloze',
+                name: 'Open cloze',
+                emoji: '✍️',
+                color: '#10b981',
+                tip: 'Nhớ quy tắc chỉ điền ĐÚNG 1 TỪ: ưu tiên kiểm tra giới từ, mạo từ, liên từ, trợ động từ và các cụm cố định (collocations).'
+            },
+            {
+                id: 'open_cloze_text',
+                name: 'Open cloze text',
+                emoji: '📄',
+                color: '#14b8a6',
+                tip: 'Đọc kỹ ngữ cảnh cả đoạn văn để xác định loại từ và sắc thái nghĩa (khẳng định / phủ định) trước khi chốt từ điền vào chỗ trống.'
+            },
+            {
+                id: 'sentence_transformation',
+                name: 'Sentence transformation',
+                emoji: '🔁',
+                color: '#8b5cf6',
+                tip: 'So sánh câu gốc và câu viết lại để khoanh vùng phần cần biến đổi, tuyệt đối không đổi dạng từ khóa cho sẵn và kiểm tra đúng số từ quy định.'
+            },
+            {
+                id: 'mcq',
+                name: 'Multiple choice question',
+                emoji: '☑️',
+                color: '#f97316',
+                tip: 'Dùng phương pháp loại trừ các đáp án sai ngữ pháp/sắc thái trước, chú ý bẫy phrasal verbs, idioms và các từ dễ nhầm lẫn (confusing words).'
+            },
+            {
+                id: 'free',
+                name: 'Free',
+                emoji: '☕',
+                color: '#f59e0b',
+                tip: 'Ngày tự do! Bạn có thể nghỉ xả hơi nạp năng lượng, xem phim/nghe podcast tiếng Anh nhẹ nhàng hoặc ôn lại phần yếu nhất trong tuần.'
+            }
+        ];
+
+        const PALETTE = ['#6366f1', '#0ea5e9', '#10b981', '#14b8a6', '#8b5cf6', '#f97316', '#f59e0b', '#ec4899', '#ef4444', '#84cc16'];
+        const DAYS_VN_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+        const DAYS_VN_FULL = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'];
+        const $ = (id) => document.getElementById(id);
+
+        // 3. TRẠNG THÁI ỨNG DỤNG
+        let db = null, auth = null, user = null, cloudOk = false;
+        let activeAcc = null, unsub = null, confirmCb = null;
+
+        let wheelData = {
+            topics: DEFAULT_TOPICS.map(t => ({ ...t })),
+            noRepeat: true,
+            weeks: {} // { [mondayKey]: { [dayKey]: { topicId, name, emoji, color, tip, done, spunAt } } }
+        };
+
+        let weekOffset = 0;
+        let selectedDayKey = '';
+        let soundOn = true;
+        let isSpinning = false;
+        let currentAngle = 0; // radian
+        let audioCtx = null;
+
+        // 4. TIỆN ÍCH NGÀY & HIỆU ỨNG
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const fmtKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const todayKey = () => fmtKey(new Date());
+        const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+        function getWeekDays(off = 0) {
+            const now = new Date();
+            const mon = addDays(now, -((now.getDay() + 6) % 7) + off * 7);
+            const tk = todayKey();
+            return DAYS_VN_SHORT.map((sn, i) => {
+                const d = addDays(mon, i);
+                const key = fmtKey(d);
+                return {
+                    index: i,
+                    key,
+                    shortName: sn,
+                    fullName: DAYS_VN_FULL[i],
+                    day: d.getDate(),
+                    month: d.getMonth() + 1,
+                    year: d.getFullYear(),
+                    isToday: key === tk
+                };
+            });
+        }
+
+        const getMondayKey = (off = weekOffset) => getWeekDays(off)[0].key;
+
+        const toggleModal = (id, open) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !open);
+            el.classList.toggle('flex', open);
+        };
+        const confirmAction = (title, msg, cb) => {
+            $('mc-title').textContent = title;
+            $('mc-msg').textContent = msg;
+            confirmCb = cb;
+            toggleModal('m-confirm', true);
+        };
+        const toast = (msg, type = 'info') => {
+            const el = document.createElement('div');
+            const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${cls}`;
+            el.textContent = msg;
+            $('toast-box').appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2900);
+        };
+
+        // Âm thanh Web Audio API (tiếng tạch qua chốt + chuông ăn mừng)
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        }
+        function playPegTick() {
+            if (!soundOn) return;
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.03);
+                g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+                osc.connect(g); g.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.04);
+            } catch {}
+        }
+        function playFanfare() {
+            if (!soundOn) return;
+            try {
+                ensureAudio();
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    const t = audioCtx.currentTime + idx * 0.085;
+                    osc.type = 'triangle';
+                    osc.frequency.value = freq;
+                    g.gain.setValueAtTime(0.001, t);
+                    g.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.start(t); osc.stop(t + 0.7);
+                });
+            } catch {}
+        }
+
+        // Pháo giấy chúc mừng nhẹ
+        const FX = (() => {
+            const canvas = $('fx-canvas');
+            const ctx = canvas.getContext('2d');
+            let parts = [], raf = null;
+            const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+            window.addEventListener('resize', resize);
+            resize();
+
+            const loop = () => {
+                if (!parts.length) { raf = null; ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = parts.length - 1; i >= 0; i--) {
+                    const p = parts[i];
+                    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.rot += p.vr; p.life -= p.decay;
+                    if (p.life <= 0) { parts.splice(i, 1); continue; }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+                    ctx.restore();
+                }
+                raf = requestAnimationFrame(loop);
+            };
+
+            return {
+                confetti(accentColor = '#6366f1') {
+                    resize();
+                    const cx = window.innerWidth / 2, cy = Math.min(280, window.innerHeight * 0.35);
+                    const cols = [accentColor, '#6366f1', '#10b981', '#f59e0b', '#ec4899', '#38bdf8'];
+                    for (let i = 0; i < 65; i++) {
+                        const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+                        const spd = 4.2 + Math.random() * 7.5;
+                        parts.push({
+                            x: cx + (Math.random() - 0.5) * 80,
+                            y: cy + (Math.random() - 0.5) * 20,
+                            vx: Math.cos(a) * spd,
+                            vy: Math.sin(a) * spd - 2,
+                            g: 0.2,
+                            size: 6 + Math.random() * 6,
+                            rot: Math.random() * 6,
+                            vr: (Math.random() - 0.5) * 0.28,
+                            color: cols[i % cols.length],
+                            life: 1,
+                            decay: 0.012 + Math.random() * 0.008
+                        });
+                    }
+                    if (!raf) raf = requestAnimationFrame(loop);
+                }
+            };
+        })();
+
+        // 5. LƯU TRỮ LOCALSTORAGE & ĐỒNG BỘ FIREBASE
+        function normWheelData(raw) {
+            const topics = Array.isArray(raw?.topics) && raw.topics.length >= 2
+                ? raw.topics.map((t, idx) => ({
+                    id: String(t?.id || `tp_${idx}_${Date.now()}`),
+                    name: String(t?.name || 'Mục học').trim().slice(0, 48),
+                    emoji: String(t?.emoji || '📘'),
+                    color: t?.color || PALETTE[idx % PALETTE.length],
+                    tip: String(t?.tip || 'Tập trung làm bài trọn vẹn và ghi chú lại các lỗi sai nhé!').trim()
+                }))
+                : DEFAULT_TOPICS.map(t => ({ ...t }));
+            return {
+                topics,
+                noRepeat: raw?.noRepeat !== false,
+                weeks: (raw?.weeks && typeof raw.weeks === 'object') ? raw.weeks : {}
+            };
+        }
+
+        const saveLocal = () => {
+            try { localStorage.setItem(LOCAL_WHEEL_KEY, JSON.stringify(wheelData)); } catch {}
+        };
+        const loadLocal = () => {
+            try {
+                const d = JSON.parse(localStorage.getItem(LOCAL_WHEEL_KEY) || 'null');
+                if (d) wheelData = normWheelData(d);
+            } catch {}
+        };
+
+        const prefsRef = () => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'settings', 'preferences');
+        const accRef = (k) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'accounts', k);
+
+        const setSyncUI = (st) => {
+            const cls = { connecting: 'bg-amber-400 animate-pulse', saving: 'bg-indigo-500 animate-pulse', synced: 'bg-emerald-500', offline: 'bg-slate-400', error: 'bg-rose-500' };
+            $('sync-dot').className = `w-2 h-2 rounded-full shrink-0 ${cls[st] || cls.synced}`;
+            $('acc-pill').classList.remove('hidden');
+            $('acc-pill').classList.add('md:inline-flex');
+            $('acc-label').textContent = activeAcc ? activeAcc.displayName : (cloudOk ? 'Khách (Cloud)' : 'Offline');
+            $('footer-note').textContent = activeAcc
+                ? `Đang đồng bộ tự động vào tài khoản ${activeAcc.displayName} (${activeAcc.identifier}).`
+                : cloudOk ? 'Đang dùng chế độ Khách trên Cloud. Đăng nhập ở HabitFlow để đồng bộ nhiều thiết bị.' : 'Đang lưu cục bộ trên trình duyệt (Offline).';
+        };
+
+        async function initCloud() {
+            setSyncUI('connecting');
+            try {
+                const app = initializeApp(CLOUD_CFG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                user = (await signInAnonymously(auth)).user;
+                cloudOk = true;
+
+                const pSnap = await getDoc(prefsRef());
+                const prefs = pSnap.exists() ? (pSnap.data() || {}) : {};
+                if (prefs.theme) applyTheme(prefs.theme === 'dark', false);
+                if (prefs.activeAccountKey) {
+                    const aSnap = await getDoc(accRef(prefs.activeAccountKey));
+                    if (aSnap.exists()) {
+                        const d = aSnap.data();
+                        activeAcc = { accountKey: prefs.activeAccountKey, identifier: d.identifier || '', displayName: d.displayName || 'Người dùng' };
+                    }
+                }
+                subscribeData();
+            } catch {
+                cloudOk = false;
+                setSyncUI('offline');
+                renderAll();
+            }
+        }
+
+        function subscribeData() {
+            if (unsub) { try { unsub(); } catch {} unsub = null; }
+            if (!cloudOk || !db || !user) return;
+            const ref = activeAcc ? accRef(activeAcc.accountKey) : prefsRef();
+            unsub = onSnapshot(ref, (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    if (d.studyWheel) wheelData = normWheelData(d.studyWheel);
+                    if (d.theme) applyTheme(d.theme === 'dark', false);
+                    if (activeAcc && d.displayName) activeAcc.displayName = d.displayName;
+                }
+                setSyncUI('synced');
+                saveLocal();
+                renderAll();
+            }, () => setSyncUI('error'));
+        }
+
+        async function persistWheel() {
+            saveLocal();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                const ref = activeAcc ? accRef(activeAcc.accountKey) : prefsRef();
+                await setDoc(ref, { studyWheel: wheelData, updatedAt: Date.now() }, { merge: true });
+                setSyncUI('synced');
+            } catch {
+                setSyncUI('error');
+            }
+        }
+
+        async function saveThemeCloud(dark) {
+            if (!cloudOk || !user) return;
+            try {
+                const ref = activeAcc ? accRef(activeAcc.accountKey) : prefsRef();
+                await setDoc(ref, { theme: dark ? 'dark' : 'light', updatedAt: Date.now() }, { merge: true });
+            } catch {}
+        }
+
+        // 6. LOGIC TÍNH Ô CÒN LẠI TRÊN VÒNG QUAY (LOẠI TRỪ THEO TUẦN)
+        function getCurrentWeekMap() {
+            const mk = getMondayKey();
+            if (!wheelData.weeks[mk] || typeof wheelData.weeks[mk] !== 'object') {
+                wheelData.weeks[mk] = {};
+            }
+            return wheelData.weeks[mk];
+        }
+
+        // Trả về danh sách các mục hiện đang xuất hiện trên vòng quay
+        function getAvailableWheelItems() {
+            const all = wheelData.topics;
+            if (!wheelData.noRepeat) return all;
+
+            const wMap = getCurrentWeekMap();
+            // Loại trừ những mục đã quay cho các ngày KHÁC trong tuần (nhưng nếu ngày đang chọn đã có thì vẫn cho quay lại bằng cách loại các ngày khác)
+            const usedByOtherDays = new Set();
+            Object.entries(wMap).forEach(([dk, rec]) => {
+                if (dk !== selectedDayKey && rec?.topicId) usedByOtherDays.add(rec.topicId);
+            });
+            const rem = all.filter(t => !usedByOtherDays.has(t.id));
+            return rem;
+        }
+
+        // 7. VẼ VÒNG QUAY TRÊN CANVAS ĐỘ PHÂN GIẢI CAO (RETINA)
+        const wheelCanvas = $('wheel-canvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        let canvasLogicalSize = 360;
+
+        function resizeWheelCanvas() {
+            const stage = $('wheel-stage');
+            if (!stage) return;
+            const rect = stage.getBoundingClientRect();
+            const size = Math.max(240, Math.floor(Math.min(rect.width, rect.height || rect.width)));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvasLogicalSize = size;
+            wheelCanvas.width = Math.floor(size * dpr);
+            wheelCanvas.height = Math.floor(size * dpr);
+            wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel();
+        }
+
+        // Tự động chia dòng chữ cho tên dài (vd: "Multiple choice question" -> 2 dòng đẹp)
+        function wrapLabel(text, maxChars = 14) {
+            const words = String(text || '').trim().split(/\s+/);
+            const lines = [];
+            let cur = '';
+            for (const w of words) {
+                if (!cur) cur = w;
+                else if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
+                else { lines.push(cur); cur = w; }
+            }
+            if (cur) lines.push(cur);
+            if (lines.length > 2) return [lines[0], lines.slice(1).join(' ').slice(0, maxChars) + '…'];
+            return lines;
+        }
+
+        function drawWheel() {
+            const ctx = wheelCtx;
+            const size = canvasLogicalSize;
+            const cx = size / 2, cy = size / 2;
+            const outerR = size / 2 - 12;
+            const wheelR = outerR - 12;
+
+            ctx.clearRect(0, 0, size, size);
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const items = getAvailableWheelItems();
+
+            // Đổ bóng tổng thể cho vòng quay
+            ctx.save();
+            ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.55)' : 'rgba(15, 23, 42, 0.2)';
+            ctx.shadowBlur = 22;
+            ctx.shadowOffsetY = 8;
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? '#1e293b' : '#0f172a';
+            ctx.fill();
+            ctx.restore();
+
+            // Viền vàng-chàm ngoài cùng
+            const rimGrad = ctx.createLinearGradient(0, 0, size, size);
+            rimGrad.addColorStop(0, '#6366f1');
+            rimGrad.addColorStop(0.5, '#a855f7');
+            rimGrad.addColorStop(1, '#f59e0b');
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = rimGrad;
+            ctx.stroke();
+
+            // Nếu hết ô (cả 7 ngày trong tuần đã quay xong)
+            if (!items.length) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, wheelR, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#0f172a' : '#f1f5f9';
+                ctx.fill();
+                ctx.fillStyle = isDark ? '#94a3b8' : '#475569';
+                ctx.font = `800 ${Math.round(size * 0.046)}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.fillText('🎉 Đã quay đủ 7 ngày!', cx, cy - 36);
+                ctx.font = `600 ${Math.round(size * 0.034)}px Inter, sans-serif`;
+                ctx.fillText('Chọn ngày bất kỳ hoặc Làm mới tuần', cx, cy + 52);
+                return;
+            }
+
+            const n = items.length;
+            const arc = (Math.PI * 2) / n;
+
+            // Vẽ từng lát cắt của vòng quay
+            for (let i = 0; i < n; i++) {
+                const startA = currentAngle + i * arc;
+                const endA = startA + arc;
+                const item = items[i];
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, wheelR, startA, endA);
+                ctx.closePath();
+                ctx.fillStyle = item.color;
+                ctx.fill();
+
+                // Hiệu ứng phủ ánh sáng nhẹ tạo chiều sâu cho lát cắt
+                const sheen = ctx.createRadialGradient(cx, cy, wheelR * 0.12, cx, cy, wheelR);
+                sheen.addColorStop(0, 'rgba(255,255,255,0.22)');
+                sheen.addColorStop(0.65, 'rgba(255,255,255,0.02)');
+                sheen.addColorStop(1, 'rgba(0,0,0,0.18)');
+                ctx.fillStyle = sheen;
+                ctx.fill();
+
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+                ctx.stroke();
+
+                // Vẽ Emoji + Tên dạng bài
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startA + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+
+                // Emoji ở gần mép ngoài
+                const emojiFont = Math.max(15, Math.round(size * (n <= 4 ? 0.068 : 0.056)));
+                ctx.font = `${emojiFont}px Inter, sans-serif`;
+                ctx.fillText(item.emoji, wheelR - 14, 0);
+
+                // Tên dạng bài
+                const textR = wheelR - emojiFont - 22;
+                const lines = wrapLabel(item.name, n >= 7 ? 13 : 16);
+                const fontSize = Math.max(10, Math.round(size * (n >= 7 ? 0.032 : 0.037)));
+                ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+                ctx.shadowBlur = 4;
+
+                if (lines.length === 1) {
+                    ctx.fillText(lines[0], textR, 0);
+                } else {
+                    const lh = fontSize * 1.18;
+                    ctx.fillText(lines[0], textR, -lh / 2);
+                    ctx.fillText(lines[1], textR, lh / 2);
+                }
+                ctx.restore();
+            }
+
+            // Vẽ các chốt đèn (pegs) xung quanh vành ngoài
+            const pegCount = Math.max(n * 2, 14);
+            for (let p = 0; p < pegCount; p++) {
+                const a = currentAngle + (p / pegCount) * Math.PI * 2;
+                const px = cx + Math.cos(a) * (outerR - 6);
+                const py = cy + Math.sin(a) * (outerR - 6);
+                ctx.beginPath();
+                ctx.arc(px, py, 3, 0, Math.PI * 2);
+                ctx.fillStyle = p % 2 === 0 ? '#fde047' : '#ffffff';
+                ctx.fill();
+            }
+        }
+
+        // 8. QUAY VÒNG QUAY VỚI VẬT LÝ CHẬM DẦN CHÍNH XÁC 100%
+        function kickPointer() {
+            const p = $('wheel-pointer');
+            p.classList.remove('pointer-kick');
+            void p.offsetWidth;
+            p.classList.add('pointer-kick');
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            const items = getAvailableWheelItems();
+            if (!items.length) {
+                return toast('Tuần này đã quay đủ tất cả các mục! Hãy làm mới tuần hoặc tắt chế độ không trùng.');
+            }
+
+            // Nếu chỉ còn đúng 1 mục cuối cùng trong tuần (vd: Chủ Nhật), vẫn quay 1 vòng cho vui mắt!
+            isSpinning = true;
+            $('btn-spin-main').disabled = true;
+            $('btn-center-spin').disabled = true;
+            $('btn-spin-main').textContent = '🌀 Đang quay... hồi hộp quá!';
+
+            const n = items.length;
+            const TAU = Math.PI * 2;
+            const arc = TAU / n;
+            const winIdx = Math.floor(Math.random() * n);
+            const winner = items[winIdx];
+
+            // Tính góc đích để kim ở vị trí 12 giờ (1.5 * PI) chỉ chính xác vào lát winIdx
+            const jitter = (Math.random() - 0.5) * 0.56; // Lệch nhẹ tự nhiên trong lát cắt
+            const pointerTargetPos = (winIdx + 0.5 + jitter) * arc;
+            const desiredMod = (((1.5 * Math.PI - pointerTargetPos) % TAU) + TAU) % TAU;
+            const curMod = ((currentAngle % TAU) + TAU) % TAU;
+            const delta = ((desiredMod - curMod) + TAU) % TAU;
+            const extraSpins = 6 + Math.floor(Math.random() * 3); // 6–8 vòng
+
+            const startAngle = currentAngle;
+            const totalTravel = extraSpins * TAU + delta;
+            const duration = 4500;
+            const startTime = performance.now();
+
+            let lastSliceIdx = -1;
+
+            function frame(now) {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / duration);
+                // Ease-out bậc 4 cực mượt, cuối vòng chậm dần hồi hộp
+                const eased = 1 - Math.pow(1 - t, 4);
+                currentAngle = startAngle + totalTravel * eased;
+                drawWheel();
+
+                // Phát tiếng tạch & rung kim mỗi khi ranh giới ô lướt qua kim 12h
+                const norm = (((1.5 * Math.PI - currentAngle) % TAU) + TAU) % TAU;
+                const sliceNow = Math.floor(norm / arc) % n;
+                if (sliceNow !== lastSliceIdx) {
+                    lastSliceIdx = sliceNow;
+                    if (t > 0.02 && t < 0.995) {
+                        playPegTick();
+                        kickPointer();
+                    }
+                }
+
+                if (t < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    currentAngle = currentAngle % TAU;
+                    finishSpin(winner);
+                }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        function finishSpin(winner) {
+            isSpinning = false;
+            const wMap = getCurrentWeekMap();
+            wMap[selectedDayKey] = {
+                topicId: winner.id,
+                name: winner.name,
+                emoji: winner.emoji,
+                color: winner.color,
+                tip: winner.tip || '',
+                done: false,
+                spunAt: Date.now()
+            };
+
+            playFanfare();
+            FX.confetti(winner.color);
+            persistWheel();
+            renderAll();
+
+            // Mở modal chúc mừng
+            const dayObj = getWeekDays(weekOffset).find(d => d.key === selectedDayKey);
+            const dayText = dayObj ? `${dayObj.fullName} (${pad2(dayObj.day)}/${pad2(dayObj.month)})${dayObj.isToday ? ' • Hôm nay' : ''}` : selectedDayKey;
+
+            $('mr-card').style.borderColor = winner.color;
+            $('mr-emoji').textContent = winner.emoji;
+            $('mr-emoji').style.backgroundColor = `${winner.color}22`;
+            $('mr-day-badge').textContent = dayText;
+            $('mr-topic-name').textContent = winner.name;
+            $('mr-topic-name').style.color = winner.color;
+            $('mr-tip').textContent = winner.tip || 'Bắt đầu phiên học tập trung ngay thôi!';
+            toggleModal('m-result', true);
+        }
+
+        // Xếp ngẫu nhiên nhanh cho tất cả các ngày chưa quay trong tuần
+        function autoFillWeek() {
+            if (isSpinning) return;
+            const days = getWeekDays(weekOffset);
+            const wMap = getCurrentWeekMap();
+            const emptyDays = days.filter(d => !wMap[d.key]);
+            if (!emptyDays.length) return toast('Cả 7 ngày trong tuần này đều đã có lịch rồi!');
+
+            const usedIds = new Set(Object.values(wMap).map(r => r?.topicId).filter(Boolean));
+            let pool = wheelData.noRepeat
+                ? wheelData.topics.filter(t => !usedIds.has(t.id))
+                : [...wheelData.topics];
+
+            // Trộn ngẫu nhiên Fisher-Yates
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+
+            emptyDays.forEach((d, idx) => {
+                const picked = wheelData.noRepeat
+                    ? pool[idx]
+                    : wheelData.topics[Math.floor(Math.random() * wheelData.topics.length)];
+                if (!picked) return;
+                wMap[d.key] = {
+                    topicId: picked.id,
+                    name: picked.name,
+                    emoji: picked.emoji,
+                    color: picked.color,
+                    tip: picked.tip || '',
+                    done: false,
+                    spunAt: Date.now()
+                };
+            });
+
+            playFanfare();
+            FX.confetti('#10b981');
+            persistWheel();
+            renderAll();
+            toast(`⚡ Đã xếp ngẫu nhiên xong ${emptyDays.length} ngày còn lại trong tuần!`, 'success');
+        }
+
+        // 9. RENDER TOÀN BỘ GIAO DIỆN
+        function renderAll() {
+            const days = getWeekDays(weekOffset);
+            const wMap = getCurrentWeekMap();
+
+            // Đảm bảo selectedDayKey thuộc tuần đang xem
+            if (!days.some(d => d.key === selectedDayKey)) {
+                const todayInWeek = days.find(d => d.isToday);
+                selectedDayKey = todayInWeek ? todayInWeek.key : days[0].key;
+            }
+
+            // Nhãn tuần
+            const range = `${pad2(days[0].day)}/${pad2(days[0].month)} – ${pad2(days[6].day)}/${pad2(days[6].month)}`;
+            $('btn-cur-week').textContent = weekOffset === 0 ? `Tuần này (${range})` : `Tuần ${range}`;
+            $('chk-norepeat').checked = wheelData.noRepeat;
+
+            // Tiêu đề ngày đang chọn & trạng thái vòng quay
+            const selDay = days.find(d => d.key === selectedDayKey) || days[0];
+            const selRec = wMap[selDay.key];
+            $('target-day-title').textContent = `${selDay.fullName}, ${pad2(selDay.day)}/${pad2(selDay.month)}${selDay.isToday ? ' (Hôm nay)' : ''}`;
+
+            const avail = getAvailableWheelItems();
+            const totalTopics = wheelData.topics.length;
+            $('pool-status-badge').textContent = wheelData.noRepeat
+                ? `Còn ${avail.length} / ${totalTopics} ô chưa quay`
+                : `Chế độ tự do (${totalTopics} ô)`;
+
+            const spinBtn = $('btn-spin-main');
+            const centerBtn = $('btn-center-spin');
+            if (!isSpinning) {
+                spinBtn.disabled = avail.length === 0;
+                centerBtn.disabled = avail.length === 0;
+                if (avail.length === 0) {
+                    spinBtn.textContent = '🎉 Đã quay hết tất cả các mục trong tuần!';
+                } else if (selRec) {
+                    spinBtn.textContent = `↻ Quay lại cho ${selDay.fullName} (Đang là: ${selRec.name})`;
+                } else {
+                    spinBtn.textContent = `🎡 Quay bài học cho ${selDay.isToday ? 'Hôm nay (' + selDay.shortName + ')' : selDay.fullName}!`;
+                }
+            }
+
+            // Vẽ dải chip trạng thái 7 mục
+            const usedMap = {};
+            days.forEach(d => {
+                const r = wMap[d.key];
+                if (r?.topicId) usedMap[r.topicId] = d.shortName;
+            });
+            $('topics-chips').innerHTML = wheelData.topics.map(t => {
+                const usedDay = usedMap[t.id];
+                const dimmed = wheelData.noRepeat && usedDay;
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all ${dimmed ? 'opacity-50 line-through bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500' : 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 shadow-sm'}" style="${!dimmed ? `border-left: 3.5px solid ${t.color}` : ''}">
+                    <span>${esc(t.emoji)}</span>
+                    <span>${esc(t.name)}</span>
+                    ${usedDay ? `<span class="no-underline px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-700 text-[9.5px] font-extrabold">${usedDay}</span>` : ''}
+                </span>`;
+            }).join('');
+
+            // Render danh sách 7 ngày trong tuần
+            let doneCount = 0;
+            days.forEach(d => { if (wMap[d.key]?.done) doneCount++; });
+            const donePct = Math.round((doneCount / 7) * 100);
+            $('week-done-badge').textContent = `${doneCount}/7 xong`;
+            $('week-done-bar').style.width = `${donePct}%`;
+
+            $('week-days-list').innerHTML = days.map(d => {
+                const rec = wMap[d.key];
+                const isSel = d.key === selectedDayKey;
+                const badgeCls = d.isToday
+                    ? 'bg-indigo-600 text-white'
+                    : isSel
+                        ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+                return `<div data-day="${d.key}" class="day-card group cursor-pointer p-3 rounded-2xl border transition-all flex items-center justify-between gap-2.5 ${isSel ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/35 ring-2 ring-indigo-500/20' : rec?.done ? 'border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 hover:border-slate-300 dark:hover:border-slate-700'}">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <div class="w-12 py-1.5 rounded-xl text-center shrink-0 ${badgeCls}">
+                            <div class="text-[11px] font-black leading-none">${d.shortName}</div>
+                            <div class="text-[10px] font-semibold opacity-85 mt-0.5">${pad2(d.day)}/${pad2(d.month)}</div>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            ${rec
+                                ? `<div class="flex items-center gap-1.5">
+                                        <span class="text-base shrink-0">${esc(rec.emoji)}</span>
+                                        <span class="text-xs sm:text-sm font-extrabold truncate ${rec.done ? 'line-through text-slate-400' : ''}" style="${!rec.done ? `color:${rec.color}` : ''}">${esc(rec.name)}</span>
+                                   </div>
+                                   <div class="text-[10.5px] text-slate-400 mt-0.5">${rec.done ? '✅ Đã hoàn thành bài học' : d.isToday ? '🔥 Nhiệm vụ hôm nay' : '📌 Đã chốt lịch'}</div>`
+                                : `<div class="text-xs font-bold text-slate-400">Chưa quay bài học</div>
+                                   <div class="text-[10.5px] text-slate-400/80">${isSel ? '👉 Bấm nút Quay bên trái!' : 'Chạm để chọn quay'}</div>`
+                            }
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${rec ? `
+                            <button type="button" data-toggle-done="${d.key}" title="${rec.done ? 'Bỏ đánh dấu xong' : 'Đánh dấu đã học xong'}"
+                                class="day-done-btn w-8 h-8 rounded-xl border-2 flex items-center justify-center text-xs font-black transition-all active:scale-90 ${rec.done ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm' : 'border-slate-300 dark:border-slate-600 text-slate-400 hover:border-emerald-500 hover:text-emerald-500'}">
+                                ✓
+                            </button>
+                            <button type="button" data-clear-day="${d.key}" title="Gỡ để quay lại"
+                                class="day-clear-btn w-7 h-7 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-xs flex items-center justify-center transition-colors">
+                                ✕
+                            </button>
+                        ` : `
+                            <span class="px-2 py-1 rounded-lg text-[10px] font-bold ${isSel ? 'bg-indigo-600 text-white' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500'}">${isSel ? 'Đang chọn' : 'Chọn'}</span>
+                        `}
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Gắn sự kiện click cho các thẻ ngày
+            $('week-days-list').querySelectorAll('.day-card').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('button')) return;
+                    if (isSpinning) return;
+                    selectedDayKey = el.dataset.day;
+                    renderAll();
+                });
+            });
+            $('week-days-list').querySelectorAll('.day-done-btn').forEach(b => {
+                b.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const dk = b.dataset.toggleDone;
+                    const rec = wMap[dk];
+                    if (!rec) return;
+                    rec.done = !rec.done;
+                    if (rec.done) {
+                        playFanfare();
+                        FX.confetti(rec.color || '#10b981');
+                        toast(`🎉 Quá đỉnh! Bạn đã hoàn thành "${rec.name}"!`, 'success');
+                    }
+                    persistWheel();
+                    renderAll();
+                });
+            });
+            $('week-days-list').querySelectorAll('.day-clear-day, .day-clear-btn').forEach(b => {
+                b.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isSpinning) return;
+                    const dk = b.dataset.clearDay;
+                    delete wMap[dk];
+                    selectedDayKey = dk;
+                    persistWheel();
+                    renderAll();
+                    toast('Đã gỡ mục học — trả lại ô lên vòng quay!');
+                });
+            });
+
+            // Cập nhật hộp mẹo học của ngày đang chọn
+            if (selRec) {
+                const matchedTopic = wheelData.topics.find(t => t.id === selRec.topicId);
+                $('selected-day-tip-text').textContent = selRec.tip || matchedTopic?.tip || `Chúc bạn có một buổi luyện ${selRec.name} thật hiệu quả!`;
+            } else {
+                $('selected-day-tip-text').textContent = `Bạn đang chọn ${selDay.fullName} (${pad2(selDay.day)}/${pad2(selDay.month)}). Hãy bấm nút Quay để tìm ra dạng bài cho ngày này nhé!`;
+            }
+
+            drawWheel();
+        }
+
+        // 10. MODAL CHỈNH SỬA 7 MỤC HỌC
+        let draftTopics = [];
+
+        function renderTopicsEditor() {
+            $('mt-list').innerHTML = draftTopics.map((t, idx) => `
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+                    <div class="flex items-center gap-2">
+                        <input data-idx="${idx}" data-f="emoji" type="text" maxlength="4" value="${esc(t.emoji)}"
+                            class="mt-inp w-11 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-center text-base">
+                        <input data-idx="${idx}" data-f="name" type="text" maxlength="48" value="${esc(t.name)}" placeholder="Tên dạng bài..."
+                            class="mt-inp flex-1 min-w-0 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-bold">
+                        <input data-idx="${idx}" data-f="color" type="color" value="${esc(t.color)}"
+                            class="mt-inp w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer bg-transparent p-0.5 shrink-0">
+                        <button type="button" data-del="${idx}" class="mt-del w-8 h-8 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs font-bold shrink-0">🗑️</button>
+                    </div>
+                    <input data-idx="${idx}" data-f="tip" type="text" maxlength="160" value="${esc(t.tip || '')}" placeholder="Mẹo học nhỏ khi quay trúng (tùy chọn)..."
+                        class="mt-inp w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-300">
+                </div>
+            `).join('');
+
+            $('mt-list').querySelectorAll('.mt-inp').forEach(inp => {
+                inp.addEventListener('input', (e) => {
+                    const i = Number(e.target.dataset.idx);
+                    draftTopics[i][e.target.dataset.f] = e.target.value;
+                });
+            });
+            $('mt-list').querySelectorAll('.mt-del').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (draftTopics.length <= 2) return toast('Vòng quay cần tối thiểu 2 ô!', 'error');
+                    draftTopics.splice(Number(btn.dataset.del), 1);
+                    renderTopicsEditor();
+                });
+            });
+        }
+
+        function openTopicsModal() {
+            draftTopics = wheelData.topics.map(t => ({ ...t }));
+            renderTopicsEditor();
+            toggleModal('m-topics', true);
+        }
+
+        // 11. SÁNG / TỐI & GẮN SỰ KIỆN
+        function applyTheme(dark, sync = true) {
+            document.documentElement.classList.toggle('dark', dark);
+            $('theme-icon').textContent = dark ? '☀️' : '🌙';
+            if (sync) saveThemeCloud(dark);
+            drawWheel();
+        }
+
+        function bindEvents() {
+            $('btn-theme').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
+            $('btn-sound').addEventListener('click', () => {
+                soundOn = !soundOn;
+                $('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+                toast(soundOn ? '🔊 Đã bật âm thanh vòng quay' : '🔇 Đã tắt âm thanh');
+            });
+
+            $('btn-prev-week').addEventListener('click', () => { if (!isSpinning) { weekOffset--; selectedDayKey = ''; renderAll(); } });
+            $('btn-next-week').addEventListener('click', () => { if (!isSpinning) { weekOffset++; selectedDayKey = ''; renderAll(); } });
+            $('btn-cur-week').addEventListener('click', () => { if (!isSpinning) { weekOffset = 0; selectedDayKey = todayKey(); renderAll(); } });
+
+            $('chk-norepeat').addEventListener('change', (e) => {
+                wheelData.noRepeat = e.target.checked;
+                persistWheel();
+                renderAll();
+                toast(wheelData.noRepeat ? '🔄 Bật chế độ không trùng trong tuần (7 ngày đủ 7 dạng)' : '🎲 Bật chế độ quay tự do (giữ nguyên toàn bộ ô)');
+            });
+
+            $('btn-spin-main').addEventListener('click', spinWheel);
+            $('btn-center-spin').addEventListener('click', spinWheel);
+            $('btn-auto-week').addEventListener('click', autoFillWeek);
+            $('btn-reset-week').addEventListener('click', () => {
+                if (isSpinning) return;
+                confirmAction('Làm mới lịch quay tuần này?', 'Toàn bộ kết quả quay của 7 ngày trong tuần đang xem sẽ được đặt lại về trống.', () => {
+                    wheelData.weeks[getMondayKey()] = {};
+                    persistWheel();
+                    renderAll();
+                    toast('🔄 Đã làm mới tuần — sẵn sàng quay lại từ đầu!', 'success');
+                });
+            });
+
+            // Modal kết quả
+            $('mr-ok').addEventListener('click', () => toggleModal('m-result', false));
+            $('mr-respin').addEventListener('click', () => {
+                toggleModal('m-result', false);
+                delete getCurrentWeekMap()[selectedDayKey];
+                persistWheel();
+                renderAll();
+                setTimeout(spinWheel, 160);
+            });
+            $('m-result').addEventListener('click', (e) => { if (e.target.id === 'm-result') toggleModal('m-result', false); });
+
+            // Modal chỉnh 7 mục
+            $('btn-edit-topics').addEventListener('click', openTopicsModal);
+            $('mt-close').addEventListener('click', () => toggleModal('m-topics', false));
+            $('mt-add-row').addEventListener('click', () => {
+                if (draftTopics.length >= 12) return toast('Tối đa 12 ô để vòng quay dễ đọc nhất!', 'error');
+                draftTopics.push({
+                    id: 'tp_' + Date.now(),
+                    name: 'Chủ đề mới',
+                    emoji: '✨',
+                    color: PALETTE[draftTopics.length % PALETTE.length],
+                    tip: ''
+                });
+                renderTopicsEditor();
+                $('mt-list').scrollTop = $('mt-list').scrollHeight;
+            });
+            $('mt-restore-def').addEventListener('click', () => {
+                draftTopics = DEFAULT_TOPICS.map(t => ({ ...t }));
+                renderTopicsEditor();
+                toast('Đã nạp lại 7 mục Tiếng Anh gốc!');
+            });
+            $('mt-save').addEventListener('click', () => {
+                const cleaned = draftTopics
+                    .map((t, idx) => ({
+                        id: t.id || `tp_${idx}_${Date.now()}`,
+                        name: String(t.name || '').trim(),
+                        emoji: String(t.emoji || '📘').trim() || '📘',
+                        color: t.color || PALETTE[idx % PALETTE.length],
+                        tip: String(t.tip || '').trim()
+                    }))
+                    .filter(t => t.name.length > 0);
+                if (cleaned.length < 2) return toast('Cần ít nhất 2 mục có tên hợp lệ!', 'error');
+                wheelData.topics = cleaned;
+                toggleModal('m-topics', false);
+                persistWheel();
+                renderAll();
+                toast('✅ Đã lưu danh sách vòng quay!', 'success');
+            });
+
+            // Modal xác nhận & ESC
+            $('mc-cancel').addEventListener('click', () => toggleModal('m-confirm', false));
+            $('mc-ok').addEventListener('click', () => { const fn = confirmCb; toggleModal('m-confirm', false); if (fn) fn(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') ['m-result', 'm-topics', 'm-confirm'].forEach(id => toggleModal(id, false));
+            });
+
+            window.addEventListener('resize', resizeWheelCanvas);
+        }
+
+        // 12. KHỞI CHẠY
+        window.addEventListener('load', () => {
+            $('header-date').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            selectedDayKey = todayKey();
+            applyTheme(matchMedia('(prefers-color-scheme:dark)').matches, false);
+            loadLocal();
+            bindEvents();
+            resizeWheelCanvas();
+            renderAll();
+            initCloud();
+        });
+    </script>
+</body>
+</html>
