@@ -95,8 +95,6 @@
         /* Hộp thoại & thông báo bật lên có độ nảy */
         #m-habit:not(.hidden) > div,
         #m-account:not(.hidden) > div,
-        #m-relapse:not(.hidden) > div,
-        #m-relapse-reset:not(.hidden) > div,
         #m-confirm:not(.hidden) > div {
             animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
@@ -183,13 +181,19 @@
                     <span id="badge-expense" class="hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400">0đ</span>
                     <span class="text-[10px] opacity-60">↗</span>
                 </a>
-                <button type="button" data-tab="relapse" class="nav-tab flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all">
+                <a href="relapse.html" title="Mở trang No Relapse riêng (relapse.html)" class="flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/60 hover:text-amber-600 dark:hover:text-amber-400 transition-all">
                     <span>🛡️</span><span>No Relapse</span>
-                    <span id="badge-relapse" class="nav-badge hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold tabular-nums">0n</span>
-                </button>
-                <a href="wheel.html" title="Mở Vòng Quay Học Tập 7 Ngày (wheel.html)" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/60 hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-all">
-                    <span>🎡</span><span>Học gì?</span>
+                    <span id="badge-relapse" class="hidden xl:inline-flex px-1.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 tabular-nums">0n</span>
                     <span class="text-[10px] opacity-60">↗</span>
+                </a>
+                <a href="lucky_wheel.html" title="Mở Vòng Quay Học Tập 7 Ngày (lucky_wheel.html)" class="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-2.5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 dark:text-slate-300 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/60 hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-all">
+                <!-- Thẻ 5: No Relapse (mở trang relapse.html) -->
+                <a href="relapse.html" class="card-lift col-span-2 md:col-span-1 text-left bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-600 shadow-sm transition-all active:scale-[0.98] flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase text-slate-500">No Relapse ↗</span><span class="text-base">🛡️</span></div>
+                    <div>
+                        <div id="d-nr-timer" class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums truncate">Chưa tạo</div>
+                        <p id="d-sub-relapse" class="text-[11px] text-slate-400 mt-2 truncate">Bấm để thiết lập</p>
+                    </div>
                 </a>
             </div>
         </nav>
@@ -220,7 +224,7 @@
                         <div class="flex flex-wrap items-center gap-2 pt-1">
                             <button id="d-go-focus" type="button" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-indigo-50 text-xs font-extrabold shadow-sm transition-all active:scale-95">🎧 Tập trung ngay</button>
                             <a href="anki.html" class="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/35 text-emerald-100 text-xs font-bold transition-all active:scale-95">🌲 Vào AnkiForest ↗</a>
-                            <a href="wheel.html" id="d-go-wheel" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/40 border border-fuchsia-400/35 text-fuchsia-100 text-xs font-bold transition-all active:scale-95">🎡 Học gì hôm nay? ↗</a>
+                            <a href="lucky_wheel.html" id="d-go-wheel" class="px-3.5 py-2 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/40 border border-fuchsia-400/35 text-fuchsia-100 text-xs font-bold transition-all active:scale-95">🎡 Học gì hôm nay? ↗</a>
                             <button id="d-add-habit" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all active:scale-95">+ Thói quen</button>
                         </div>
                     </div>
@@ -1025,29 +1029,6 @@
             '"Chiến thắng lớn nhất mỗi ngày là chiến thắng sự lười biếng của chính mình."',
             '"Bắt đầu ngay lúc này luôn tốt hơn chờ đến lúc hoàn hảo."'
         ];
-        const NR_EMOJIS = ['🛡️','🔥','🧠','💪','🌱','🌙','📱','🧋','🚭','🎮','⚡','🏆','🧘','💎','🦅','☀️'];
-        const NR_MILESTONES = [
-            { sec: 3600,       icon: '🌱', title: '1 Giờ',    desc: 'Bước đầu làm chủ' },
-            { sec: 86400,      icon: '🔥', title: '24 Giờ',   desc: 'Trọn 1 ngày sạch' },
-            { sec: 259200,     icon: '⚡', title: '3 Ngày',   desc: 'Vượt đỉnh thèm' },
-            { sec: 604800,     icon: '🛡️', title: '7 Ngày',   desc: 'Tuần lễ bản lĩnh' },
-            { sec: 1209600,    icon: '🌿', title: '14 Ngày',  desc: 'Tâm trí sáng rõ' },
-            { sec: 2592000,    icon: '🏆', title: '30 Ngày',  desc: 'Tái lập thói quen' },
-            { sec: 7776000,    icon: '👑', title: '90 Ngày',  desc: 'Lột xác hoàn toàn' },
-            { sec: 31536000,   icon: '🌟', title: '365 Ngày', desc: 'Tự do bền vững' }
-        ];
-        const NR_MSGS = [
-            'Mỗi giây trôi qua là một lần bạn chứng minh bản thân mạnh mẽ hơn cơn thèm nhất thời.',
-            'Cơn thèm chỉ kéo dài vài phút, nhưng cảm giác tự hào khi vượt qua nó sẽ ở lại cả ngày.',
-            'Đừng đánh đổi mục tiêu lớn nhất của bạn lấy một khoảnh khắc thoải mái ngắn ngủi.',
-            'Não bộ của bạn đang dần hồi phục sự tỉnh táo và tập trung. Hãy kiên nhẫn thêm chút nữa!',
-            'Bạn không cần phải chiến thắng cả năm nay — bạn chỉ cần chiến thắng ngay trong hôm nay.',
-            'Kỷ luật là tự do. Càng nói KHÔNG với thói quen xấu, bạn càng làm chủ cuộc đời mình.',
-            'Hãy tự hào về chuỗi thời gian bạn đang giữ. Phiên bản tương lai của bạn đang cảm ơn bạn đấy!',
-            'Khi cảm thấy mệt mỏi hay chán nản, hãy nghỉ ngơi lành mạnh thay vì quay lại lối mòn cũ.',
-            'Từng giờ sạch sẽ đang xây lại sự tự tin và sức mạnh ý chí vững chắc bên trong bạn.',
-            'Giữ vững tay lái! Bạn đã đi được một chặng đường đáng nể — đừng quay đầu lại.'
-        ];
 
         // 3. TRẠNG THÁI ỨNG DỤNG
         const now0 = new Date();
@@ -1068,7 +1049,6 @@
         let fRemSec = 1500, fElapsed = 0, fCuSec = 0, fCuStartTs = null;
         let fRunning = false, fEndTs = null, fTick = null, fFull = false;
         let fTodoCollapsed = false, fActiveTodoId = null, fQOff = 0, fQLastDate = '', fPinnedQ = null;
-        let nrActiveId = null, nrSelEmoji = NR_EMOJIS[0], nrMsgIdx = 0, nrBreatheInt = null;
         let lastDisplayedScore = 0;
 
         // 4. TIỆN ÍCH CHUNG (NGÀY, TIỀN TỆ, BẢO MẬT, TOAST & HIỆU ỨNG FX)
@@ -1288,10 +1268,6 @@
             if (m > 0) return `${m} phút ${s % 60} giây`;
             return `${s} giây`;
         };
-        const toDateTimeLocal = (ts) => {
-            const d = new Date(ts);
-            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-        };
 
         // 5. ĐỒNG BỘ FIREBASE + DỰ PHÒNG LOCALSTORAGE
         const saveLocalBackup = () => {
@@ -1459,7 +1435,7 @@
                 subCol('anki_logs', (s) => { ankiLogs = {}; s.docs.forEach(d => { const n = normAnki(d.data(), d.id); if (n.date) ankiLogs[n.date] = n; }); updateAccUI(); renderDashboard(); updateBadges(); });
                 subCol('focus_logs', (s) => { focusLogs = {}; s.docs.forEach(d => { const v = d.data(); const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id; if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) }; }); renderFocusStats(); renderDashboard(); updateBadges(); });
                 subCol('expenses', (s) => { expenses = s.docs.map(d => normExp(d.data(), d.id)).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt); updateAccUI(); renderDashboard(); updateBadges(); });
-                subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderRelapse(); renderDashboard(); updateBadges(); });
+                subCol('no_relapse', (s) => { relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt); renderDashboard(); updateBadges(); });
             }
         }
 
@@ -1498,7 +1474,7 @@
         // 6. CHUYỂN TAB & BADGES
         function switchTab(tab) {
             activeTab = tab;
-            ['dashboard', 'habits', 'focus', 'relapse'].forEach(t => {
+            ['dashboard', 'habits', 'focus'].forEach(t => {
                 const sec = $(`view-${t}`);
                 const show = t === tab;
                 sec.classList.toggle('hidden', !show);
@@ -1511,8 +1487,7 @@
             const actStyle = {
                 dashboard: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25',
                 habits:    'bg-indigo-600 text-white shadow-md shadow-indigo-500/25',
-                focus:     'bg-violet-600 text-white shadow-md shadow-violet-500/25',
-                relapse:   'bg-amber-600 text-white shadow-md shadow-amber-500/25'
+                focus:     'bg-violet-600 text-white shadow-md shadow-violet-500/25'
             };
             document.querySelectorAll('.nav-tab').forEach(b => {
                 const t = b.dataset.tab, on = t === tab;
@@ -1524,8 +1499,7 @@
             const btnMap = {
                 dashboard: ['+ Thói quen',  'bg-indigo-600 hover:bg-indigo-700'],
                 habits:    ['+ Thói quen',  'bg-indigo-600 hover:bg-indigo-700'],
-                focus:     ['⛶ Fullscreen', 'bg-violet-600 hover:bg-violet-700'],
-                relapse:   ['+ No Relapse', 'bg-amber-600 hover:bg-amber-700']
+                focus:     ['⛶ Fullscreen', 'bg-violet-600 hover:bg-violet-700']
             };
             addBtn.textContent = btnMap[tab][0];
             addBtn.className = `px-3 sm:px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 ${btnMap[tab][1]}`;
@@ -1547,7 +1521,7 @@
             const curMonthPrefix = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}`;
             const monthExp = expenses.filter(x => x.type === 'expense' && x.date.startsWith(curMonthPrefix)).reduce((s, x) => s + x.amount, 0);
             const inBudget = expenseBudget <= 0 || monthExp <= expenseBudget;
-            const activeNr = relapses.find(r => r.id === nrActiveId) || relapses[0];
+            const activeNr = relapses[0] || null;
             const nrCleanToday = !activeNr || !activeNr.history.some(h => fmtKey(new Date(h.endTs || 0)) === tk);
             const bonusScore = (inBudget ? 7 : 0) + (nrCleanToday ? 8 : 0);
 
@@ -1621,7 +1595,7 @@
             $('d-bar-expense').className = `h-full rounded-full transition-all ${bPct >= 100 ? 'bg-rose-500' : bPct >= 80 ? 'bg-amber-500' : 'bg-emerald-500'}`;
             $('d-sub-expense').textContent = `${bPct}% ngân sách (${fmtShortVnd(s.monthExp)})`;
 
-            const activeNr = getActiveRelapse();
+            const activeNr = relapses[0] || null;
             if (activeNr) {
                 const sec = Math.max(0, Math.floor((Date.now() - activeNr.startTs) / 1000));
                 $('d-nr-timer').textContent = fmtDurVN(sec);
@@ -1694,7 +1668,7 @@
             const curMonthPrefix = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}`;
             const monthExp = expenses.filter(x => x.type === 'expense' && x.date.startsWith(curMonthPrefix)).reduce((s, x) => s + x.amount, 0);
             $('badge-expense').textContent = fmtShortVnd(monthExp);
-            const activeNr = relapses.find(r => r.id === nrActiveId) || relapses[0];
+            const activeNr = relapses[0] || null;
             if (activeNr) {
                 const sec = Math.max(0, Math.floor((Date.now() - activeNr.startTs) / 1000));
                 const days = Math.floor(sec / 86400), hrs = Math.floor(sec / 3600);
@@ -2460,7 +2434,6 @@
             renderFocusStats();
             renderQuotes();
             updateFocusClockUI();
-            renderRelapse();
         }
 
         // 13. GẮN TOÀN BỘ SỰ KIỆN
@@ -2494,7 +2467,6 @@
             $('theme-btn').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
             $('header-add-btn').addEventListener('click', () => {
                 if (activeTab === 'focus') toggleFullscreen();
-                else if (activeTab === 'relapse') openRelapseModal();
                 else openHabitModal();
             });
 
@@ -2802,11 +2774,14 @@
             }));
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { ['m-habit','m-account','m-relapse','m-relapse-reset','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
+                if (e.key === 'Escape') { ['m-habit','m-account','m-confirm'].forEach(id => toggleModal(id, false)); closeFocusPops(); if (fFull) toggleFullscreen(); }
             });
             setInterval(() => {
                 if (fMode === 'clock' || todayKey() !== fQLastDate) { updateFocusClockUI(); renderQuotes(); }
-                if (relapses.length) updateRelapseTick();
+                if (relapses.length && $('d-nr-timer')) {
+                    const sec = Math.max(0, Math.floor((Date.now() - relapses[0].startTs) / 1000));
+                    $('d-nr-timer').textContent = fmtDurVN(sec);
+                }
             }, 1000);
         }
 
