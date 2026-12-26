@@ -2413,7 +2413,7 @@
             if ($('nr-breathe-ring')) $('nr-breathe-ring').style.transform = 'scale(1)';
         }
 
-        // 12. SÁNG / TỐI & RENDER TỔNG
+        // 11. SÁNG / TỐI & RENDER TỔNG
         function applyTheme(dark, sync = true) {
             document.documentElement.classList.toggle('dark', dark);
             $('theme-icon').textContent = dark ? '☀️' : '🌙';
@@ -2670,91 +2670,6 @@
                 if (!t.startsWith('"')) t = `"${t}"`;
                 savedQuotes.unshift({ id: 'fq_' + Date.now(), text: t, lang: $('f-cq-lang').value, savedDate: todayKey() });
                 $('f-cq-input').value = ''; renderQuotes(); saveField({ savedQuotes }); toast('❤️ Đã lưu câu riêng!', 'success');
-            });
-
-            // No Relapse events
-            $('nr-add-btn').addEventListener('click', () => openRelapseModal());
-            $('nr-empty-create').addEventListener('click', () => openRelapseModal());
-            document.querySelectorAll('.nr-quick-btn').forEach(b => b.addEventListener('click', () => {
-                const [emoji, name, reason] = b.dataset.nrQuick.split('|');
-                const item = normRelapse({ id: 'nr_' + Date.now(), emoji, name, reason, startTs: Date.now(), bestSec: 0, history: [], createdAt: Date.now() });
-                relapses.push(item); nrActiveId = item.id;
-                renderAll(); saveMapItem('noRelapseMap', 'no_relapse', item.id, item);
-                toast(`🛡️ Đã bắt đầu đếm tiến "${name}"! Cố lên nhé!`, 'success');
-            }));
-            $('nr-edit-btn').addEventListener('click', () => { const cur = getActiveRelapse(); if (cur) openRelapseModal(cur); });
-            $('nr-del-btn').addEventListener('click', () => {
-                const cur = getActiveRelapse(); if (!cur) return;
-                confirmAction('Xóa mục tiêu No Relapse?', `Xóa "${cur.name}" cùng toàn bộ lịch sử đếm của mục này?`, () => {
-                    relapses = relapses.filter(r => r.id !== cur.id); nrActiveId = null;
-                    renderAll(); deleteMapItem('noRelapseMap', 'no_relapse', cur.id); toast('Đã xóa mục tiêu.');
-                });
-            });
-            $('nr-next-msg-btn').addEventListener('click', () => { nrMsgIdx = (nrMsgIdx + 1) % NR_MSGS.length; $('nr-encourage-text').textContent = NR_MSGS[nrMsgIdx]; });
-            $('nr-sos-btn').addEventListener('click', () => {
-                const opening = $('nr-sos-panel').classList.toggle('hidden');
-                if (opening) stopBreathingGuide();
-            });
-            $('nr-sos-close').addEventListener('click', () => { $('nr-sos-panel').classList.add('hidden'); stopBreathingGuide(); });
-            $('nr-breathe-btn').addEventListener('click', () => {
-                if (nrBreatheInt) return stopBreathingGuide();
-                const steps = [
-                    { cue: 'Hít sâu (4s)',  scale: 'scale(1.22)' },
-                    { cue: 'Giữ hơi (4s)',  scale: 'scale(1.22)' },
-                    { cue: 'Thở chậm (4s)', scale: 'scale(0.84)' },
-                    { cue: 'Thả lỏng (4s)', scale: 'scale(0.95)' }
-                ];
-                let stepIdx = 0, secLeft = 4;
-                $('nr-breathe-btn').textContent = 'Dừng lại';
-                $('nr-breathe-cue').textContent = steps[0].cue; $('nr-breathe-sec').textContent = '4';
-                if ($('nr-breathe-ring')) $('nr-breathe-ring').style.transform = steps[0].scale;
-                nrBreatheInt = setInterval(() => {
-                    if (--secLeft <= 0) {
-                        stepIdx = (stepIdx + 1) % steps.length;
-                        secLeft = 4;
-                        if ($('nr-breathe-ring')) $('nr-breathe-ring').style.transform = steps[stepIdx].scale;
-                    }
-                    $('nr-breathe-cue').textContent = steps[stepIdx].cue;
-                    $('nr-breathe-sec').textContent = String(secLeft);
-                }, 1000);
-            });
-            $('nr-reset-btn').addEventListener('click', () => { if (!getActiveRelapse()) return; $('mrr-note').value = ''; toggleModal('m-relapse-reset', true); });
-            $('mr-close').addEventListener('click', () => toggleModal('m-relapse', false));
-            $('mr-cancel').addEventListener('click', () => toggleModal('m-relapse', false));
-            $('mr-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const id = $('mr-id').value, name = $('mr-name').value.trim(); if (!name) return;
-                const parsedStart = new Date($('mr-start').value).getTime();
-                const startTs = Number.isFinite(parsedStart) ? Math.min(parsedStart, Date.now()) : Date.now();
-                const ex = relapses.find(r => r.id === id);
-                const item = normRelapse({
-                    id: id || ('nr_' + Date.now()),
-                    name,
-                    emoji: nrSelEmoji,
-                    reason: $('mr-reason').value.trim(),
-                    startTs,
-                    bestSec: ex ? ex.bestSec : 0,
-                    history: ex ? ex.history : [],
-                    createdAt: ex ? ex.createdAt : Date.now()
-                });
-                if (ex) Object.assign(ex, item); else relapses.push(item);
-                nrActiveId = item.id;
-                toggleModal('m-relapse', false); renderAll(); saveMapItem('noRelapseMap', 'no_relapse', item.id, item);
-                toast('🛡️ Đã lưu mục tiêu No Relapse!', 'success');
-            });
-            $('mrr-close').addEventListener('click', () => toggleModal('m-relapse-reset', false));
-            $('mrr-cancel').addEventListener('click', () => toggleModal('m-relapse-reset', false));
-            $('mrr-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const cur = getActiveRelapse(); if (!cur) return;
-                const nowTs = Date.now();
-                const durSec = Math.max(0, Math.floor((nowTs - cur.startTs) / 1000));
-                cur.bestSec = Math.max(cur.bestSec || 0, durSec);
-                cur.history.unshift({ startTs: cur.startTs, endTs: nowTs, durationSec: durSec, note: $('mrr-note').value.trim() });
-                cur.startTs = nowTs;
-                nrMsgIdx = (nrMsgIdx + 1) % NR_MSGS.length;
-                toggleModal('m-relapse-reset', false); renderAll(); saveMapItem('noRelapseMap', 'no_relapse', cur.id, cur);
-                toast('Đã lưu bài học & bắt đầu chuỗi mới. Bạn làm được! 💪', 'info');
             });
 
             // Confirm & Footer
