@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Relapse — Làm Chủ Bản Thân & Cột Mốc Tự Do</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+        };
+    </script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        @keyframes auroraDriftA {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+            50% { transform: translate(24px, 18px) scale(1.14); opacity: 0.75; }
+        }
+        @keyframes auroraDriftB {
+            0%, 100% { transform: translate(0, 0) scale(1.06); opacity: 0.38; }
+            50% { transform: translate(-22px, -16px) scale(0.95); opacity: 0.7; }
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.93) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .aurora-orb-a { animation: auroraDriftA 9s ease-in-out infinite; }
+        .aurora-orb-b { animation: auroraDriftB 11s ease-in-out infinite; }
+        #m-relapse:not(.hidden) > div,
+        #m-relapse-reset:not(.hidden) > div,
+        #m-confirm:not(.hidden) > div {
+            animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <a href="index.html" title="Quay lại HabitFlow"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 transition-all active:scale-95 shrink-0">
+                    <span>←</span><span class="hidden sm:inline">HabitFlow</span>
+                </a>
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white text-xl shadow-md shadow-amber-500/25 shrink-0">
+                    🛡️
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">No Relapse</h1>
+                        <span id="acc-pill" class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="acc-label" class="max-w-[110px] truncate">Đang kết nối...</span>
+                        </span>
+                    </div>
+                    <p id="header-date" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="nr-add-btn" type="button"
+                    class="px-3 sm:px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                    + Mục tiêu
+                </button>
+                <button id="btn-theme" type="button" aria-label="Đổi sáng tối"
+                    class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm transition-all active:scale-95">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+
+        <!-- Thanh chuyển đổi các mục tiêu đang theo dõi -->
+        <div class="bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+            <div id="nr-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+            <span class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Đồng bộ chung Firebase với HabitFlow</span>
+        </div>
+
+        <!-- Trạng thái trống: Bắt đầu nhanh trong 1 chạm -->
+        <section id="nr-empty" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 sm:p-10 text-center space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white text-3xl flex items-center justify-center shadow-lg shadow-amber-500/25">🛡️</div>
+            <div class="space-y-1.5 max-w-md mx-auto">
+                <h2 class="text-lg sm:text-xl font-extrabold">Bắt đầu hành trình No Relapse</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Theo dõi từng giây phút làm chủ bản thân, xem ngày dự kiến đạt từng cột mốc và nhận câu nói truyền động lực mỗi ngày.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 max-w-lg mx-auto">
+                <button type="button" data-nr-quick="🛡️|No Relapse|Làm chủ tâm trí, sống tỉnh táo và mạnh mẽ hơn mỗi ngày" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold hover:scale-105 transition-transform">🛡️ No Relapse</button>
+                <button type="button" data-nr-quick="📱|Bỏ lướt MXH vô thức|Giành lại thời gian cho học tập và giấc ngủ" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:scale-105 transition-transform">📱 Bỏ lướt MXH vô thức</button>
+                <button type="button" data-nr-quick="🌙|Không thức khuya|Ngủ sớm trước 11h để sáng hôm sau tràn đầy năng lượng" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:scale-105 transition-transform">🌙 Không thức khuya</button>
+                <button type="button" data-nr-quick="🧋|Bỏ đồ ngọt / Trà sữa|Bảo vệ sức khỏe, làn da và tiết kiệm tiền" class="nr-quick-btn px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold hover:scale-105 transition-transform">🧋 Bỏ đồ ngọt</button>
+            </div>
+            <div>
+                <button id="nr-empty-create" type="button" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md shadow-amber-500/20">
+                    + Tự tạo mục tiêu riêng
+                </button>
+            </div>
+        </section>
+
+        <!-- Bảng điều khiển chính -->
+        <section id="nr-dashboard" class="hidden space-y-5">
+            <!-- Hero Card: Đồng hồ đếm tiến + Cột mốc kế tiếp + Câu nói hay -->
+            <div class="relative overflow-hidden rounded-3xl text-white shadow-xl border border-white/10 p-5 sm:p-8 space-y-6"
+                style="background: radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.34) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.28) 0%, transparent 52%), linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #090d16 100%);">
+                <div class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-amber-400/20 blur-3xl aurora-orb-a"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-emerald-400/20 blur-3xl aurora-orb-b"></div>
+
+                <!-- Tiêu đề mục tiêu & nút Sửa / Xóa -->
+                <div class="relative z-10 flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="nr-hero-emoji" class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-2xl shrink-0">🛡️</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 id="nr-hero-name" class="text-lg sm:text-xl font-extrabold truncate">No Relapse</h2>
+                                <span id="nr-rank-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-300/35 text-amber-200 text-[11px] font-bold">🌱 Khởi đầu mới</span>
+                            </div>
+                            <p id="nr-hero-reason" class="text-xs sm:text-sm text-white/75 mt-0.5 line-clamp-2"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button id="nr-edit-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold">✏️ Sửa</button>
+                        <button id="nr-del-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/40 border border-white/15 text-xs font-semibold">🗑️</button>
+                    </div>
+                </div>
+
+                <!-- Đồng hồ Count-Up 4 khối -->
+                <div class="relative z-10 grid grid-cols-4 gap-2 sm:gap-4 max-w-2xl mx-auto text-center py-1">
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                        <div id="nr-d" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none">00</div>
+                        <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Ngày</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                        <div id="nr-h" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none">00</div>
+                        <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Giờ</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                        <div id="nr-m" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none">00</div>
+                        <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Phút</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 py-3.5 sm:py-5 px-2">
+                        <div id="nr-s" class="text-3xl sm:text-5xl md:text-6xl font-black tabular-nums leading-none text-amber-300">00</div>
+                        <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/70 mt-1.5">Giây</div>
+                    </div>
+                </div>
+
+                <!-- Tiến độ đến cột mốc kế tiếp (kèm ngày dự kiến đạt được) -->
+                <div class="relative z-10 max-w-2xl mx-auto space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-white/85 font-semibold">
+                        <span id="nr-ms-next">Mốc tiếp theo: 24 giờ</span>
+                        <span id="nr-ms-pct" class="tabular-nums font-extrabold text-amber-300">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+                        <div id="nr-ms-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" style="width:0%"></div>
+                    </div>
+                    <div id="nr-ms-eta" class="text-[11px] text-emerald-200/90 font-medium text-right"></div>
+                </div>
+
+                <!-- Hộp Câu Nói Hay & Lời Động Viên -->
+                <div class="relative z-10 max-w-2xl mx-auto rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="nr-quote-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">💬 Câu nói truyền động lực</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="nr-save-msg-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/35 text-[11px] font-bold transition-colors">🤍 Lưu câu này</button>
+                            <button id="nr-next-msg-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold transition-colors">↻ Câu khác</button>
+                        </div>
+                    </div>
+                    <p id="nr-encourage-text" class="text-xs sm:text-sm leading-relaxed text-white/95 font-medium italic"></p>
+                    <p id="nr-encourage-author" class="text-[11px] text-amber-200/85 font-semibold text-right"></p>
+                </div>
+
+                <!-- Khung SOS Hít thở 4-4-4-4 -->
+                <div id="nr-sos-panel" class="hidden relative z-10 max-w-2xl mx-auto rounded-2xl bg-rose-950/75 backdrop-blur-md border border-rose-400/35 p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-rose-200">🆘 Bình tĩnh 60 giây — Cơn thèm sẽ tự đi qua!</span>
+                        <button id="nr-sos-close" type="button" class="text-xs px-2 py-0.5 rounded bg-white/10">Đóng</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                        <div class="sm:col-span-5 flex flex-col items-center justify-center p-3 rounded-xl bg-black/25 border border-white/10 text-center space-y-2">
+                            <div id="nr-breathe-ring" class="w-20 h-20 rounded-full border-2 border-amber-300/60 bg-amber-400/15 flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out shadow-inner">
+                                <div id="nr-breathe-sec" class="text-2xl font-black tabular-nums leading-none">4</div>
+                                <div class="text-[9px] uppercase tracking-wider text-amber-200/80 font-bold mt-0.5">giây</div>
+                            </div>
+                            <div id="nr-breathe-cue" class="text-xs sm:text-sm font-extrabold text-amber-300">Hít sâu (4s)</div>
+                            <button id="nr-breathe-btn" type="button" class="px-3 py-1 rounded-lg bg-white text-slate-900 text-[11px] font-extrabold active:scale-95">Bắt đầu hít thở</button>
+                        </div>
+                        <ul class="sm:col-span-7 text-xs text-white/90 space-y-1.5 list-disc pl-4">
+                            <li>Đặt điện thoại xuống, đứng dậy uống ngay 1 ly nước mát.</li>
+                            <li>Đổi không gian: bước ra khỏi phòng hoặc chống đẩy 15 cái.</li>
+                            <li>Nhớ lý do bạn bắt đầu: <strong id="nr-sos-reason" class="text-amber-200"></strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chân thẻ -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-white/10 text-xs">
+                    <span id="nr-start-label" class="text-white/70">Bắt đầu: —</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="nr-sos-btn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/35 text-emerald-100 font-bold transition-all active:scale-95">
+                            🆘 Cần động lực ngay
+                        </button>
+                        <button id="nr-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/45 border border-rose-300/35 text-rose-100 font-bold transition-all active:scale-95">
+                            🔄 Tái phạm / Đặt lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Thẻ thống kê nhanh -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Chuỗi hiện tại</div>
+                    <div id="nr-kpi-cur" class="text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 truncate">0 giờ</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Kỷ lục tốt nhất 🏆</div>
+                    <div id="nr-kpi-best" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 truncate">0 giờ</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Cột mốc đạt được</div>
+                    <div id="nr-kpi-ms" class="text-lg sm:text-xl font-extrabold">0/8</div>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Lần thử lại</div>
+                    <div id="nr-kpi-tries" class="text-lg sm:text-xl font-extrabold">0 lần</div>
+                </div>
+            </div>
+
+            <!-- Cột mốc thành tựu (có ngày dự kiến đạt) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-extrabold">🏅 Cột mốc thành tựu & Ngày đạt dự kiến</h3>
+                        <p class="text-[11px] text-slate-400">Hiển thị chính xác ngày bạn sẽ (hoặc đã) chạm tới từng cột mốc dựa trên giờ bắt đầu chuỗi hiện tại</p>
+                    </div>
+                </div>
+                <div id="nr-milestones-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- Câu nói tâm đắc của bạn & Nhật ký bài học -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Kho câu nói đã lưu & tự thêm -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm sm:text-base font-extrabold">💖 Câu nói ý nghĩa đã lưu</h3>
+                        <span id="nr-sq-count" class="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300 text-xs font-bold">0 câu</span>
+                    </div>
+                    <form id="nr-cq-form" class="flex flex-col sm:flex-row gap-2">
+                        <input id="nr-cq-input" type="text" maxlength="220" required placeholder="Tự viết câu nói nhắc nhở bản thân khi yếu lòng..."
+                            class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">+ Lưu câu</button>
+                    </form>
+                    <div id="nr-sq-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+                    <p id="nr-sq-empty" class="hidden text-xs text-slate-400 text-center py-5">Chưa lưu câu nói nào. Bấm <strong>🤍 Lưu câu này</strong> ở thẻ trên hoặc tự thêm câu của riêng bạn!</p>
+                </div>
+
+                <!-- Nhật ký & Bài học -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm sm:text-base font-extrabold">📓 Nhật ký & Bài học</h3>
+                        <span id="nr-hist-cnt" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-bold">0 lần</span>
+                    </div>
+                    <div id="nr-history-list" class="space-y-2 max-h-64 overflow-y-auto custom-scroll"></div>
+                    <p id="nr-history-empty" class="hidden text-xs text-slate-400 text-center py-6">Chưa có lần tái phạm nào — tiếp tục giữ vững chuỗi sạch nhé! 💪</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="pt-4 pb-8 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-800/70">
+            <p id="footer-note">No Relapse — Đồng bộ chung tài khoản Firebase với HabitFlow.</p>
+            <a href="index.html" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline">← Quay về HabitFlow</a>
+        </footer>
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Modal Thêm / Sửa mục tiêu -->
+    <div id="m-relapse" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center"><h3 id="mr-title" class="text-base font-bold">🛡️ Thêm mục tiêu No Relapse</h3><button id="mr-close" type="button" class="text-slate-400">✕</button></div>
+            <form id="mr-form" class="space-y-3">
+                <input id="mr-id" type="hidden">
+                <div><label class="block text-xs font-semibold mb-1">Thói quen xấu muốn cai bỏ *</label><input id="mr-name" type="text" required maxlength="60" placeholder="vd: No Relapse, Không thức khuya..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold"></div>
+                <div><label class="block text-xs font-semibold mb-1">Thời điểm bắt đầu tính *</label><input id="mr-start" type="datetime-local" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold"></div>
+                <div><label class="block text-xs font-semibold mb-1">Lý do tôi quyết tâm dừng lại</label><input id="mr-reason" type="text" maxlength="140" placeholder="vd: Để tỉnh táo, tự tin và làm chủ cuộc sống..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm"></div>
+                <div><label class="block text-xs font-semibold mb-1.5">Biểu tượng</label><div id="mr-emoji-box" class="grid grid-cols-8 gap-1.5"></div></div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button id="mr-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">Lưu mục tiêu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Đặt lại & Ghi bài học -->
+    <div id="m-relapse-reset" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="text-base font-bold">🔄 Không sao cả — Đứng dậy ngay!</h3>
+                <button id="mrr-close" type="button" class="text-slate-400">✕</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                Vấp ngã không xóa đi toàn bộ tiến bộ trước đó của bạn. Hãy ghi lại nguyên nhân để lần sau tránh được và bắt đầu chuỗi mới mạnh mẽ hơn!
+            </p>
+            <form id="mrr-form" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold mb-1">Điều gì đã kích hoạt cơn thèm / Bài học rút ra?</label>
+                    <textarea id="mrr-note" rows="3" maxlength="200" placeholder="vd: Do thức khuya và dùng điện thoại trên giường -> Lần sau để điện thoại ngoài bàn..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button id="mrr-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Giữ nguyên chuỗi</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Lưu nhật ký & Đặt lại 00:00</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Xác nhận -->
+    <div id="m-confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
+        <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+            <div><h3 id="mc-title" class="text-base font-bold">Xác nhận?</h3><p id="mc-msg" class="text-xs sm:text-sm text-slate-500 mt-1"></p></div>
+            <div class="flex justify-end gap-2">
+                <button id="mc-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">Hủy</button>
+                <button id="mc-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, deleteField, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. CẤU HÌNH FIREBASE CHUNG VỚI HABITFLOW
+        const CLOUD_CFG = {
+            apiKey: "AIzaSyDdb0OXGLBbi2MWc_VFcdD--TAEyEWHrg4",
+            authDomain: "habit-tracker-by-nhher.firebaseapp.com",
+            projectId: "habit-tracker-by-nhher",
+            storageBucket: "habit-tracker-by-nhher.firebasestorage.app",
+            messagingSenderId: "531311703500",
+            appId: "1:531311703500:web:82edafa5748cc85df81969",
+            measurementId: "G-N55FQ4SVW5"
+        };
+        const APP_ID = 'habitflow-nhher';
+        const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
+        const LOCAL_NR_QUOTES_KEY = 'habitflow_nr_quotes_v1';
+
+        const $ = (id) => document.getElementById(id);
+        const NR_EMOJIS = ['🛡️','🔥','🧠','💪','🌙','📱','🧋','🚭','🍺','🎮','⏰','✨','🌿','🏔️','👑','🕊️'];
+        const NR_MILESTONES = [
+            { sec: 86400,    icon: '🌅', title: '24 giờ',  desc: 'Khởi đầu mạnh mẽ' },
+            { sec: 259200,   icon: '💪', title: '3 ngày',  desc: 'Vượt cơn bứt rứt' },
+            { sec: 604800,   icon: '🔥', title: '7 ngày',  desc: 'Tuần lễ vàng' },
+            { sec: 1209600,  icon: '⚡', title: '14 ngày', desc: 'Tâm trí sáng rõ' },
+            { sec: 2592000,  icon: '🛡️', title: '30 ngày', desc: 'Thói quen mới' },
+            { sec: 5184000,  icon: '🏔️', title: '60 ngày', desc: 'Vững như bàn thạch' },
+            { sec: 7776000,  icon: '💎', title: '90 ngày', desc: 'Tái tạo hoàn toàn' },
+            { sec: 31536000, icon: '👑', title: '1 năm',   desc: 'Bậc thầy kỷ luật' }
+        ];
+
+        // Kho câu nói hay & ý nghĩa dành riêng cho hành trình làm chủ bản thân
+        const NR_QUOTES = [
+            { text: '“Đừng đánh đổi điều bạn muốn nhất trong tương lai để lấy một cảm xúc nhất thời ở hiện tại.”', author: 'Kỷ luật tự giác' },
+            { text: '“Nỗi đau của kỷ luật nặng tính bằng gram, nhưng nỗi đau của sự hối tiếc nặng tính bằng tấn.”', author: 'Jim Rohn' },
+            { text: '“Cơn thèm chỉ là một cơn sóng. Bạn không cần đánh lại nó — chỉ cần thở sâu và đứng nhìn nó tự tan đi.”', author: 'Tâm lý học hành vi' },
+            { text: '“Chiến thắng vẻ vang nhất là chiến thắng chính mình.”', author: 'Plato' },
+            { text: '“Bạn đang không mất đi một niềm vui nào cả; bạn đang giành lại sự tỉnh táo, tự tin và tự do của mình.”', author: 'No Relapse' },
+            { text: '“Mỗi lần bạn nói KHÔNG với cám dỗ, não bộ bạn lại khắc sâu thêm một nếp nhăn của bản lĩnh.”', author: 'Thói quen nguyên tử' },
+            { text: '“Chúng ta là những gì chúng ta lặp đi lặp lại. Sự xuất sắc vì thế không phải là hành động, mà là thói quen.”', author: 'Aristotle' },
+            { text: '“Hãy nghĩ đến phiên bản của bạn sau 90 ngày nữa — người đó sẽ biết ơn bạn hôm nay rất nhiều.”', author: 'Động lực mỗi ngày' },
+            { text: '“Đứng dậy sau vấp ngã nhanh hơn chính là dấu hiệu của người chiến thắng. Đừng tự trách, hãy tiếp tục bước.”', author: 'Bản lĩnh kiên cường' },
+            { text: '“Tự do đích thực không phải là muốn làm gì thì làm, mà là đủ sức mạnh để không làm những gì hủy hoại chính mình.”', author: 'Triết học Khắc kỷ' },
+            { text: '“Một giây yếu lòng có thể cướp đi chuỗi ngày cố gắng; một phút bình tĩnh sẽ bảo vệ cả hành trình.”', author: 'No Relapse' },
+            { text: '“Ngày tốt nhất để bắt đầu là 30 ngày trước. Ngày tốt thứ hai là ngay lúc này.”', author: 'Ngạn ngữ' }
+        ];
+
+        // 2. TRẠNG THÁI
+        let db = null, auth = null, user = null, cloudOk = false;
+        let activeAcc = null, unsubs = [], confirmCb = null;
+        let relapses = [], nrSavedQuotes = [];
+        let nrActiveId = null, nrSelEmoji = NR_EMOJIS[0], nrQuoteIdx = 0, nrBreatheInt = null;
+
+        // 3. TIỆN ÍCH
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const fmtKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const fmtVnDate = (k) => { const p = String(k || '').split('-').map(Number); if (p.length !== 3) return k; const d = new Date(p[0], p[1] - 1, p[2]); return `${['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]}, ${pad2(p[2])}/${pad2(p[1])}/${p[0]}`; };
+        const fmtShortDate = (ts) => { const d = new Date(ts); return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`; };
+        const fmtDateTimeShort = (ts) => { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())} ngày ${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`; };
+        const toDateTimeLocal = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+        const fmtDurVN = (sec) => {
+            const s = Math.max(0, Math.floor(Number(sec) || 0));
+            const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+            if (d > 0) return `${d} ngày ${h} giờ`;
+            if (h > 0) return `${h} giờ ${m} phút`;
+            if (m > 0) return `${m} phút ${s % 60} giây`;
+            return `${s} giây`;
+        };
+        const normRelapse = (r, fbId = '') => ({
+            id: r?.id || fbId || ('nr_' + Date.now()),
+            name: String(r?.name || 'No Relapse').trim(),
+            emoji: r?.emoji || '🛡️',
+            reason: String(r?.reason || '').trim(),
+            startTs: Number(r?.startTs) > 0 ? Number(r.startTs) : Date.now(),
+            bestSec: Math.max(0, Math.floor(Number(r?.bestSec) || 0)),
+            history: Array.isArray(r?.history) ? r.history : [],
+            createdAt: Number(r?.createdAt) || Date.now()
+        });
+        const toggleModal = (id, open) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !open);
+            el.classList.toggle('flex', open);
+        };
+        const confirmAction = (title, msg, cb) => {
+            $('mc-title').textContent = title;
+            $('mc-msg').textContent = msg;
+            confirmCb = cb;
+            toggleModal('m-confirm', true);
+        };
+        const toast = (msg, type = 'info') => {
+            const el = document.createElement('div');
+            const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900';
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${cls}`;
+            el.textContent = msg;
+            $('toast-box').appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2900);
+        };
+
+        // 4. LƯU TRỮ LOCAL & ĐỒNG BỘ FIREBASE
+        const saveLocalAll = () => {
+            try {
+                const cur = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || '{}');
+                localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ ...cur, relapses }));
+                localStorage.setItem(LOCAL_NR_QUOTES_KEY, JSON.stringify(nrSavedQuotes));
+            } catch {}
+        };
+        const loadLocalAll = () => {
+            try {
+                const d = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || 'null');
+                if (Array.isArray(d?.relapses)) relapses = d.relapses.map(r => normRelapse(r));
+                const q = JSON.parse(localStorage.getItem(LOCAL_NR_QUOTES_KEY) || 'null');
+                if (Array.isArray(q)) nrSavedQuotes = q;
+            } catch {}
+        };
+
+        const prefsRef = () => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'settings', 'preferences');
+        const accRef = (k) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'accounts', k);
+        const guestDoc = (id) => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'no_relapse', id);
+
+        const setSyncUI = (st) => {
+            const cls = { connecting: 'bg-amber-400 animate-pulse', saving: 'bg-indigo-500 animate-pulse', synced: 'bg-emerald-500', offline: 'bg-slate-400', error: 'bg-rose-500' };
+            $('sync-dot').className = `w-2 h-2 rounded-full shrink-0 ${cls[st] || cls.synced}`;
+            $('acc-pill').classList.remove('hidden');
+            $('acc-pill').classList.add('md:inline-flex');
+            $('acc-label').textContent = activeAcc ? activeAcc.displayName : (cloudOk ? 'Khách (Cloud)' : 'Offline');
+            $('footer-note').textContent = activeAcc
+                ? `Đang đồng bộ tự động vào tài khoản ${activeAcc.displayName} (${activeAcc.identifier}).`
+                : cloudOk ? 'Đang dùng chế độ Khách trên Cloud. Đăng nhập tại HabitFlow để đồng bộ mọi thiết bị.' : 'Đang lưu cục bộ trên trình duyệt (Offline).';
+        };
+
+        async function initCloud() {
+            setSyncUI('connecting');
+            try {
+                const app = initializeApp(CLOUD_CFG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                user = (await signInAnonymously(auth)).user;
+                cloudOk = true;
+
+                const pSnap = await getDoc(prefsRef());
+                const prefs = pSnap.exists() ? (pSnap.data() || {}) : {};
+                if (prefs.theme) applyTheme(prefs.theme === 'dark', false);
+                if (Array.isArray(prefs.nrSavedQuotes)) nrSavedQuotes = prefs.nrSavedQuotes;
+                if (prefs.activeAccountKey) {
+                    const aSnap = await getDoc(accRef(prefs.activeAccountKey));
+                    if (aSnap.exists()) {
+                        const d = aSnap.data();
+                        activeAcc = { accountKey: prefs.activeAccountKey, identifier: d.identifier || '', displayName: d.displayName || 'Người dùng' };
+                    }
+                }
+                subscribeData();
+            } catch {
+                cloudOk = false;
+                setSyncUI('offline');
+                renderAll();
+            }
+        }
+
+        function subscribeData() {
+            unsubs.forEach(u => { try { u(); } catch {} });
+            unsubs = [];
+            if (!cloudOk || !db || !user) return;
+            setSyncUI('connecting');
+
+            if (activeAcc) {
+                unsubs.push(onSnapshot(accRef(activeAcc.accountKey), (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data() || {};
+                        relapses = Object.entries(d.noRelapseMap || {}).map(([k, v]) => normRelapse(v, k)).sort((a, b) => a.createdAt - b.createdAt);
+                        if (Array.isArray(d.nrSavedQuotes)) nrSavedQuotes = d.nrSavedQuotes;
+                        if (d.theme) applyTheme(d.theme === 'dark', false);
+                        if (d.displayName) activeAcc.displayName = d.displayName;
+                    }
+                    setSyncUI('synced');
+                    saveLocalAll();
+                    renderAll();
+                }, () => setSyncUI('error')));
+            } else {
+                unsubs.push(onSnapshot(collection(db, 'artifacts', APP_ID, 'users', user.uid, 'no_relapse'), (s) => {
+                    relapses = s.docs.map(d => normRelapse(d.data(), d.id)).sort((a, b) => a.createdAt - b.createdAt);
+                    setSyncUI('synced');
+                    saveLocalAll();
+                    renderAll();
+                }, () => setSyncUI('error')));
+            }
+        }
+
+        async function saveRelapseItem(item) {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                if (activeAcc) await setDoc(accRef(activeAcc.accountKey), { noRelapseMap: { [item.id]: item }, updatedAt: Date.now() }, { merge: true });
+                else await setDoc(guestDoc(item.id), item);
+                setSyncUI('synced');
+            } catch { setSyncUI('error'); }
+        }
+        async function deleteRelapseItem(id) {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                if (activeAcc) await updateDoc(accRef(activeAcc.accountKey), { [`noRelapseMap.${id}`]: deleteField(), updatedAt: Date.now() });
+                else await deleteDoc(guestDoc(id));
+                setSyncUI('synced');
+            } catch { setSyncUI('error'); }
+        }
+        async function saveQuotesCloud() {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                const ref = activeAcc ? accRef(activeAcc.accountKey) : prefsRef();
+                await setDoc(ref, { nrSavedQuotes, updatedAt: Date.now() }, { merge: true });
+                setSyncUI('synced');
+            } catch { setSyncUI('error'); }
+        }
+        async function saveThemeCloud(dark) {
+            if (!cloudOk || !user) return;
+            try {
+                const ref = activeAcc ? accRef(activeAcc.accountKey) : prefsRef();
+                await setDoc(ref, { theme: dark ? 'dark' : 'light', updatedAt: Date.now() }, { merge: true });
+            } catch {}
+        }
+
+        // 5. HIỂN THỊ & CẬP NHẬT ĐỒNG HỒ
+        const getActiveRelapse = () => {
+            if (!relapses.length) { nrActiveId = null; return null; }
+            const found = relapses.find(r => r.id === nrActiveId) || relapses[0];
+            nrActiveId = found.id;
+            return found;
+        };
+
+        const getCurrentQuote = () => {
+            const pool = [...nrSavedQuotes.map(q => ({ text: q.text, author: q.author || 'Câu nói của bạn', saved: true })), ...NR_QUOTES];
+            return pool[nrQuoteIdx % pool.length];
+        };
+
+        function updateQuoteUI() {
+            const q = getCurrentQuote();
+            const isSaved = nrSavedQuotes.some(x => x.text === q.text);
+            $('nr-encourage-text').textContent = q.text;
+            $('nr-encourage-author').textContent = q.author ? `— ${q.author}` : '';
+            $('nr-save-msg-btn').textContent = isSaved ? '❤️ Đã lưu' : '🤍 Lưu câu này';
+        }
+
+        function renderSavedQuotes() {
+            $('nr-sq-count').textContent = `${nrSavedQuotes.length} câu`;
+            $('nr-sq-empty').classList.toggle('hidden', nrSavedQuotes.length > 0);
+            $('nr-sq-list').innerHTML = nrSavedQuotes.map(q => `
+                <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col justify-between gap-2">
+                    <p class="text-xs italic leading-relaxed text-slate-700 dark:text-slate-200">${esc(q.text)}</p>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+                        <span class="truncate">${esc(q.author || 'Tự lưu')}</span>
+                        <button type="button" data-delq="${esc(q.id)}" class="nr-del-q text-rose-500 hover:underline font-bold shrink-0">Xóa</button>
+                    </div>
+                </div>
+            `).join('');
+            $('nr-sq-list').querySelectorAll('.nr-del-q').forEach(b => b.addEventListener('click', () => {
+                nrSavedQuotes = nrSavedQuotes.filter(x => x.id !== b.dataset.delq);
+                renderSavedQuotes(); updateQuoteUI(); saveQuotesCloud();
+            }));
+        }
+
+        function updateRelapseTick() {
+            const cur = getActiveRelapse();
+            if (!cur) return;
+            const sec = Math.max(0, Math.floor((Date.now() - cur.startTs) / 1000));
+            const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+            $('nr-d').textContent = pad2(d);
+            $('nr-h').textContent = pad2(h);
+            $('nr-m').textContent = pad2(m);
+            $('nr-s').textContent = pad2(s);
+
+            let unlocked = 0, lastMs = null, nextMs = null;
+            for (const ms of NR_MILESTONES) {
+                if (sec >= ms.sec) { unlocked++; lastMs = ms; }
+                else if (!nextMs) { nextMs = ms; }
+            }
+            $('nr-rank-badge').textContent = lastMs ? `${lastMs.icon} ${lastMs.desc}` : '🌱 Khởi đầu mới';
+            if (nextMs) {
+                const prevSec = lastMs ? lastMs.sec : 0;
+                const pct = Math.max(0, Math.min(100, Math.round(((sec - prevSec) / Math.max(1, nextMs.sec - prevSec)) * 100)));
+                const targetTs = cur.startTs + nextMs.sec * 1000;
+                $('nr-ms-next').textContent = `Mốc tiếp theo: ${nextMs.icon} ${nextMs.title} (${nextMs.desc}) • còn ${fmtDurVN(nextMs.sec - sec)}`;
+                $('nr-ms-pct').textContent = `${pct}%`;
+                $('nr-ms-bar').style.width = `${pct}%`;
+                $('nr-ms-eta').textContent = `📅 Dự kiến chạm mốc vào: ${fmtDateTimeShort(targetTs)}`;
+            } else {
+                $('nr-ms-next').textContent = '🌟 Đã chinh phục toàn bộ các cột mốc!';
+                $('nr-ms-pct').textContent = '100%';
+                $('nr-ms-bar').style.width = '100%';
+                $('nr-ms-eta').textContent = '👑 Bạn là bậc thầy làm chủ bản thân!';
+            }
+
+            const best = Math.max(cur.bestSec || 0, sec);
+            $('nr-kpi-cur').textContent = fmtDurVN(sec);
+            $('nr-kpi-best').textContent = fmtDurVN(best);
+            $('nr-kpi-ms').textContent = `${unlocked}/${NR_MILESTONES.length}`;
+        }
+
+        function renderAll() {
+            const cur = getActiveRelapse();
+            $('nr-tabs').innerHTML = relapses.length
+                ? relapses.map(r => {
+                    const on = cur && r.id === cur.id;
+                    return `<button type="button" data-nrid="${esc(r.id)}" class="nr-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${on ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">${esc(r.emoji)} ${esc(r.name)}</button>`;
+                }).join('')
+                : '<span class="text-xs font-bold text-slate-400">🛡️ Hành trình làm chủ bản thân</span>';
+
+            $('nr-tabs').querySelectorAll('.nr-tab-btn').forEach(b => b.addEventListener('click', () => {
+                nrActiveId = b.dataset.nrid;
+                renderAll();
+            }));
+
+            $('nr-empty').classList.toggle('hidden', !!cur);
+            $('nr-dashboard').classList.toggle('hidden', !cur);
+            if (!cur) return;
+
+            $('nr-hero-emoji').textContent = cur.emoji;
+            $('nr-hero-name').textContent = cur.name;
+            const reasonTxt = cur.reason || 'Làm chủ bản thân, sống tỉnh táo và tốt hơn hôm qua.';
+            $('nr-hero-reason').textContent = `“${reasonTxt}”`;
+            $('nr-sos-reason').textContent = reasonTxt;
+
+            const startD = new Date(cur.startTs);
+            $('nr-start-label').textContent = `Bắt đầu từ: ${pad2(startD.getHours())}:${pad2(startD.getMinutes())} • ${fmtVnDate(fmtKey(startD))}`;
+            $('nr-kpi-tries').textContent = `${cur.history.length} lần`;
+
+            // Vẽ 8 cột mốc thành tựu KÈM NGÀY DỰ KIẾN ĐẠT (hoặc NGÀY ĐÃ ĐẠT)
+            const sec = Math.max(0, Math.floor((Date.now() - cur.startTs) / 1000));
+            $('nr-milestones-grid').innerHTML = NR_MILESTONES.map(ms => {
+                const done = sec >= ms.sec;
+                const targetTs = cur.startTs + ms.sec * 1000;
+                const dateLabel = fmtShortDate(targetTs);
+                return `<div class="p-3 rounded-2xl border text-center transition-all flex flex-col justify-between gap-1.5 ${done ? 'border-amber-400/80 bg-amber-50/75 dark:bg-amber-950/40 shadow-sm' : 'border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30'}">
+                    <div class="inline-flex items-center justify-center gap-1 mx-auto px-2 py-0.5 rounded-full text-[10px] font-bold ${done ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300'}">
+                        <span>${done ? '✓' : '📅'}</span><span>${dateLabel}</span>
+                    </div>
+                    <div>
+                        <div class="text-2xl my-0.5 ${done ? '' : 'opacity-75'}">${ms.icon}</div>
+                        <div class="text-xs font-extrabold ${done ? 'text-amber-700 dark:text-amber-300' : ''}">${ms.title}</div>
+                        <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${done ? 'Đã chinh phục!' : ms.desc}</div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const hist = [...cur.history].sort((a, b) => (b.endTs || 0) - (a.endTs || 0));
+            $('nr-hist-cnt').textContent = `${hist.length} lần`;
+            $('nr-history-empty').classList.toggle('hidden', hist.length > 0);
+            $('nr-history-list').innerHTML = hist.map(h => {
+                const endD = new Date(h.endTs || Date.now());
+                return `<div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-1">
+                    <div class="flex justify-between items-center text-xs font-bold">
+                        <span class="text-amber-600 dark:text-amber-400">Giữ được: ${fmtDurVN(h.durationSec)}</span>
+                        <span class="text-[10px] text-slate-400">${fmtVnDate(fmtKey(endD))}</span>
+                    </div>
+                    ${h.note ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">📝 ${esc(h.note)}</p>` : ''}
+                </div>`;
+            }).join('');
+
+            updateQuoteUI();
+            renderSavedQuotes();
+            updateRelapseTick();
+        }
+
+        function openRelapseModal(r = null) {
+            $('mr-title').textContent = r ? '✏️ Sửa mục tiêu No Relapse' : '🛡️ Thêm mục tiêu No Relapse';
+            $('mr-id').value = r ? r.id : '';
+            $('mr-name').value = r ? r.name : '';
+            $('mr-start').value = toDateTimeLocal(r ? r.startTs : Date.now());
+            $('mr-reason').value = r ? r.reason : '';
+            nrSelEmoji = r ? r.emoji : NR_EMOJIS[0];
+            const drawEmojis = () => {
+                $('mr-emoji-box').innerHTML = NR_EMOJIS.map(e => `<button type="button" data-e="${e}" class="mre h-9 rounded-xl text-lg ${e === nrSelEmoji ? 'bg-amber-100 dark:bg-amber-900 ring-2 ring-amber-500' : 'bg-slate-100 dark:bg-slate-800'}">${e}</button>`).join('');
+                $('mr-emoji-box').querySelectorAll('.mre').forEach(b => b.addEventListener('click', () => { nrSelEmoji = b.dataset.e; drawEmojis(); }));
+            };
+            drawEmojis();
+            toggleModal('m-relapse', true);
+        }
+
+        function stopBreathingGuide() {
+            clearInterval(nrBreatheInt); nrBreatheInt = null;
+            $('nr-breathe-btn').textContent = 'Bắt đầu hít thở';
+            $('nr-breathe-cue').textContent = 'Hít sâu (4s)';
+            $('nr-breathe-sec').textContent = '4';
+            $('nr-breathe-ring').style.transform = 'scale(1)';
+        }
+
+        function applyTheme(dark, sync = true) {
+            document.documentElement.classList.toggle('dark', dark);
+            $('theme-icon').textContent = dark ? '☀️' : '🌙';
+            if (sync) saveThemeCloud(dark);
+        }
+
+        // 6. SỰ KIỆN
+        function bindEvents() {
+            $('btn-theme').addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark'), true));
+            $('nr-add-btn').addEventListener('click', () => openRelapseModal());
+            $('nr-empty-create').addEventListener('click', () => openRelapseModal());
+            document.querySelectorAll('.nr-quick-btn').forEach(b => b.addEventListener('click', () => {
+                const [emoji, name, reason] = b.dataset.nrQuick.split('|');
+                const item = normRelapse({ id: 'nr_' + Date.now(), emoji, name, reason, startTs: Date.now(), bestSec: 0, history: [], createdAt: Date.now() });
+                relapses.push(item); nrActiveId = item.id;
+                renderAll(); saveRelapseItem(item);
+                toast(`🛡️ Đã bắt đầu đếm tiến "${name}"! Cố lên nhé!`, 'success');
+            }));
+
+            $('nr-edit-btn').addEventListener('click', () => { const cur = getActiveRelapse(); if (cur) openRelapseModal(cur); });
+            $('nr-del-btn').addEventListener('click', () => {
+                const cur = getActiveRelapse(); if (!cur) return;
+                confirmAction('Xóa mục tiêu No Relapse?', `Xóa "${cur.name}" cùng toàn bộ lịch sử đếm của mục này?`, () => {
+                    relapses = relapses.filter(r => r.id !== cur.id); nrActiveId = null;
+                    renderAll(); deleteRelapseItem(cur.id); toast('Đã xóa mục tiêu.');
+                });
+            });
+
+            // Câu nói hay
+            $('nr-next-msg-btn').addEventListener('click', () => { nrQuoteIdx++; updateQuoteUI(); });
+            $('nr-save-msg-btn').addEventListener('click', () => {
+                const q = getCurrentQuote();
+                const idx = nrSavedQuotes.findIndex(x => x.text === q.text);
+                if (idx >= 0) { nrSavedQuotes.splice(idx, 1); toast('Đã bỏ lưu câu nói.'); }
+                else { nrSavedQuotes.unshift({ id: 'nq_' + Date.now(), text: q.text, author: q.author }); toast('❤️ Đã lưu câu nói tâm đắc!', 'success'); }
+                updateQuoteUI(); renderSavedQuotes(); saveQuotesCloud();
+            });
+            $('nr-cq-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                let t = $('nr-cq-input').value.trim(); if (!t) return;
+                if (!t.startsWith('“') && !t.startsWith('"')) t = `“${t}”`;
+                nrSavedQuotes.unshift({ id: 'nq_' + Date.now(), text: t, author: 'Nhắc nhở riêng' });
+                $('nr-cq-input').value = '';
+                nrQuoteIdx = 0;
+                updateQuoteUI(); renderSavedQuotes(); saveQuotesCloud();
+                toast('❤️ Đã lưu câu nói riêng của bạn!', 'success');
+            });
+
+            // SOS & Hít thở 4-4-4-4
+            $('nr-sos-btn').addEventListener('click', () => {
+                const hidden = $('nr-sos-panel').classList.toggle('hidden');
+                if (hidden) stopBreathingGuide();
+            });
+            $('nr-sos-close').addEventListener('click', () => { $('nr-sos-panel').classList.add('hidden'); stopBreathingGuide(); });
+            $('nr-breathe-btn').addEventListener('click', () => {
+                if (nrBreatheInt) return stopBreathingGuide();
+                const steps = [
+                    { cue: 'Hít sâu (4s)',  scale: 'scale(1.22)' },
+                    { cue: 'Giữ hơi (4s)',  scale: 'scale(1.22)' },
+                    { cue: 'Thở chậm (4s)', scale: 'scale(0.84)' },
+                    { cue: 'Thả lỏng (4s)', scale: 'scale(0.95)' }
+                ];
+                let stepIdx = 0, secLeft = 4;
+                $('nr-breathe-btn').textContent = 'Dừng lại';
+                $('nr-breathe-cue').textContent = steps[0].cue; $('nr-breathe-sec').textContent = '4';
+                $('nr-breathe-ring').style.transform = steps[0].scale;
+                nrBreatheInt = setInterval(() => {
+                    if (--secLeft <= 0) {
+                        stepIdx = (stepIdx + 1) % steps.length;
+                        secLeft = 4;
+                        $('nr-breathe-ring').style.transform = steps[stepIdx].scale;
+                    }
+                    $('nr-breathe-cue').textContent = steps[stepIdx].cue;
+                    $('nr-breathe-sec').textContent = String(secLeft);
+                }, 1000);
+            });
+
+            // Modals
+            $('nr-reset-btn').addEventListener('click', () => { if (!getActiveRelapse()) return; $('mrr-note').value = ''; toggleModal('m-relapse-reset', true); });
+            $('mr-close').addEventListener('click', () => toggleModal('m-relapse', false));
+            $('mr-cancel').addEventListener('click', () => toggleModal('m-relapse', false));
+            $('mr-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = $('mr-id').value, name = $('mr-name').value.trim(); if (!name) return;
+                const parsedStart = new Date($('mr-start').value).getTime();
+                const startTs = Number.isFinite(parsedStart) ? Math.min(parsedStart, Date.now()) : Date.now();
+                const ex = relapses.find(r => r.id === id);
+                const item = normRelapse({ id: id || ('nr_' + Date.now()), name, emoji: nrSelEmoji, reason: $('mr-reason').value.trim(), startTs, bestSec: ex ? ex.bestSec : 0, history: ex ? ex.history : [], createdAt: ex ? ex.createdAt : Date.now() });
+                if (ex) Object.assign(ex, item); else relapses.push(item);
+                nrActiveId = item.id;
+                toggleModal('m-relapse', false); renderAll(); saveRelapseItem(item);
+                toast('🛡️ Đã lưu mục tiêu No Relapse!', 'success');
+            });
+
+            $('mrr-close').addEventListener('click', () => toggleModal('m-relapse-reset', false));
+            $('mrr-cancel').addEventListener('click', () => toggleModal('m-relapse-reset', false));
+            $('mrr-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const cur = getActiveRelapse(); if (!cur) return;
+                const nowTs = Date.now(), durSec = Math.max(0, Math.floor((nowTs - cur.startTs) / 1000));
+                cur.bestSec = Math.max(cur.bestSec || 0, durSec);
+                cur.history.unshift({ startTs: cur.startTs, endTs: nowTs, durationSec: durSec, note: $('mrr-note').value.trim() });
+                cur.startTs = nowTs;
+                nrQuoteIdx++;
+                toggleModal('m-relapse-reset', false); renderAll(); saveRelapseItem(cur);
+                toast('Đã lưu bài học & bắt đầu chuỗi mới. Bạn làm được! 💪', 'info');
+            });
+
+            $('mc-cancel').addEventListener('click', () => toggleModal('m-confirm', false));
+            $('mc-ok').addEventListener('click', () => { const fn = confirmCb; toggleModal('m-confirm', false); if (fn) fn(); });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') ['m-relapse', 'm-relapse-reset', 'm-confirm'].forEach(id => toggleModal(id, false));
+            });
+
+            setInterval(updateRelapseTick, 1000);
+        }
+
+        // 7. KHỞI CHẠY
+        window.addEventListener('DOMContentLoaded', () => {
+            $('header-date').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            applyTheme(matchMedia('(prefers-color-scheme:dark)').matches, false);
+            loadLocalAll();
+            bindEvents();
+            renderAll();
+            initCloud();
+        });
+    </script>
+</body>
+</html>
