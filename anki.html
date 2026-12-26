@@ -243,9 +243,6 @@
                             <button id="btn-remix-forest" type="button" title="Phân bổ lại loài cây ngẫu nhiên cho từng ngày trong khu rừng hiện tại" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[11px] font-bold text-amber-100 transition-all">
                                 🌈 Random lại rừng cũ
                             </button>
-                            <button id="btn-forest-demo" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/35 text-[11px] font-bold text-emerald-100 transition-all">
-                                ✨ Nạp mẫu xem thử
-                            </button>
                         </div>
                     </div>
 
@@ -559,7 +556,6 @@
                         <h3 class="text-base font-extrabold">🧾 Lịch sử học theo ngày</h3>
                         <span id="a-log-count" class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold">0 ngày</span>
                     </div>
-                    <button id="a-demo-btn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 text-xs font-bold">✨ Nạp mẫu</button>
                 </div>
                 <div id="a-logs-list" class="space-y-2 max-h-96 overflow-y-auto custom-scroll"></div>
                 <p id="a-logs-empty" class="hidden text-xs text-slate-400 text-center py-8">Chưa có ngày học nào. Bấm 🔄 Sync Anki hoặc + Nhập tay nhé!</p>
@@ -2194,39 +2190,6 @@
             }).join('');
         }
 
-        function loadDemoData() {
-            const samples = [
-                { off: 0,  cards: 540, mins: 78, decks: { 'IELTS Core Vocab': 310, 'Kanji N3': 90, 'Phrasal Verbs': 60, 'Idioms C2': 50, 'Grammar C1': 30 } },
-                { off: -1, cards: 245, mins: 40, decks: { 'IELTS Core Vocab': 145, 'Grammar C1': 100 } },
-                { off: -2, cards: 160, mins: 25, decks: { 'Kanji N3': 160 } },
-                { off: -3, cards: 215, mins: 34, decks: { 'IELTS Core Vocab': 125, 'Phrasal Verbs': 90 } },
-                { off: -4, cards: 185, mins: 29, decks: { 'Idioms C2': 110, 'Kanji N3': 75 } },
-                { off: -5, cards: 310, mins: 48, decks: { 'IELTS Core Vocab': 190, 'Kanji N3': 120 } },
-                { off: -6, cards: 140, mins: 22, decks: { 'Grammar C1': 140 } }
-            ];
-            const spPool = getSpeciesList().map(s => s.id);
-            ankiForest.speciesLog = Array.from({ length: 18 }, (_, i) => spPool[i % spPool.length]);
-            ankiForest.plantMode = 'daily_random';
-            samples.forEach(s => {
-                const k = fmtKey(addDays(new Date(), s.off));
-                const log = normAnki({ date: k, cards: s.cards, minutes: s.mins, decks: s.decks, note: 'Dữ liệu mẫu AnkiForest', source: 'ai' }, k);
-                ankiLogs[k] = log;
-                saveAnkiLog(k, log);
-            });
-            if (!ankiRepetition.items.length) {
-                ankiRepetition.items = [
-                    normRepItem({ name: 'IELTS Core Vocab', step: 1, lastDate: fmtKey(addDays(new Date(), -3)), nextDate: todayKey(), note: 'Đến lịch ôn 3 ngày' }),
-                    normRepItem({ name: 'Kanji N3', step: 2, lastDate: fmtKey(addDays(new Date(), -8)), nextDate: fmtKey(addDays(new Date(), -1)), note: 'Trễ 1 ngày' }),
-                    normRepItem({ name: 'Grammar C1', step: 0, lastDate: todayKey(), nextDate: fmtKey(addDays(new Date(), 1)), note: 'Ôn lại ngày mai' })
-                ];
-                saveField({ ankiRepetition, ankiForest });
-            } else {
-                saveField({ ankiForest });
-            }
-            renderAll();
-            toast('🌲 Đã nạp dữ liệu mẫu (kèm mốc 540 thẻ/ngày & các Deck)!', 'success');
-        }
-
         function openManualModal(l = null) {
             $('mm-title').textContent = l ? `Sửa ${fmtVnDate(l.date)}` : 'Ghi số thẻ Anki';
             $('mm-date').value = l ? l.date : (calSelectedDate || todayKey());
@@ -2266,8 +2229,6 @@
             $('btn-sync-top').addEventListener('click', () => syncFromAnkiConnect(false));
             $('btn-manual-top').addEventListener('click', () => openManualModal());
             $('btn-settings').addEventListener('click', openSettingsModal);
-            $('btn-forest-demo').addEventListener('click', loadDemoData);
-            $('a-demo-btn').addEventListener('click', loadDemoData);
 
             // Khu rừng
             $('forest-period-month').addEventListener('click', () => { forestPeriod = 'month'; renderForest(); });
