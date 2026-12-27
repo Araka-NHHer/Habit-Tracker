@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi" class="antialiased">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Flow — Không Gian Tập Trung | HabitFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+        };
+    </script>
+    <style>
+        .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+
+        /* Hiệu ứng kính mờ tinh tế cho không gian Focus */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.52);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .glass-pill {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        /* Chế độ Zen: ẩn bớt các bảng phụ để tập trung tuyệt đối vào đồng hồ */
+        body.zen-mode .zen-hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+        }
+        .zen-transition {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        /* Animation nhẹ cho Modal & Popover */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .pop-in { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        /* Thanh trượt âm lượng */
+        input[type="range"].focus-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.22);
+            outline: none;
+        }
+        input[type="range"].focus-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#070b14] text-white font-sans relative overflow-x-hidden selection:bg-violet-500 selection:text-white">
+
+    <!-- ==================== LỚP NỀN (GRADIENT + CANVAS SÓNG CHO focus_audio.js) ==================== -->
+    <div id="bg-layer" class="fixed inset-0 z-0 transition-all duration-700"
+        style="background: radial-gradient(circle at 18% 18%, rgba(139,92,246,0.34) 0%, transparent 48%), radial-gradient(circle at 82% 82%, rgba(14,165,233,0.28) 0%, transparent 50%), linear-gradient(145deg, #070b14 0%, #111827 55%, #090d16 100%);">
+    </div>
+
+    <!-- 2 Canvas dành sẵn cho mô-đun Endel Flow (focus_audio.js) hoặc sóng nền nhẹ mặc định -->
+    <canvas id="endel-gl-canvas" class="fixed inset-0 w-full h-full z-[1] pointer-events-none opacity-0 transition-opacity duration-700"></canvas>
+    <canvas id="endel-wave-canvas" class="fixed inset-0 w-full h-full z-[2] pointer-events-none opacity-0 transition-opacity duration-700"></canvas>
+
+    <!-- Lớp phủ Vignette giữ chữ luôn sắc nét -->
+    <div class="pointer-events-none fixed inset-0 z-[3]"
+        style="background: radial-gradient(circle at center, transparent 32%, rgba(2, 6, 16, 0.58) 100%);"></div>
+
+    <!-- ==================== HEADER ĐIỀU KHIỂN ==================== -->
+    <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/45 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <!-- Trái: Nút quay về HabitFlow + Logo -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <a href="index.html" title="Quay lại HabitFlow"
+                    class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white transition-all active:scale-95 shrink-0">
+                    <span>←</span><span class="hidden sm:inline">HabitFlow</span>
+                </a>
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center text-lg shadow-lg shadow-violet-500/30 shrink-0">
+                    🎧
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Focus Flow</h1>
+                        <span id="acc-pill" class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-white/85">
+                            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="acc-label" class="max-w-[110px] truncate">Đang kết nối...</span>
+                        </span>
+                    </div>
+                    <p id="header-date" class="text-[11px] text-white/60 truncate"></p>
+                </div>
+            </div>
+
+            <!-- Phải: Các nút công cụ (Nền, Font, Âm thanh, Zen, Toàn màn hình) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="btn-toggle-bg" type="button" title="Đổi nền & bật/tắt sóng Endel"
+                    class="px-2.5 sm:px-3 py-2 rounded-xl glass-pill hover:bg-white/15 text-xs font-bold transition-all active:scale-95">
+                    🎨 <span class="hidden sm:inline">Nền</span>
+                </button>
+                <button id="btn-toggle-font" type="button" title="Đổi font chữ (hỗ trợ focus_fonts.js)"
+                    class="px-2.5 sm:px-3 py-2 rounded-xl glass-pill hover:bg-white/15 text-xs font-bold transition-all active:scale-95">
+                    🔤 <span class="hidden sm:inline">Font</span>
+                </button>
+                <button id="btn-toggle-audio" type="button" title="Âm thanh & Endel Flow (hỗ trợ focus_audio.js)"
+                    class="px-2.5 sm:px-3 py-2 rounded-xl glass-pill hover:bg-white/15 text-xs font-bold transition-all active:scale-95 flex items-center gap-1">
+                    <span id="audio-btn-icon">🎧</span>
+                    <span class="hidden sm:inline">Âm thanh</span>
+                </button>
+                <button id="btn-zen" type="button" title="Chế độ Zen (ẩn bớt bảng phụ)"
+                    class="px-2.5 py-2 rounded-xl glass-pill hover:bg-white/15 text-xs font-bold transition-all active:scale-95">
+                    👁️
+                </button>
+                <button id="btn-fullscreen" type="button" title="Toàn màn hình"
+                    class="hidden sm:inline-flex px-2.5 py-2 rounded-xl glass-pill hover:bg-white/15 text-xs font-bold transition-all active:scale-95">
+                    ⛶
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-6">
+
+        <!-- KHU VỰC NGĂN KÉO MỞ RỘNG (NỀN / FONT / ÂM THANH) -->
+        <section id="panel-bg" class="hidden pop-in glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-sm font-extrabold">🎨 Chủ đề nền & Hiệu ứng Sóng Endel</h2>
+                    <p class="text-[11px] text-white/60">Bật chế độ sóng để hiển thị hiệu ứng chuyển động theo nhạc (tự nhận từ <code class="text-cyan-300">focus_audio.js</code>)</p>
+                </div>
+                <button data-close-panel="panel-bg" type="button" class="text-white/60 hover:text-white text-sm px-2 py-1">✕</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-2xl bg-white/5 border border-white/10">
+                <label class="flex items-center gap-2.5 text-xs font-bold cursor-pointer">
+                    <input id="chk-wave-bg" type="checkbox" class="w-4 h-4 accent-cyan-400">
+                    <span>🌊 Bật nền Sóng âm chuyển động (Endel Wave)</span>
+                </label>
+                <span id="wave-module-status" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-300/35 text-amber-200">
+                    Chế độ nhẹ mặc định
+                </span>
+            </div>
+            <div id="bg-presets-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
+        </section>
+
+        <!-- Ngăn kéo chọn Font chữ (Tự đọc window.FocusFonts từ focus_fonts.js) -->
+        <section id="panel-font" class="hidden pop-in glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-sm font-extrabold">🔤 Chọn Font chữ đồng hồ & câu nói</h2>
+                        <span id="font-module-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white/75">Mặc định (4 font)</span>
+                    </div>
+                    <p class="text-[11px] text-white/60">Sau này chỉ cần thêm file <code class="text-violet-300">focus_fonts.js</code> cùng thư mục là mọi font mới tự hiện tại đây.</p>
+                </div>
+                <button data-close-panel="panel-font" type="button" class="text-white/60 hover:text-white text-sm px-2 py-1">✕</button>
+            </div>
+            <div id="font-list-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </section>
+
+        <!-- Ngăn kéo Âm thanh & Endel Flow (Tự đọc window.FocusAudio từ focus_audio.js) -->
+        <section id="panel-audio" class="hidden pop-in glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-sm font-extrabold">🎧 Âm thanh tập trung & Endel Flow</h2>
+                        <span id="audio-module-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-300/35 text-amber-200">Cơ bản (chờ focus_audio.js)</span>
+                    </div>
+                    <p class="text-[11px] text-white/60">Khi gắn tệp <code class="text-cyan-300">focus_audio.js</code>, toàn bộ bộ trộn Endel 4 lớp & sóng WebGL sẽ tự động kích hoạt.</p>
+                </div>
+                <button data-close-panel="panel-audio" type="button" class="text-white/60 hover:text-white text-sm px-2 py-1">✕</button>
+            </div>
+
+            <!-- Vùng điều khiển âm thanh (được điền tự động theo focus_audio.js hoặc bộ phát dự phòng) -->
+            <div id="audio-controls-host" class="space-y-3"></div>
+        </section>
+
+        <!-- ==================== ĐỒNG HỒ TRUNG TÂM (HERO FOCUS) ==================== -->
+        <section class="glass-card rounded-3xl p-5 sm:p-8 md:p-10 text-center space-y-6 shadow-2xl">
+            <!-- Thanh chuyển 4 chế độ đồng hồ -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-black/30 border border-white/10">
+                <button type="button" data-fmode="pomo" class="fmode-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition-all bg-white text-slate-950 shadow">🍅 Pomodoro</button>
+                <button type="button" data-fmode="short" class="fmode-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-white/75 hover:text-white">☕ Nghỉ ngắn</button>
+                <button type="button" data-fmode="long" class="fmode-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-white/75 hover:text-white">🛋️ Nghỉ dài</button>
+                <button type="button" data-fmode="stopwatch" class="fmode-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-white/75 hover:text-white">⏱️ Đếm tiến</button>
+            </div>
+
+            <!-- Nhiệm vụ đang tập trung (nếu có chọn) -->
+            <div class="flex justify-center">
+                <div id="active-task-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white/90 max-w-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="active-task-text" class="truncate">Chưa chọn nhiệm vụ — bấm vào 1 mục bên dưới để ghim</span>
+                </div>
+            </div>
+
+            <!-- Đồng hồ số lớn -->
+            <div class="space-y-2 py-1">
+                <div id="timer-display" class="text-6xl sm:text-8xl md:text-9xl font-black tracking-tight tabular-nums leading-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-all">
+                    25:00
+                </div>
+                <!-- Chọn nhanh phút cho Pomodoro -->
+                <div id="pomo-presets" class="flex flex-wrap items-center justify-center gap-1.5 pt-2">
+                    <button type="button" data-mins="15" class="preset-min-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white/80">15p</button>
+                    <button type="button" data-mins="25" class="preset-min-btn px-2.5 py-1 rounded-lg bg-violet-500 text-white text-[11px] font-extrabold">25p</button>
+                    <button type="button" data-mins="45" class="preset-min-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white/80">45p</button>
+                    <button type="button" data-mins="50" class="preset-min-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white/80">50p</button>
+                    <button type="button" data-mins="60" class="preset-min-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white/80">60p</button>
+                </div>
+            </div>
+
+            <!-- Nút điều khiển đồng hồ -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="btn-start-pause" type="button"
+                    class="px-8 sm:px-10 py-3.5 rounded-2xl bg-white text-slate-950 hover:bg-indigo-50 text-sm sm:text-base font-black shadow-xl transition-all active:scale-95 min-w-[160px]">
+                    ▶ Bắt đầu
+                </button>
+                <button id="btn-reset" type="button" title="Đặt lại đồng hồ"
+                    class="px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-bold transition-all active:scale-95">
+                    ↺ Đặt lại
+                </button>
+                <button id="btn-log-now" type="button" title="Lưu số phút vừa tập trung vào thống kê hôm nay"
+                    class="hidden px-4 py-3.5 rounded-2xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-100 text-sm font-bold transition-all active:scale-95">
+                    ✓ Lưu phiên
+                </button>
+            </div>
+
+            <!-- Khung câu nói hay (Tự đọc window.FocusQuotes từ focus_quotes.js) -->
+            <div class="max-w-2xl mx-auto pt-4 border-t border-white/10 space-y-2">
+                <p id="quote-text" class="text-xs sm:text-sm md:text-base italic text-white/90 leading-relaxed"></p>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-white/60">
+                    <span id="quote-author" class="font-semibold text-amber-200/85"></span>
+                    <span>•</span>
+                    <button id="btn-next-quote" type="button" class="hover:text-white font-bold underline decoration-white/30">↻ Câu khác</button>
+                    <button id="btn-save-quote" type="button" class="hover:text-rose-300 font-bold">🤍 Lưu câu này</button>
+                    <span id="quote-module-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold">Kho mặc định</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KHU VỰC PHỤ: TO-DO + THỐNG KÊ + CÂU NÓI ĐÃ LƯU ==================== -->
+        <section class="zen-hide zen-transition grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- Cột trái: Danh sách nhiệm vụ phiên học (focusTodos) -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold">🎯 Nhiệm vụ phiên Tập trung</h2>
+                        <p class="text-[11px] text-white/60">Đồng bộ trực tiếp với Dashboard HabitFlow • Bấm tên để ghim lên đồng hồ</p>
+                    </div>
+                    <span id="todo-count-badge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-xs font-bold">0/0</span>
+                </div>
+
+                <form id="todo-form" class="flex gap-2">
+                    <input id="todo-input" type="text" maxlength="100" required placeholder="Thêm việc cần làm trong phiên này..."
+                        class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs sm:text-sm text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-violet-400">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold shrink-0 active:scale-95">+ Thêm</button>
+                </form>
+
+                <div id="todo-list" class="space-y-2 max-h-64 overflow-y-auto custom-scroll pr-1"></div>
+                <p id="todo-empty" class="hidden text-center text-xs text-white/50 py-6">Chưa có nhiệm vụ nào. Ghi 1 việc cụ thể để tập trung sâu hơn!</p>
+            </div>
+
+            <!-- Cột phải: Thống kê hôm nay + 7 ngày gần nhất + Câu nói đã lưu -->
+            <div class="lg:col-span-6 space-y-5">
+                <!-- Thống kê Tập trung -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm sm:text-base font-extrabold">📊 Thống kê Tập trung</h2>
+                        <span id="stat-streak-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-200 text-xs font-extrabold">🔥 0 ngày</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 text-center">
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase font-bold text-white/55">Hôm nay</div>
+                            <div id="stat-today-mins" class="text-lg sm:text-xl font-black text-cyan-300 mt-0.5 tabular-nums">0p</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase font-bold text-white/55">Số phiên</div>
+                            <div id="stat-today-sess" class="text-lg sm:text-xl font-black text-violet-300 mt-0.5 tabular-nums">0</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="text-[10px] uppercase font-bold text-white/55">Tổng 7 ngày</div>
+                            <div id="stat-week-mins" class="text-lg sm:text-xl font-black text-emerald-300 mt-0.5 tabular-nums">0p</div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ 7 ngày gần nhất -->
+                    <div id="stat-7d-bars" class="grid grid-cols-7 gap-2 items-end h-24 pt-3"></div>
+                </div>
+
+                <!-- Câu nói đã lưu -->
+                <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-extrabold">💖 Câu nói tâm đắc đã lưu</h2>
+                        <span id="saved-q-count" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 text-[11px] font-bold">0 câu</span>
+                    </div>
+                    <form id="custom-quote-form" class="flex gap-2">
+                        <input id="custom-quote-input" type="text" maxlength="200" required placeholder="Tự thêm câu nói truyền cảm hứng của riêng bạn..."
+                            class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0">Lưu</button>
+                    </form>
+                    <div id="saved-q-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll pr-1"></div>
+                    <p id="saved-q-empty" class="hidden text-center text-xs text-white/45 py-3">Chưa có câu nói nào được lưu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER & TRẠNG THÁI 3 MÔ-ĐUN RỜI -->
+        <footer class="zen-hide zen-transition pt-3 pb-8 text-[11px] text-white/50 flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-white/10">
+            <p id="footer-note">Focus Flow — Đồng bộ chung tài khoản Firebase với HabitFlow.</p>
+            <div class="flex flex-wrap items-center gap-2">
+                <span id="mod-pill-audio" class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10">focus_audio.js: chờ</span>
+                <span id="mod-pill-fonts" class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10">focus_fonts.js: chờ</span>
+                <span id="mod-pill-quotes" class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10">focus_quotes.js: chờ</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Toast thông báo -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
+
+    <!-- ==================== 3 CỔNG CẮM MÔ-ĐUN RỜI (TÙY CHỌN) ==================== -->
+    <!-- Đặt cùng thư mục với focus.html trên GitHub để tự động mở rộng mà không làm nặng file chính:
+         1. focus_audio.js  -> cung cấp window.FocusAudio  (Endel Flow WebGL + 4 lớp âm thanh)
+         2. focus_fonts.js  -> cung cấp window.FocusFonts  (danh sách font chữ mở rộng)
+         3. focus_quotes.js -> cung cấp window.FocusQuotes (kho câu nói hay mở rộng) -->
+    <script src="focus_audio.js"></script>
+    <script src="focus_fonts.js"></script>
+    <script src="focus_quotes.js"></script>
+
+    <!-- ==================== LOGIC CHÍNH FOCUS FLOW ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. CẤU HÌNH FIREBASE ĐỒNG BỘ CHUNG VỚI HABITFLOW (index.html)
+        const CLOUD_CFG = {
+            apiKey: "AIzaSyDdb0OXGLBbi2MWc_VFcdD--TAEyEWHrg4",
+            authDomain: "habit-tracker-by-nhher.firebaseapp.com",
+            projectId: "habit-tracker-by-nhher",
+            storageBucket: "habit-tracker-by-nhher.firebasestorage.app",
+            messagingSenderId: "531311703500",
+            appId: "1:531311703500:web:82edafa5748cc85df81969",
+            measurementId: "G-N55FQ4SVW5"
+        };
+        const APP_ID = 'habitflow-nhher';
+        const LOCAL_BACKUP_KEY = 'habitflow_v4_backup';
+        const LOCAL_FOCUS_PREFS_KEY = 'habitflow_focus_ui_v1';
+
+        const $ = (id) => document.getElementById(id);
+
+        // 2. DỮ LIỆU DỰ PHÒNG NHẸ CHO 3 MÔ-ĐUN (KHI CHƯA GẮN FILE RỜI)
+        const BG_PRESETS = [
+            { id: 'midnight', name: 'Đêm Sao',   css: 'radial-gradient(circle at 18% 18%, rgba(139,92,246,0.34) 0%, transparent 48%), radial-gradient(circle at 82% 82%, rgba(14,165,233,0.28) 0%, transparent 50%), linear-gradient(145deg, #070b14 0%, #111827 55%, #090d16 100%)' },
+            { id: 'forest',   name: 'Rừng Sâu',  css: 'radial-gradient(circle at 20% 20%, rgba(16,185,129,0.34) 0%, transparent 48%), radial-gradient(circle at 80% 80%, rgba(20,184,166,0.24) 0%, transparent 50%), linear-gradient(155deg, #061814 0%, #0d2620 55%, #05110e 100%)' },
+            { id: 'sunset',   name: 'Hoàng Hôn', css: 'radial-gradient(circle at 20% 20%, rgba(249,115,22,0.32) 0%, transparent 48%), radial-gradient(circle at 80% 80%, rgba(236,72,153,0.28) 0%, transparent 52%), linear-gradient(145deg, #1b0b18 0%, #2b1222 55%, #100814 100%)' },
+            { id: 'ocean',    name: 'Đại Dương', css: 'radial-gradient(circle at 25% 15%, rgba(56,189,248,0.34) 0%, transparent 48%), radial-gradient(circle at 75% 85%, rgba(99,102,241,0.28) 0%, transparent 52%), linear-gradient(150deg, #061224 0%, #0b2239 55%, #040c18 100%)' },
+            { id: 'amber',    name: 'Lò Sưởi',   css: 'radial-gradient(circle at 22% 20%, rgba(245,158,11,0.30) 0%, transparent 50%), radial-gradient(circle at 80% 82%, rgba(239,68,68,0.22) 0%, transparent 50%), linear-gradient(150deg, #1c1208 0%, #24160b 55%, #0e0905 100%)' },
+            { id: 'minimal',  name: 'Tối Giản',  css: 'linear-gradient(160deg, #09090b 0%, #18181b 55%, #09090b 100%)' }
+        ];
+
+        const FALLBACK_FONTS = [
+            { id: 'inter',    name: 'Inter (Hiện đại)',    cssFamily: "'Inter', system-ui, sans-serif",        sample: '25:00' },
+            { id: 'mono',     name: 'JetBrains Mono',      cssFamily: "'JetBrains Mono', monospace",           sample: '25:00' },
+            { id: 'playfair', name: 'Playfair (Cổ điển)',  cssFamily: "'Playfair Display', Georgia, serif",    sample: '25:00' },
+            { id: 'system',   name: 'System UI (Siêu nhẹ)',cssFamily: "system-ui, -apple-system, sans-serif",  sample: '25:00' }
+        ];
+
+        const FALLBACK_QUOTES = [
+            { text: '“Một giờ tập trung sâu đáng giá hơn cả ngày làm việc xao nhãng.”', author: 'Deep Work' },
+            { text: '“Chỉ cần bắt đầu 5 phút, đà tập trung sẽ tự dẫn bạn đi tiếp.”', author: 'HabitFlow' },
+            { text: '“Kỷ luật nhỏ mỗi ngày tạo nên những kết quả phi thường.”', author: 'Atomic Habits' },
+            { text: '“Starve your distractions and feed your focus.”', author: 'Focus Mindset' },
+            { text: '“Nơi nào có sự chú tâm, nơi đó có sức mạnh.”', author: 'Tĩnh tâm' },
+            { text: '“Do something today that your future self will thank you for.”', author: 'Daily Motivation' }
+        ];
+
+        // 3. CẦU NỐI TỚI 3 FILE MÔ-ĐUN RỜI
+        const loadedFontUrls = new Set();
+        function getFontList() {
+            const ext = window.FocusFonts;
+            if (Array.isArray(ext) && ext.length) return ext;
+            if (ext && Array.isArray(ext.fonts) && ext.fonts.length) return ext.fonts;
+            return FALLBACK_FONTS;
+        }
+        function ensureFontLoaded(fontObj) {
+            if (!fontObj?.googleUrl || loadedFontUrls.has(fontObj.googleUrl)) return;
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = fontObj.googleUrl;
+            document.head.appendChild(link);
+            loadedFontUrls.add(fontObj.googleUrl);
+        }
+
+        function getQuotePool() {
+            const ext = window.FocusQuotes;
+            let base = [];
+            if (Array.isArray(ext) && ext.length) {
+                base = ext.map(q => typeof q === 'string' ? { text: q, author: '' } : { text: q.text || '', author: q.author || '' }).filter(q => q.text);
+            } else if (ext && typeof ext === 'object') {
+                const raw = [...(ext.list || []), ...(ext.vi || []), ...(ext.en || [])];
+                base = raw.map(q => typeof q === 'string' ? { text: q, author: '' } : { text: q.text || '', author: q.author || '' }).filter(q => q.text);
+            }
+            if (!base.length) base = FALLBACK_QUOTES;
+            const userSaved = savedQuotes.map(q => typeof q === 'string' ? { text: q, author: 'Câu đã lưu' } : { text: q.text || '', author: q.author || 'Câu đã lưu' }).filter(q => q.text);
+            return [...userSaved, ...base];
+        }
+
+        const hasExtAudio = () => Boolean(window.FocusAudio && typeof window.FocusAudio.mount === 'function');
+
+        // Bộ âm thanh dự phòng siêu nhẹ (tiếng ồn nâu ấm + tiếng chuông kết phiên) khi chưa gắn focus_audio.js
+        const FallbackAudio = (() => {
+            let ctx = null, noiseNode = null, gainNode = null, playing = false, vol = 0.45;
+            function toggleBrownNoise() {
+                if (playing) {
+                    try { noiseNode?.stop(); } catch {}
+                    noiseNode = null; playing = false;
+                    return false;
+                }
+                try {
+                    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+                    if (ctx.state === 'suspended') ctx.resume();
+                    const len = ctx.sampleRate * 3;
+                    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                    const data = buf.getChannelData(0);
+                    let last = 0;
+                    for (let i = 0; i < len; i++) {
+                        const w = Math.random() * 2 - 1;
+                        last = (last + 0.02 * w) / 1.02;
+                        data[i] = Math.max(-1, Math.min(1, last * 3.0));
+                    }
+                    const src = ctx.createBufferSource();
+                    src.buffer = buf; src.loop = true;
+                    const filt = ctx.createBiquadFilter();
+                    filt.type = 'lowpass'; filt.frequency.value = 360;
+                    gainNode = ctx.createGain();
+                    gainNode.gain.value = vol * 0.35;
+                    src.connect(filt); filt.connect(gainNode); gainNode.connect(ctx.destination);
+                    src.start();
+                    noiseNode = src; playing = true;
+                    return true;
+                } catch { return false; }
+            }
+            function setVol(v) {
+                vol = Math.max(0, Math.min(1, v));
+                if (gainNode && ctx) gainNode.gain.setTargetAtTime(vol * 0.35, ctx.currentTime, 0.08);
+            }
+            function chime() {
+                try {
+                    const c = ctx || new (window.AudioContext || window.webkitAudioContext)();
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                        const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * 0.11;
+                        o.type = 'triangle'; o.frequency.value = f;
+                        g.gain.setValueAtTime(0.001, t);
+                        g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+                        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+                        o.connect(g); g.connect(c.destination);
+                        o.start(t); o.stop(t + 0.8);
+                    });
+                } catch {}
+            }
+            return { toggleBrownNoise, setVol, chime, isPlaying: () => playing };
+        })();
+
+        // Sóng nền dự phòng siêu nhẹ (chỉ chạy khi bật sóng mà chưa có focus_audio.js)
+        const FallbackWave = (() => {
+            const canvas = $('endel-wave-canvas');
+            const ctx = canvas.getContext('2d');
+            let raf = null, t = 0, active = false;
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvas.width = Math.floor(window.innerWidth * dpr);
+                canvas.height = Math.floor(window.innerHeight * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', () => { if (active) resize(); });
+            function frame() {
+                if (!active) { raf = null; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); return; }
+                const w = window.innerWidth, h = window.innerHeight;
+                ctx.clearRect(0, 0, w, h);
+                t += 0.014;
+                for (let s = 0; s < 5; s++) {
+                    ctx.beginPath();
+                    const baseY = h * 0.52 + (s - 2) * 18;
+                    for (let x = 0; x <= w; x += 18) {
+                        const nx = x / Math.max(1, w);
+                        const env = Math.sin(nx * Math.PI);
+                        const y = baseY + Math.sin(nx * 5 + t + s * 0.6) * 34 * env;
+                        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.strokeStyle = s % 2 === 0 ? 'rgba(56,189,248,0.20)' : 'rgba(167,139,250,0.18)';
+                    ctx.lineWidth = 1.4;
+                    ctx.stroke();
+                }
+                raf = requestAnimationFrame(frame);
+            }
+            return {
+                setActive(on) {
+                    active = Boolean(on);
+                    canvas.style.opacity = active ? '1' : '0';
+                    if (active) { resize(); if (!raf) raf = requestAnimationFrame(frame); }
+                }
+            };
+        })();
+
+        // 4. TRẠNG THÁI ỨNG DỤNG
+        let db = null, auth = null, user = null, cloudOk = false;
+        let activeAcc = null, unsubs = [];
+
+        let focusLogs = {};   // { 'YYYY-MM-DD': { date, minutes, sessions } }
+        let focusTodos = [];  // [{ id, text, done }]
+        let savedQuotes = []; // [{ id, text, author }] hoặc string (tương thích bản cũ)
+
+        let uiPrefs = { bgId: 'midnight', fontId: 'inter', waveEnabled: false, pomoMins: 25 };
+        let fMode = 'pomo'; // 'pomo' | 'short' | 'long' | 'stopwatch'
+        let remainingSec = 25 * 60;
+        let elapsedSec = 0;
+        let isRunning = false;
+        let timerInt = null;
+        let activeTodoId = null;
+        let quoteIdx = 0;
+
+        // 5. TIỆN ÍCH CHUNG
+        const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
+        const pad2 = (n) => String(n).padStart(2, '0');
+        const fmtKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const todayKey = () => fmtKey(new Date());
+        const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+        const fmtClock = (sec) => {
+            const s = Math.max(0, Math.floor(sec));
+            const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+            return h > 0 ? `${pad2(h)}:${pad2(m)}:${pad2(r)}` : `${pad2(m)}:${pad2(r)}`;
+        };
+        const calcStreak = (dates) => {
+            const s = new Set(dates);
+            let cur = new Date();
+            if (!s.has(fmtKey(cur))) cur = addDays(cur, -1);
+            let st = 0;
+            while (s.has(fmtKey(cur))) { st++; cur = addDays(cur, -1); }
+            return st;
+        };
+        const toast = (msg, type = 'info') => {
+            const el = document.createElement('div');
+            const cls = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900/95 border border-white/15 text-white';
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-all duration-300 ${cls}`;
+            el.textContent = msg;
+            $('toast-box').appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 2800);
+        };
+
+        // 6. LƯU TRỮ LOCAL & ĐỒNG BỘ FIREBASE
+        const saveLocalAll = () => {
+            try {
+                const cur = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || '{}');
+                localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify({ ...cur, focusLogs, focusTodos, savedQuotes }));
+                localStorage.setItem(LOCAL_FOCUS_PREFS_KEY, JSON.stringify(uiPrefs));
+            } catch {}
+        };
+        const loadLocalAll = () => {
+            try {
+                const d = JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || 'null');
+                if (d?.focusLogs) focusLogs = d.focusLogs;
+                if (Array.isArray(d?.focusTodos)) focusTodos = d.focusTodos;
+                if (Array.isArray(d?.savedQuotes)) savedQuotes = d.savedQuotes;
+                const p = JSON.parse(localStorage.getItem(LOCAL_FOCUS_PREFS_KEY) || 'null');
+                if (p && typeof p === 'object') uiPrefs = { ...uiPrefs, ...p };
+            } catch {}
+        };
+
+        const prefsRef = () => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'settings', 'preferences');
+        const accRef = (k) => doc(db, 'artifacts', APP_ID, 'public', 'data', 'accounts', k);
+        const guestFocusDoc = (dt) => doc(db, 'artifacts', APP_ID, 'users', user.uid, 'focus_logs', dt);
+
+        const setSyncUI = (st) => {
+            const cls = { connecting: 'bg-amber-400 animate-pulse', saving: 'bg-indigo-400 animate-pulse', synced: 'bg-emerald-400', offline: 'bg-slate-400', error: 'bg-rose-500' };
+            $('sync-dot').className = `w-2 h-2 rounded-full shrink-0 ${cls[st] || cls.synced}`;
+            $('acc-pill').classList.remove('hidden');
+            $('acc-pill').classList.add('md:inline-flex');
+            $('acc-label').textContent = activeAcc ? activeAcc.displayName : (cloudOk ? 'Khách (Cloud)' : 'Offline');
+            $('footer-note').textContent = activeAcc
+                ? `Đang đồng bộ tự động vào tài khoản ${activeAcc.displayName} (${activeAcc.identifier}).`
+                : cloudOk ? 'Đang dùng chế độ Khách trên Cloud. Đăng nhập tại HabitFlow để đồng bộ mọi thiết bị.' : 'Đang lưu cục bộ trên trình duyệt (Offline).';
+        };
+
+        async function initCloud() {
+            setSyncUI('connecting');
+            try {
+                const app = initializeApp(CLOUD_CFG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                user = (await signInAnonymously(auth)).user;
+                cloudOk = true;
+
+                const pSnap = await getDoc(prefsRef());
+                const prefs = pSnap.exists() ? (pSnap.data() || {}) : {};
+                if (Array.isArray(prefs.focusTodos)) focusTodos = prefs.focusTodos;
+                if (Array.isArray(prefs.savedQuotes)) savedQuotes = prefs.savedQuotes;
+                if (prefs.activeAccountKey) {
+                    const aSnap = await getDoc(accRef(prefs.activeAccountKey));
+                    if (aSnap.exists()) {
+                        const d = aSnap.data();
+                        activeAcc = { accountKey: prefs.activeAccountKey, identifier: d.identifier || '', displayName: d.displayName || 'Người dùng' };
+                    }
+                }
+                subscribeData();
+            } catch {
+                cloudOk = false;
+                setSyncUI('offline');
+                renderAll();
+            }
+        }
+
+        function subscribeData() {
+            unsubs.forEach(u => { try { u(); } catch {} });
+            unsubs = [];
+            if (!cloudOk || !db || !user) return;
+            setSyncUI('connecting');
+
+            if (activeAcc) {
+                unsubs.push(onSnapshot(accRef(activeAcc.accountKey), (snap) => {
+                    if (snap.exists()) {
+                        const d = snap.data() || {};
+                        focusLogs = {};
+                        Object.entries(d.focusLogsMap || {}).forEach(([k, v]) => {
+                            const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : k;
+                            if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) {
+                                focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) };
+                            }
+                        });
+                        if (Array.isArray(d.focusTodos)) focusTodos = d.focusTodos;
+                        if (Array.isArray(d.savedQuotes)) savedQuotes = d.savedQuotes;
+                        if (d.displayName) activeAcc.displayName = d.displayName;
+                    }
+                    setSyncUI('synced');
+                    saveLocalAll();
+                    renderAll();
+                }, () => setSyncUI('error')));
+            } else {
+                unsubs.push(onSnapshot(collection(db, 'artifacts', APP_ID, 'users', user.uid, 'focus_logs'), (snap) => {
+                    focusLogs = {};
+                    snap.docs.forEach(d => {
+                        const v = d.data();
+                        const dt = /^\d{4}-\d{2}-\d{2}$/.test(v?.date) ? v.date : d.id;
+                        if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) {
+                            focusLogs[dt] = { date: dt, minutes: Math.max(0, Math.round(Number(v?.minutes) || 0)), sessions: Math.max(0, Math.round(Number(v?.sessions) || 0)) };
+                        }
+                    });
+                    setSyncUI('synced');
+                    saveLocalAll();
+                    renderAll();
+                }, () => setSyncUI('error')));
+            }
+        }
+
+        async function saveFocusDay(dateKey, logObj) {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                if (activeAcc) await setDoc(accRef(activeAcc.accountKey), { focusLogsMap: { [dateKey]: logObj }, updatedAt: Date.now() }, { merge: true });
+                else await setDoc(guestFocusDoc(dateKey), logObj);
+                setSyncUI('synced');
+            } catch { setSyncUI('error'); }
+        }
+
+        async function saveFocusFields(fields) {
+            saveLocalAll();
+            if (!cloudOk || !user) return;
+            setSyncUI('saving');
+            try {
+                const ref = activeAcc ? accRef(activeAcc.accountKey) : prefsRef();
+                await setDoc(ref, { ...fields, updatedAt: Date.now() }, { merge: true });
+                setSyncUI('synced');
+            } catch { setSyncUI('error'); }
+        }
+
+        // 7. LOGIC ĐỒNG HỒ POMODORO & ĐẾM TIẾN
+        function setMode(mode) {
+            pauseTimer();
+            fMode = mode;
+            elapsedSec = 0;
+            if (mode === 'pomo') remainingSec = (uiPrefs.pomoMins || 25) * 60;
+            else if (mode === 'short') remainingSec = 5 * 60;
+            else if (mode === 'long') remainingSec = 15 * 60;
+            else remainingSec = 0;
+
+            document.querySelectorAll('.fmode-btn').forEach(b => {
+                const on = b.dataset.fmode === mode;
+                b.className = `fmode-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs transition-all ${on ? 'bg-white text-slate-950 font-extrabold shadow' : 'text-white/75 hover:text-white font-bold'}`;
+            });
+            $('pomo-presets').classList.toggle('hidden', mode !== 'pomo');
+            $('btn-log-now').classList.toggle('hidden', mode !== 'stopwatch');
+            updateClockUI();
+        }
+
+        function updateClockUI() {
+            const val = fMode === 'stopwatch' ? elapsedSec : remainingSec;
+            const txt = fmtClock(val);
+            $('timer-display').textContent = txt;
+            document.title = isRunning ? `${txt} • Focus Flow` : 'Focus Flow — Không Gian Tập Trung | HabitFlow';
+            $('btn-start-pause').textContent = isRunning ? '⏸ Tạm dừng' : '▶ Bắt đầu';
+            if (fMode === 'stopwatch') {
+                $('btn-log-now').classList.toggle('hidden', elapsedSec < 60);
+            }
+        }
+
+        function recordFocusMinutes(mins) {
+            const addM = Math.max(1, Math.round(mins));
+            const tk = todayKey();
+            const cur = focusLogs[tk] || { date: tk, minutes: 0, sessions: 0 };
+            const updated = { date: tk, minutes: cur.minutes + addM, sessions: cur.sessions + 1 };
+            focusLogs[tk] = updated;
+            renderStats();
+            saveFocusDay(tk, updated);
+            toast(`🎉 Tuyệt vời! Đã cộng +${addM} phút tập trung hôm nay!`, 'success');
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            isRunning = true;
+            updateClockUI();
+            if (hasExtAudio() && typeof window.FocusAudio.onTimerState === 'function') {
+                window.FocusAudio.onTimerState(true);
+            }
+            timerInt = setInterval(() => {
+                if (fMode === 'stopwatch') {
+                    elapsedSec++;
+                    updateClockUI();
+                } else {
+                    remainingSec--;
+                    updateClockUI();
+                    if (remainingSec <= 0) {
+                        pauseTimer();
+                        FallbackAudio.chime();
+                        if (fMode === 'pomo') {
+                            recordFocusMinutes(uiPrefs.pomoMins || 25);
+                        } else {
+                            toast('☕ Hết giờ nghỉ — quay lại phiên tập trung thôi!', 'info');
+                        }
+                        setMode(fMode);
+                    }
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInt);
+            timerInt = null;
+            updateClockUI();
+            if (hasExtAudio() && typeof window.FocusAudio.onTimerState === 'function') {
+                window.FocusAudio.onTimerState(false);
+            }
+        }
+
+        // 8. GIAO DIỆN NỀN, FONT, ÂM THANH & CÂU NÓI
+        function applyBg(bgId) {
+            const p = BG_PRESETS.find(x => x.id === bgId) || BG_PRESETS[0];
+            uiPrefs.bgId = p.id;
+            $('bg-layer').style.background = p.css;
+            saveLocalAll();
+            renderBgPicker();
+        }
+
+        function applyWaveBackground(enabled) {
+            uiPrefs.waveEnabled = Boolean(enabled);
+            $('chk-wave-bg').checked = uiPrefs.waveEnabled;
+            saveLocalAll();
+            if (hasExtAudio() && typeof window.FocusAudio.setWaveVisible === 'function') {
+                window.FocusAudio.setWaveVisible(uiPrefs.waveEnabled);
+            } else {
+                FallbackWave.setActive(uiPrefs.waveEnabled);
+            }
+        }
+
+        function renderBgPicker() {
+            $('bg-presets-grid').innerHTML = BG_PRESETS.map(p => {
+                const on = uiPrefs.bgId === p.id;
+                return `<button type="button" data-bgid="${p.id}" class="bg-pick-btn p-2.5 rounded-2xl border text-left transition-all ${on ? 'border-cyan-300 ring-2 ring-cyan-400/50 scale-[1.02]' : 'border-white/15 hover:border-white/35'}" style="background:${p.css}">
+                    <div class="h-8"></div>
+                    <div class="text-[11px] font-extrabold text-white drop-shadow">${esc(p.name)}</div>
+                </button>`;
+            }).join('');
+            $('bg-presets-grid').querySelectorAll('.bg-pick-btn').forEach(b => b.addEventListener('click', () => applyBg(b.dataset.bgid)));
+        }
+
+        function applyFont(fontId) {
+            const list = getFontList();
+            const f = list.find(x => x.id === fontId) || list[0];
+            uiPrefs.fontId = f.id;
+            ensureFontLoaded(f);
+            $('timer-display').style.fontFamily = f.cssFamily;
+            $('quote-text').style.fontFamily = f.cssFamily;
+            saveLocalAll();
+            renderFontPicker();
+        }
+
+        function renderFontPicker() {
+            const list = getFontList();
+            const isExt = Boolean(window.FocusFonts);
+            $('font-module-badge').textContent = isExt ? `focus_fonts.js (${list.length} font)` : `Mặc định (${list.length} font)`;
+            $('font-list-grid').innerHTML = list.map(f => {
+                const on = uiPrefs.fontId === f.id;
+                return `<button type="button" data-fid="${esc(f.id)}" class="font-pick-btn p-3 rounded-2xl border text-left transition-all ${on ? 'bg-violet-500/25 border-violet-300 ring-1 ring-violet-300' : 'bg-white/5 border-white/10 hover:bg-white/10'}">
+                    <div class="text-xl font-black tabular-nums" style="font-family:${esc(f.cssFamily)}">${esc(f.sample || '25:00')}</div>
+                    <div class="text-[11px] font-bold text-white/80 truncate mt-1">${esc(f.name)}</div>
+                </button>`;
+            }).join('');
+            $('font-list-grid').querySelectorAll('.font-pick-btn').forEach(b => b.addEventListener('click', () => applyFont(b.dataset.fid)));
+        }
+
+        function mountAudioModule() {
+            const host = $('audio-controls-host');
+            if (hasExtAudio()) {
+                $('audio-module-badge').textContent = '✓ Đã kết nối focus_audio.js';
+                $('audio-module-badge').className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200';
+                $('wave-module-status').textContent = '✓ Endel WebGL (focus_audio.js)';
+                $('wave-module-status').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/25 border border-emerald-400/40 text-emerald-200';
+                window.FocusAudio.mount({
+                    container: host,
+                    glCanvas: $('endel-gl-canvas'),
+                    waveCanvas: $('endel-wave-canvas'),
+                    onPlayChange: (playing) => {
+                        $('audio-btn-icon').textContent = playing ? '🔊' : '🎧';
+                    }
+                });
+                return;
+            }
+
+            // Giao diện âm thanh dự phòng siêu nhẹ khi chưa gắn focus_audio.js
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                    <div class="flex items-center gap-3">
+                        <button id="fb-noise-btn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-black transition-all active:scale-95">
+                            ▶ Bật Brown Noise ấm
+                        </button>
+                        <div class="text-xs text-white/75">
+                            <div class="font-bold text-white">Tạp âm nền dự phòng</div>
+                            <div class="text-[11px] text-white/55">Tạo file <strong>focus_audio.js</strong> để mở khóa Endel Flow 4 lớp + WebGL</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs">🔊</span>
+                        <input id="fb-noise-vol" type="range" min="0" max="100" value="45" class="focus-slider w-24">
+                    </div>
+                </div>
+            `;
+            $('fb-noise-btn').addEventListener('click', () => {
+                const on = FallbackAudio.toggleBrownNoise();
+                $('fb-noise-btn').textContent = on ? '⏸ Tắt Brown Noise' : '▶ Bật Brown Noise ấm';
+                $('audio-btn-icon').textContent = on ? '🔊' : '🎧';
+            });
+            $('fb-noise-vol').addEventListener('input', (e) => FallbackAudio.setVol(Number(e.target.value) / 100));
+        }
+
+        function renderQuote() {
+            const pool = getQuotePool();
+            const q = pool[quoteIdx % pool.length] || FALLBACK_QUOTES[0];
+            $('quote-text').textContent = q.text;
+            $('quote-author').textContent = q.author ? `— ${q.author}` : '';
+            const isSaved = savedQuotes.some(x => (typeof x === 'string' ? x : x.text) === q.text);
+            $('btn-save-quote').textContent = isSaved ? '❤️ Đã lưu' : '🤍 Lưu câu này';
+            $('quote-module-badge').textContent = window.FocusQuotes ? `focus_quotes.js (${pool.length} câu)` : `Mặc định (${pool.length} câu)`;
+        }
+
+        function renderSavedQuotes() {
+            $('saved-q-count').textContent = `${savedQuotes.length} câu`;
+            $('saved-q-empty').classList.toggle('hidden', savedQuotes.length > 0);
+            $('saved-q-list').innerHTML = savedQuotes.map((q, idx) => {
+                const txt = typeof q === 'string' ? q : q.text;
+                return `<div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs">
+                    <span class="italic text-white/85 leading-relaxed">${esc(txt)}</span>
+                    <button type="button" data-delq="${idx}" class="del-sq-btn text-white/45 hover:text-rose-400 font-bold shrink-0 px-1">✕</button>
+                </div>`;
+            }).join('');
+            $('saved-q-list').querySelectorAll('.del-sq-btn').forEach(b => b.addEventListener('click', () => {
+                savedQuotes.splice(Number(b.dataset.delq), 1);
+                renderSavedQuotes(); renderQuote();
+                saveFocusFields({ savedQuotes });
+            }));
+        }
+
+        // 9. RENDER NHIỆM VỤ & THỐNG KÊ
+        function renderTodos() {
+            const done = focusTodos.filter(t => t.done).length;
+            $('todo-count-badge').textContent = `${done}/${focusTodos.length}`;
+            $('todo-empty').classList.toggle('hidden', focusTodos.length > 0);
+
+            const activeTask = focusTodos.find(t => t.id === activeTodoId && !t.done) || focusTodos.find(t => !t.done);
+            $('active-task-text').textContent = activeTask ? `Đang tập trung: ${activeTask.text}` : 'Chưa chọn nhiệm vụ — thêm 1 việc cụ thể bên dưới';
+
+            $('todo-list').innerHTML = focusTodos.map(t => {
+                const isPin = activeTask && activeTask.id === t.id && !t.done;
+                return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${isPin ? 'bg-violet-500/20 border-violet-400/50' : 'bg-white/5 border-white/10'}">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <button type="button" data-tid="${esc(t.id)}" class="todo-chk w-5 h-5 rounded-md border flex items-center justify-center text-[11px] font-black shrink-0 ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-white/35 text-transparent'}">✓</button>
+                        <button type="button" data-pin="${esc(t.id)}" class="todo-pin text-left text-xs sm:text-sm font-semibold truncate flex-1 ${t.done ? 'line-through text-white/40' : 'text-white/95 hover:text-cyan-200'}">${esc(t.text)}</button>
+                    </div>
+                    <button type="button" data-tdel="${esc(t.id)}" class="todo-del text-white/40 hover:text-rose-400 text-xs px-1.5 shrink-0">✕</button>
+                </div>`;
+            }).join('');
+
+            $('todo-list').querySelectorAll('.todo-chk').forEach(b => b.addEventListener('click', () => {
+                const t = focusTodos.find(x => x.id === b.dataset.tid);
+                if (!t) return;
+                t.done = !t.done;
+                renderTodos();
+                saveFocusFields({ focusTodos });
+            }));
+            $('todo-list').querySelectorAll('.todo-pin').forEach(b => b.addEventListener('click', () => {
+                activeTodoId = b.dataset.pin;
+                renderTodos();
+            }));
+            $('todo-list').querySelectorAll('.todo-del').forEach(b => b.addEventListener('click', () => {
+                focusTodos = focusTodos.filter(x => x.id !== b.dataset.tdel);
+                renderTodos();
+                saveFocusFields({ focusTodos });
+            }));
+        }
+
+        function renderStats() {
+            const tk = todayKey();
+            const today = focusLogs[tk] || { minutes: 0, sessions: 0 };
+            const studiedDays = Object.keys(focusLogs).filter(k => (focusLogs[k]?.minutes || 0) > 0);
+            const streak = calcStreak(studiedDays);
+
+            $('stat-today-mins').textContent = `${today.minutes}p`;
+            $('stat-today-sess').textContent = `${today.sessions}`;
+            $('stat-streak-badge').textContent = `🔥 ${streak} ngày`;
+
+            // 7 ngày gần nhất
+            const days = [];
+            let weekSum = 0, maxM = 30;
+            for (let i = 6; i >= 0; i--) {
+                const d = addDays(new Date(), -i);
+                const k = fmtKey(d);
+                const mins = focusLogs[k]?.minutes || 0;
+                weekSum += mins;
+                if (mins > maxM) maxM = mins;
+                days.push({ k, lbl: ['CN','T2','T3','T4','T5','T6','T7'][d.getDay()], mins, isToday: k === tk });
+            }
+            $('stat-week-mins').textContent = `${weekSum}p`;
+
+            $('stat-7d-bars').innerHTML = days.map(d => {
+                const hPct = d.mins > 0 ? Math.max(12, Math.round((d.mins / maxM) * 100)) : 5;
+                return `<div class="flex flex-col items-center gap-1 h-full justify-end" title="${d.k}: ${d.mins} phút">
+                    <span class="text-[9.5px] font-bold tabular-nums ${d.mins > 0 ? 'text-white/80' : 'text-white/30'}">${d.mins > 0 ? d.mins + 'p' : ''}</span>
+                    <div class="w-full max-w-[26px] rounded-t-lg transition-all duration-500 ${d.isToday ? 'bg-gradient-to-t from-violet-500 to-cyan-400' : d.mins > 0 ? 'bg-white/35' : 'bg-white/10'}" style="height:${hPct}%"></div>
+                    <span class="text-[10px] font-bold ${d.isToday ? 'text-cyan-300' : 'text-white/50'}">${d.lbl}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function updateModuleStatusPills() {
+            const setPill = (id, name, ok) => {
+                const el = $(id);
+                el.textContent = `${name}: ${ok ? '✓ đã nạp' : 'chờ file'}`;
+                el.className = ok
+                    ? 'px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 font-bold'
+                    : 'px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/45';
+            };
+            setPill('mod-pill-audio', 'focus_audio.js', hasExtAudio());
+            setPill('mod-pill-fonts', 'focus_fonts.js', Boolean(window.FocusFonts));
+            setPill('mod-pill-quotes', 'focus_quotes.js', Boolean(window.FocusQuotes));
+        }
+
+        function renderAll() {
+            renderTodos();
+            renderStats();
+            renderQuote();
+            renderSavedQuotes();
+        }
+
+        // 10. GẮN SỰ KIỆN
+        function togglePanel(id) {
+            ['panel-bg', 'panel-font', 'panel-audio'].forEach(pid => {
+                if (pid === id) $(pid).classList.toggle('hidden');
+                else $(pid).classList.add('hidden');
+            });
+        }
+
+        function bindEvents() {
+            $('btn-toggle-bg').addEventListener('click', () => togglePanel('panel-bg'));
+            $('btn-toggle-font').addEventListener('click', () => togglePanel('panel-font'));
+            $('btn-toggle-audio').addEventListener('click', () => togglePanel('panel-audio'));
+            document.querySelectorAll('[data-close-panel]').forEach(b => b.addEventListener('click', () => $(b.dataset.closePanel).classList.add('hidden')));
+
+            $('chk-wave-bg').addEventListener('change', (e) => applyWaveBackground(e.target.checked));
+
+            $('btn-zen').addEventListener('click', () => {
+                const on = document.body.classList.toggle('zen-mode');
+                toast(on ? '👁️ Đã bật chế độ Zen — tập trung tối đa' : '👁️ Đã hiện lại các bảng công cụ');
+            });
+            $('btn-fullscreen').addEventListener('click', () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+                else document.exitFullscreen?.().catch(() => {});
+            });
+
+            // Chế độ đồng hồ & nút bấm
+            document.querySelectorAll('.fmode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.fmode)));
+            document.querySelectorAll('.preset-min-btn').forEach(b => b.addEventListener('click', () => {
+                uiPrefs.pomoMins = Number(b.dataset.mins) || 25;
+                saveLocalAll();
+                document.querySelectorAll('.preset-min-btn').forEach(x => {
+                    const on = Number(x.dataset.mins) === uiPrefs.pomoMins;
+                    x.className = `preset-min-btn px-2.5 py-1 rounded-lg text-[11px] ${on ? 'bg-violet-500 text-white font-extrabold' : 'bg-white/10 hover:bg-white/20 font-bold text-white/80'}`;
+                });
+                if (fMode === 'pomo') setMode('pomo');
+            }));
+
+            $('btn-start-pause').addEventListener('click', () => isRunning ? pauseTimer() : startTimer());
+            $('btn-reset').addEventListener('click', () => setMode(fMode));
+            $('btn-log-now').addEventListener('click', () => {
+                if (elapsedSec < 60) return toast('Cần ít nhất 1 phút để lưu phiên!');
+                const mins = Math.round(elapsedSec / 60);
+                pauseTimer();
+                recordFocusMinutes(mins);
+                elapsedSec = 0;
+                updateClockUI();
+            });
+
+            // Câu nói
+            $('btn-next-quote').addEventListener('click', () => { quoteIdx++; renderQuote(); });
+            $('btn-save-quote').addEventListener('click', () => {
+                const pool = getQuotePool();
+                const q = pool[quoteIdx % pool.length];
+                if (!q) return;
+                const idx = savedQuotes.findIndex(x => (typeof x === 'string' ? x : x.text) === q.text);
+                if (idx >= 0) { savedQuotes.splice(idx, 1); toast('Đã bỏ lưu câu nói.'); }
+                else { savedQuotes.unshift({ id: 'fq_' + Date.now(), text: q.text, author: q.author || '' }); toast('❤️ Đã lưu câu nói tâm đắc!', 'success'); }
+                renderQuote(); renderSavedQuotes();
+                saveFocusFields({ savedQuotes });
+            });
+            $('custom-quote-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                let t = $('custom-quote-input').value.trim();
+                if (!t) return;
+                if (!t.startsWith('“') && !t.startsWith('"')) t = `“${t}”`;
+                savedQuotes.unshift({ id: 'fq_' + Date.now(), text: t, author: 'Của bạn' });
+                $('custom-quote-input').value = '';
+                quoteIdx = 0;
+                renderQuote(); renderSavedQuotes();
+                saveFocusFields({ savedQuotes });
+                toast('❤️ Đã lưu câu nói riêng!', 'success');
+            });
+
+            // Nhiệm vụ
+            $('todo-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const txt = $('todo-input').value.trim();
+                if (!txt) return;
+                const item = { id: 'ft_' + Date.now(), text: txt, done: false };
+                focusTodos.unshift(item);
+                activeTodoId = item.id;
+                $('todo-input').value = '';
+                renderTodos();
+                saveFocusFields({ focusTodos });
+            });
+
+            // Phím Space để Bắt đầu / Tạm dừng nhanh
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) {
+                    e.preventDefault();
+                    isRunning ? pauseTimer() : startTimer();
+                }
+            });
+        }
+
+        // 11. KHỞI CHẠY
+        window.addEventListener('DOMContentLoaded', () => {
+            $('header-date').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            loadLocalAll();
+            updateModuleStatusPills();
+            mountAudioModule();
+            applyBg(uiPrefs.bgId);
+            applyFont(uiPrefs.fontId);
+            applyWaveBackground(uiPrefs.waveEnabled);
+
+            // Đồng bộ nút preset phút Pomodoro đã lưu
+            document.querySelectorAll('.preset-min-btn').forEach(x => {
+                const on = Number(x.dataset.mins) === (uiPrefs.pomoMins || 25);
+                x.className = `preset-min-btn px-2.5 py-1 rounded-lg text-[11px] ${on ? 'bg-violet-500 text-white font-extrabold' : 'bg-white/10 hover:bg-white/20 font-bold text-white/80'}`;
+            });
+
+            setMode('pomo');
+            bindEvents();
+            renderAll();
+            initCloud();
+        });
+    </script>
+</body>
+</html>
