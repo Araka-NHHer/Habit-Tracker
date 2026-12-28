@@ -1080,21 +1080,21 @@
             const hScore = hTot > 0 ? Math.round((hDone / hTot) * 40) : 0;
 
             const aCards = ankiLogs[tk]?.cards || 0;
-            const aScore = Math.min(25, Math.round((aCards / Math.max(1, ankiGoal)) * 25));
+            const aScore = Math.min(20, Math.round((aCards / Math.max(1, ankiGoal)) * 20));
 
             const fMins = focusLogs[tk]?.minutes || 0;
             const fScore = Math.min(20, Math.round((fMins / 25) * 20));
 
             const curMonthPrefix = `${now0.getFullYear()}-${pad2(now0.getMonth() + 1)}`;
             const monthExp = expenses.filter(x => x.type === 'expense' && x.date.startsWith(curMonthPrefix)).reduce((s, x) => s + x.amount, 0);
-            const inBudget = expenseBudget <= 0 || monthExp <= expenseBudget;
+
             const activeNr = relapses[0] || null;
             const nrCleanToday = !activeNr || !activeNr.history.some(h => fmtKey(new Date(h.endTs || 0)) === tk);
-            const bonusScore = (inBudget ? 7 : 0) + (nrCleanToday ? 8 : 0);
+            const nrScore = nrCleanToday ? 20 : 0;
 
             return {
-                total: Math.min(100, hScore + aScore + fScore + bonusScore),
-                hScore, aScore, fScore, bonusScore,
+                total: Math.min(100, hScore + aScore + fScore + nrScore),
+                hScore, aScore, fScore, nrScore,
                 hDone, hTot, aCards, fMins, monthExp
             };
         }
@@ -1118,15 +1118,16 @@
             if (s.hTot > s.hDone) missing.push(`còn ${s.hTot - s.hDone} thói quen`);
             if (s.aCards < ankiGoal) missing.push(`thiếu ${ankiGoal - s.aCards} thẻ Anki`);
             if (s.fMins < 25) missing.push(`chưa đủ 25p tập trung`);
+            if (s.nrScore < 20) missing.push(`cần giữ vững chuỗi No Relapse`);
             $('d-status-msg').textContent = missing.length
                 ? `Hôm nay bạn ${missing.join(', ')}. Hoàn thành thêm để chạm mốc 100đ kỷ luật nhé!`
                 : '🎉 Tuyệt đỉnh! Bạn đã hoàn thành trọn vẹn mọi mục tiêu kỷ luật trong ngày hôm nay!';
 
             $('d-score-breakdown').innerHTML = [
                 { icon: '✅', lbl: `Thói quen ${s.hScore}/40`, ok: s.hScore >= 40 },
-                { icon: '⭐', lbl: `Anki ${s.aScore}/25`, ok: s.aScore >= 25 },
+                { icon: '⭐', lbl: `Anki ${s.aScore}/20`, ok: s.aScore >= 20 },
                 { icon: '🎧', lbl: `Tập trung ${s.fScore}/20`, ok: s.fScore >= 20 },
-                { icon: '🛡️', lbl: `Kiểm soát ${s.bonusScore}/15`, ok: s.bonusScore >= 15 }
+                { icon: '🛡️', lbl: `No Relapse ${s.nrScore}/20`, ok: s.nrScore >= 20 }
             ].map(p => `<span class="px-2.5 py-1 rounded-full border ${p.ok ? 'bg-emerald-500/25 border-emerald-300/40 text-emerald-100' : 'bg-white/10 border-white/15 text-white/80'}">${p.icon} ${p.lbl}</span>`).join('');
 
             const wheelBtn = $('d-go-wheel');
